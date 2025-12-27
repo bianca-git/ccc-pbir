@@ -1,0 +1,46 @@
+/// The "Structure Status - Charts" table is designed to categorize and order different statuses related to structures, likely for visualization purposes in Power BI dashboards or reports. 
+/// 
+/// - **Status**: This column contains the categorical data representing various states or conditions of structures. These could be statuses such as "Completed," "In Progress,"
+table 'Structure Status - Charts'
+	lineageTag: b59d2f51-7e04-4a21-9bb3-9721fc511ed7
+
+	calculationGroup
+
+		calculationItem 'Not Acquitted' = ```
+				
+				    VAR _filtered_table =
+				        FILTER('Card Transactions',
+				        NOT('Card Transactions'[Is Acquitted]))
+				    RETURN
+				        CALCULATE([$], _filtered_table)
+				```
+
+		calculationItem Acquitted = ```
+				
+				    VAR _filtered_table =
+				        FILTER('Card Transactions',
+				        'Card Transactions'[Is Acquitted])
+				    RETURN
+				        CALCULATE([$], _filtered_table)
+				```
+
+	/// The "Status" column in the "Structure Status - Charts" table is likely used to represent the current state or condition of a particular structure or set of structures within the dataset. As a string data type, this column can contain various textual
+	column Status
+		dataType: string
+		lineageTag: 6995d9b8-6fdd-4e82-a7d5-5b12d6d10869
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Ordinal" column in the "Structure Status - Charts" table is likely used to represent a sequential or ranking order of the data entries within the dataset. Given its data type of Int64, it can accommodate a wide range of integer
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f63b55c-077c-4965-9564-8923da00ae75
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

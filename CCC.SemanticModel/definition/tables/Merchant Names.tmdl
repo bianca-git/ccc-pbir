@@ -1,0 +1,57 @@
+/// The "Merchant Names" table is a straightforward reference table designed to map or associate merchant names with their corresponding merchant companies. It consists of two columns:
+/// 
+/// 1. **Merchant_Name**: This column likely contains the names of individual merchants or business entities. These could be the names used in transactions, customer interactions, or other
+table 'Merchant Names'
+	excludeFromModelRefresh
+	lineageTag: e97f2ace-a895-4bea-bd56-63ea5abde756
+
+	/// The "Merchant_Name" column in the "Merchant Names" table is a string data type, indicating that it stores textual data. This column likely serves the purpose of identifying the names of merchants or vendors within the dataset. It is a key
+	column Merchant_Name
+		dataType: string
+		isAvailableInMdx: false
+		lineageTag: 61bf6d20-aa80-4815-995b-8b2c103816ff
+		summarizeBy: none
+		sourceColumn: Merchant_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Merchant Company" column in the "Merchant Names" table is likely designed to store the names of companies or businesses that are involved in transactions or partnerships within the dataset. As a string data type, it accommodates textual data, allowing for
+	column 'Merchant Company'
+		dataType: string
+		lineageTag: c07d7b54-cedb-4f44-b166-d1508eb466d3
+		summarizeBy: none
+		sourceColumn: Merchant Company
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Merchant Names' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null){[Id="Workspaces"]}[Data],
+				    WorkspaceChoice = Source{[workspaceName=Workspace]}[Data],
+				    DataflowChoice = WorkspaceChoice{[dataflowName="[DM] Coupa Expense Reports"]}[Data],
+				    TableChoice = DataflowChoice{[entity="Merchant Names",version=""]}[Data],
+				    #"Removed Duplicates" = Table.Distinct(TableChoice, {"Merchant_Name"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Removed Duplicates",{{"Merchant_Name", Text.Trim, type text}}),
+				    #"Grouped Rows" = Table.Group(#"Trimmed Text", {"Merchant_Name"}, {{"Count", each Table.RowCount(_), Int64.Type}, {"Data", each _, type table [Merchant_Name=text, AI Cleaned Merchant Name=nullable text]}}),
+				    #"Sorted Rows" = Table.Sort(#"Grouped Rows",{{"Count", Order.Ascending}}),
+				    #"Expanded Data" = Table.ExpandTableColumn(#"Sorted Rows", "Data", {"AI Cleaned Merchant Name"}, {"AI Cleaned Merchant Name"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Data",{"Count"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"AI Cleaned Merchant Name", "Merchant Company"}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Renamed Columns",{{"Merchant Company", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

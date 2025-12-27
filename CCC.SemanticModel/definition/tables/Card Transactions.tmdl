@@ -1,0 +1,427 @@
+/// The "Card Transactions" table is designed to track and manage financial transactions made using corporate or employee credit cards. It is likely used by finance or accounting departments to monitor spending, ensure compliance, and facilitate expense reporting and reconciliation processes. 
+/// 
+/// - **Employee Id**: Unique identifier for the employee associated with the transaction.
+/// -
+table 'Card Transactions'
+	lineageTag: e2d4be5a-5d58-4d4a-ae1e-4ed59e6c74d3
+
+	/// The "Employee Id" column in the "Card Transactions" table is likely used as a unique identifier for employees within the dataset. As an Int64 data type, it can store a wide range of integer values, ensuring that each employee can
+	column 'Employee Id'
+		dataType: int64
+		formatString: 0
+		isAvailableInMdx: false
+		sourceProviderType: bigint
+		lineageTag: 01b2b6db-0d02-42c9-8b26-4bc653fe3397
+		summarizeBy: none
+		sourceColumn: Employee Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Status" column in the "Card Transactions" table is likely used to indicate the current state or outcome of each transaction recorded in the dataset. As a string data type, this column can contain various textual values that describe the transaction's
+	column Status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 75d615e5-880b-47b8-be6d-3cf111e47741
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	/// The "Date Report Created" column in the "Card Transactions" table is a DateTime data type, indicating that it stores both the date and time when a report related to a card transaction was generated. This column is likely used to track
+	column 'Date Report Created'
+		dataType: dateTime
+		formatString: d MMM yy
+		sourceProviderType: datetime2
+		displayFolder: Dates
+		lineageTag: 9a459e1c-b39c-4995-b661-7396560f9fa5
+		summarizeBy: none
+		sourceColumn: Date Report Created
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	/// The "Date Submitted" column in the "Card Transactions" table is a DateTime data type, indicating that it records the exact date and time when a card transaction was submitted for processing. This column is likely used to track the chronological order
+	column 'Date Submitted'
+		dataType: dateTime
+		formatString: d MMM yy
+		sourceProviderType: datetime2
+		displayFolder: Dates
+		lineageTag: 57a36257-242a-486b-86b4-fc928256a301
+		summarizeBy: none
+		sourceColumn: Date Submitted
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	/// The "Date Created" column in the "Card Transactions" table is a DateTime data type, which indicates that it stores both the date and time when each card transaction record was created in the system. This column is likely used to track
+	column 'Date Created'
+		dataType: dateTime
+		formatString: d MMM yy
+		sourceProviderType: datetime2
+		displayFolder: Dates
+		lineageTag: 6cd72a22-221d-4d80-8862-2b5e5a9693a5
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	/// The "Amount" column in the "Card Transactions" table is likely used to represent the monetary value of each transaction processed through a card payment system. As a decimal data type, it allows for precise representation of currency values, accommodating both whole
+	column Amount
+		dataType: decimal
+		isAvailableInMdx: false
+		lineageTag: 1aeb669a-4683-411f-8fad-6166715ccd7a
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// The "Is Purchasing" column in the "Card Transactions" table is a Boolean data type, which indicates that it stores binary values: TRUE or FALSE. This column likely serves the purpose of identifying whether a particular card transaction is related to a
+	column 'Is Purchasing'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 07cfb4b5-9b0e-4ffd-968c-e7f7d8251cf8
+		summarizeBy: none
+		sourceColumn: Is Purchasing
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Date Transaction" column in the "Card Transactions" table is a DateTime data type, which indicates that it stores both the date and time when each card transaction occurred. This column is likely used to track the exact moment a transaction
+	column 'Date Transaction'
+		dataType: dateTime
+		formatString: d MMM yy
+		isAvailableInMdx: false
+		sourceProviderType: datetime2
+		displayFolder: Dates
+		lineageTag: 3be04083-bccc-4f7a-9e0a-b423021ee48c
+		summarizeBy: none
+		sourceColumn: Date Transaction
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Date Posting" column in the "Card Transactions" table is likely used to record the date and time when a card transaction is officially posted to the account. This is distinct from the transaction date, which is when the transaction actually occurred
+	column 'Date Posting'
+		dataType: dateTime
+		formatString: d MMM yy
+		sourceProviderType: datetime2
+		displayFolder: Dates
+		lineageTag: 3ec38dc1-3aab-49a0-8226-5c1851d9c83d
+		summarizeBy: none
+		sourceColumn: Date Posting
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	/// The "Date Billing" column in the "Card Transactions" table is likely used to record the date and time when a transaction was officially billed to the cardholder's account. This column is crucial for financial reporting, reconciliation, and analysis purposes
+	column 'Date Billing'
+		dataType: dateTime
+		formatString: d MMM yy
+		isAvailableInMdx: false
+		sourceProviderType: datetime2
+		displayFolder: Dates
+		lineageTag: bd66dc31-16d8-4d52-afad-431fed992159
+		summarizeBy: none
+		sourceColumn: Date Billing
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Merchant Name" column in the "Card Transactions" table is a string data type, indicating that it stores textual information. This column likely contains the names of merchants or vendors where card transactions have occurred. Its primary purpose is to provide
+	column 'Merchant Name'
+		dataType: string
+		isAvailableInMdx: false
+		sourceProviderType: nvarchar(max)
+		lineageTag: 45a882b2-d764-459d-9c6e-c0ca60c04eac
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Merchant Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Merchant Category Code" (MCC) column in the "Card Transactions" table is a critical component for categorizing and analyzing transaction data. This column, with a data type of Int64, stores numerical codes that represent the type
+	column 'Merchant Category Code'
+		dataType: int64
+		formatString: 0
+		isAvailableInMdx: false
+		sourceProviderType: bigint
+		lineageTag: 9997de90-e713-4f4c-8a74-8868104fc59f
+		summarizeBy: none
+		sourceColumn: Merchant Category Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Bank Transaction Id" column in the "Card Transactions" table is likely a unique identifier assigned to each transaction processed by the bank. As an Int64 data type, it can store a large range of integer values, ensuring that each
+	column 'Bank Transaction Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7281d2a0-beb4-4e0e-970e-3688eba55629
+		isDefaultLabel
+		summarizeBy: count
+		sourceColumn: Bank Transaction Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Date Approved" column in the "Card Transactions" table is a DateTime data type, indicating that it stores both the date and time when a card transaction was approved. This column is likely used to track the exact moment a transaction
+	column 'Date Approved'
+		dataType: dateTime
+		formatString: d MMM yy
+		sourceProviderType: datetime2
+		displayFolder: Dates
+		lineageTag: c3c00fac-5823-44b8-9c9e-2943a6417570
+		summarizeBy: none
+		sourceColumn: Date Approved
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	/// The "Description" column in the "Card Transactions" table is likely used to provide detailed information about each transaction recorded in the dataset. As a string data type, this column can contain alphanumeric characters, allowing for a wide range of descriptive
+	column Description
+		dataType: string
+		lineageTag: 46adebfa-a651-42ad-a947-2da1e36cfb1c
+		summarizeBy: none
+		sourceColumn: Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Card Account Id" column in the "Card Transactions" table is likely a unique identifier assigned to each card account involved in the transactions recorded in the dataset. As a string data type, it may contain alphanumeric characters, allowing for
+	column 'Card Account Id'
+		dataType: string
+		isAvailableInMdx: false
+		lineageTag: fbac1282-b31a-4f21-90a1-ece491546017
+		summarizeBy: none
+		sourceColumn: Card Account Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES","RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Is Flagged Fraud" column in the "Card Transactions" table is a Boolean data type, indicating that it stores binary values: TRUE or FALSE. This column is likely used to identify whether a particular card transaction has been flagged as
+	column 'Is Flagged Fraud'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ab5e4ae3-cd84-4d09-b801-4b8c02dcfcd7
+		summarizeBy: none
+		sourceColumn: Is Flagged Fraud
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Date Complete" column in the "Card Transactions" table is likely used to record the exact date and time when a card transaction was fully processed and finalized. This column is crucial for tracking the completion of transactions, allowing for accurate reporting
+	column 'Date Complete'
+		dataType: dateTime
+		formatString: d MMM yy
+		lineageTag: e788152b-8858-473a-801d-f5d901a20cec
+		summarizeBy: none
+		sourceColumn: Date Complete
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	/// The "Is Acquitted" column in the "Card Transactions" table is a Boolean data type, indicating that it stores binary values: TRUE or FALSE. This column likely serves the purpose of identifying whether a particular card transaction has been acqu
+	column 'Is Acquitted'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3590457e-ec11-4f52-80ba-7aa3c5e9c206
+		summarizeBy: none
+		sourceColumn: Is Acquitted
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	/// The "Transaction Id" column in the "Card Transactions" table is a critical component of the dataset, serving as a unique identifier for each transaction record. As an Int64 data type, it can store a large range of integer values,
+	column 'Transaction Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: fbd22d77-d16e-40be-b1df-e506ea62780c
+		summarizeBy: count
+		sourceColumn: Transaction Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Report Id" column in the "Card Transactions" table is likely a unique identifier for each transaction report within the dataset. As an Int64 data type, it can store a large range of integer values, ensuring that each report can
+	column 'Report Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2a47305-02f8-4e55-a241-5fdedd485321
+		summarizeBy: count
+		sourceColumn: Report Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Aging" column in the "Card Transactions" table is likely used to categorize or describe the age of a transaction in terms of how long it has been outstanding or pending. Given that the data type is a string, this column
+	column Aging
+		dataType: string
+		isAvailableInMdx: false
+		lineageTag: 22e7be84-0c63-4434-9fc3-6c907d6d0a09
+		summarizeBy: none
+		sourceColumn: Aging
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Merchant Location" column in the "Card Transactions" table is likely used to store the geographical location or address of the merchant where a card transaction took place. This column is of the string data type, indicating that it contains text-based
+	column 'Merchant Location'
+		dataType: string
+		lineageTag: 21dfa4a6-301c-4606-9c84-c48f356fab91
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Merchant Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Has Declared No Tax Invoice" column in the "Card Transactions" table is a Boolean data type, indicating whether a tax invoice was declared for a particular card transaction. This column likely serves the purpose of identifying transactions where the card
+	column 'Has Declared No Tax Invoice'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2c3f0d04-e3ee-43e5-bb8c-01325565072a
+		summarizeBy: none
+		sourceColumn: Has Declared No Tax Invoice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Tac Invoice Received" column in the "Card Transactions" table is likely used to indicate whether an invoice related to a specific card transaction has been received. Given that the data type is a string, this column might contain textual indicators such
+	column 'Tac Invoice Recieved'
+		dataType: string
+		lineageTag: fcacdd73-efa0-4b3b-80fb-6489f8e0a01e
+		summarizeBy: none
+		sourceColumn: Tac Invoice Recieved
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Updated'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2ec0fc4-c22f-419f-92b7-401376600c86
+		summarizeBy: none
+		sourceColumn: Date Updated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Card Transactions' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null){[Id="Workspaces"]}[Data],
+				    WorkspaceChoice = Source{[workspaceName=Workspace]}[Data],
+				    DataflowChoice = WorkspaceChoice{[dataflowName="[DM] Coupa Expense Reports"]}[Data],
+				    TableChoice = DataflowChoice{[entity="Card Transactions",version=""]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(TableChoice,{{"Report Total", Currency.Type}, {"Date Transaction", type date}, {"Date Posting", type date}, {"Amount", Currency.Type}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Changed Type",{{"Merchant City", Text.Proper, type text}}),
+				    #"Merged Columns" = Table.CombineColumns(#"Capitalized Each Word",{"Merchant City", "Merchant State", "Merchant Post Code"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Merchant Location"),
+				    #"Trimmed Text" = Table.TransformColumns(#"Merged Columns",{{"Merchant Location", Text.Trim, type text}}),
+				#"Columns removed by Measure Killer"= Table.SelectColumns(#"Trimmed Text",{"Date Complete","Merchant Category Code","Merchant Location","Is Purchasing","Has Declared No Tax Invoice","Date Submitted","Employee Id","Transaction Id","Date Transaction","Bank Transaction Id","Date Posting","Date Approved","Date Created","Date Updated","Description","Merchant Name","Report Id","Card Account Id","Amount","Is Acquitted","Status","Date Report Created","Aging","Is Flagged Fraud","Date Billing"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Columns removed by Measure Killer", "Tac Invoice Recieved", each if [Date Approved] = null then "📤" else if [Has Declared No Tax Invoice] = true then "❌" else "✅")
+				in
+				    #"Added Conditional Column"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

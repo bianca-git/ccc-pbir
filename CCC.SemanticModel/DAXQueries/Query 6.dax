@@ -1,0 +1,53 @@
+DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({"Not Acquitted"}, 'Structure Status'[Report Status])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({TRUE}, 'Employees'[Has Been Issued A Card])
+
+	VAR __DS0RemoveContextOnlyColumns = 
+		SELECTCOLUMNS(
+			KEEPFILTERS(
+				SUMMARIZECOLUMNS(
+					'Employees'[Employee Id],
+					'Employees'[Full Name w/ Job Title],
+					__DS0FilterTable,
+					__DS0FilterTable2,
+					"Lvl", 'All Measures'[Lvl],
+					"Is_My_Direct_Team", 'All Measures'[Is My Direct Team],
+					"New", 'All Measures'[New],
+					"v7__Days", 'All Measures'[7+ Days],
+					"v14__Days", 'All Measures'[14+ Days],
+					"v21__Days", 'All Measures'[21+ Days],
+					"v30__Days", 'All Measures'[30+ Days],
+					"v45__Days", 'All Measures'[45+ Days]
+				)
+			),
+			"'Employees'[Employee Id]", 'Employees'[Employee Id],
+			"'Employees'[Full Name w/ Job Title]", 'Employees'[Full Name w/ Job Title],
+			"Lvl", [Lvl],
+			"New", [New],
+			"v7__Days", [v7__Days],
+			"v14__Days", [v14__Days],
+			"v21__Days", [v21__Days],
+			"v30__Days", [v30__Days],
+			"v45__Days", [v45__Days]
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(
+			501,
+			__DS0RemoveContextOnlyColumns,
+			[Lvl],
+			1,
+			'Employees'[Full Name w/ Job Title],
+			1,
+			'Employees'[Employee Id],
+			1
+		)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	[Lvl], 'Employees'[Full Name w/ Job Title], 'Employees'[Employee Id]

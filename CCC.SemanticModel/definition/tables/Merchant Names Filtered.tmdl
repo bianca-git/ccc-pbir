@@ -1,0 +1,25 @@
+/// The "Merchant Names Filtered" table is a simplified dataset containing a single column, "Merchant_Name," which likely serves as a curated list of merchant names. This table is designed to be used as a filter or reference within a larger Power BI model, enabling users to focus on specific merchants for analysis or reporting purposes.
+table 'Merchant Names Filtered'
+	lineageTag: 2878f158-0e3e-4e06-b9f6-eb6834682787
+
+	/// The "Merchant_Name" column in the "Merchant Names Filtered" table is a string data type, indicating that it stores textual information. This column likely contains the names of merchants or vendors involved in transactions or business activities captured within the dataset
+	column Merchant_Name
+		isKey
+		isAvailableInMdx: false
+		lineageTag: 92cbd085-a9c8-4fc1-b9ca-b638e65eae1b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Merchant Names[Merchant_Name]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	partition 'Merchant Names Filtered' = calculated
+		mode: import
+		source = FILTER(ALLNOBLANKROW('Merchant Names'[Merchant_Name]),'Merchant Names'[Merchant_Name]<>"")
+
+	annotation PBI_Id = 429a5dedbc12467fa628020c1945635c
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REDUCE_USAGE_OF_CALCULATED_TABLES"]}
+

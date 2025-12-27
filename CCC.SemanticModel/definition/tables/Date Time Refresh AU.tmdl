@@ -1,0 +1,80 @@
+/// The "Date Time Refresh AU" table appears to be designed for tracking and analyzing the refresh timings of data processes, likely within an Australian context given the "AU" designation. 
+/// 
+/// - **DateTime**: This column likely records the exact timestamp of when a data refresh operation was completed. It combines both date and time
+table 'Date Time Refresh AU'
+	lineageTag: 0ebd762f-229e-43ac-94d1-af211288dff6
+	dataCategory: Time
+
+	/// The "DateTime" column in the "Date Time Refresh AU" table is of the DateTime data type, indicating that it stores both date and time information. This column likely serves as a timestamp, capturing the exact moment when a particular
+	column DateTime
+		dataType: dateTime
+		isKey
+		formatString: d MMM yy
+		lineageTag: 043e13f1-dfe3-48d8-9c17-45b9f3dcf925
+		summarizeBy: none
+		sourceColumn: DateTime
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation TabularEditor_MarkAsDateKey = 1
+
+	/// The "Date" column in the "Date Time Refresh AU" table is of the DateTime data type, indicating that it stores both date and time information. This column likely serves as a timestamp for when data was refreshed or updated in the
+	column Date
+		dataType: dateTime
+		formatString: d MMM yy
+		isAvailableInMdx: false
+		lineageTag: c7a091a7-fc18-4948-a531-ca3ede4c28d0
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Time Difference" column in the "Date Time Refresh AU" table is likely designed to store the difference in time between two datetime events, measured in a specific unit such as seconds, minutes, or hours. Given its data type of
+	column 'Time Difference'
+		dataType: int64
+		formatString: 0
+		lineageTag: c781894f-3e99-4ef5-be6b-baedad5eba8b
+		summarizeBy: none
+		sourceColumn: Time Difference
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Time Refresh AU' = m
+		mode: import
+		source =
+				let
+				    // Fetch time data from API
+				    Source = Json.Document(Web.Contents("https://timeapi.io/api/time/current/zone?timeZone=Australia%2FVictoria")),
+				
+				    // Convert the response into a table
+				    #"Converted to Table" = Record.ToTable(Source),
+				
+				    // Transpose the table and promote headers
+				    #"Transposed Table" = Table.Transpose(#"Converted to Table"),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Transposed Table", [PromoteAllScalars = true]),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Promoted Headers",{"dateTime", "date", "time", "timeZone", "dayOfWeek", "dstActive"}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Removed Other Columns", {{"date", type date}}, "en-US"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"dateTime", type datetime}, {"date", type date}, {"time", type time}, {"timeZone", type text}, {"dayOfWeek", type text}, {"dstActive", type logical}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"dateTime", "DateTime"}, {"date", "Date"}, {"time", "Time"}, {"timeZone", "TimeZone"}, {"dayOfWeek", "DayOfWeek"}, {"dstActive", "DstActive"}}),
+				    #"Inserted Time" = Table.AddColumn(#"Renamed Columns", "UtcNow", each DateTimeZone.RemoveZone(DateTimeZone.UtcNow()), type datetime),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Inserted Time", "Time Difference", each Number.Round(Duration.TotalHours([DateTime] - [UtcNow]),0), Int64.Type),
+				#"Columns removed by Measure Killer"= Table.SelectColumns(#"Inserted Merged Column",{"Date","DateTime","Time Difference"})
+				in
+				#"Columns removed by Measure Killer"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

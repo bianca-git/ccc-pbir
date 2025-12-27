@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.2.0/schema.json",
+  "position": {
+    "x": 79,
+    "y": 111,
+    "z": 9000,
+    "height": 43,
+    "width": 144,
+    "tabOrder": 8000
+  },
+  "objects": {
+    "value": [
+      {
+        "properties": {
+          "fontColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "selector": {
+          "id": "default"
+        }
+      }
+    ],
+    "label": [],
+    "fillCustom": [],
+    "outline": [],
+    "padding": [],
+    "layout": []
+  }
+}

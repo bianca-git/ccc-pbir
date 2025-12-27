@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "dc9652150d00df8da14d",
+  "position": {
+    "x": 200,
+    "y": 312,
+    "z": 2000,
+    "height": 272,
+    "width": 1024,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Other tips",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "4ac729075a2899ca1397"
+}

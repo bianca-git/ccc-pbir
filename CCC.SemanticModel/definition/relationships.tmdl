@@ -1,0 +1,43 @@
+relationship 21079a85-b8b1-da1a-61fc-c678737187a5
+	fromColumn: 'Card Transactions'.'Merchant Category Code'
+	toColumn: 'Merchant Categories'.'Category Code'
+
+relationship ca251b30-a54d-c909-89cf-5558642e42af
+	fromColumn: Date.Date
+	toColumn: 'Date Time Refresh AU'.Date
+
+relationship a3505bb9-a1f4-a101-34e4-7f460494cf43
+	fromColumn: 'Card Transactions'.'Date Transaction'
+	toColumn: Date.Date
+
+relationship 1bb064c8-8897-c2b3-4887-982e18610837
+	fromColumn: 'Card Transactions'.'Employee Id'
+	toColumn: Employees.'Employee Id'
+
+relationship 961c77cc-6c23-67c6-005b-9bd828a8b8c1
+	fromColumn: 'Card Transactions'.'Date Billing'
+	toColumn: 'Billing Dates'.'Date Billing'
+
+relationship 1dedb619-264a-36a9-af24-d5fbada41947
+	fromColumn: 'Card Transactions'.'Merchant Name'
+	toColumn: 'Merchant Names Filtered'.Merchant_Name
+
+relationship df7dd725-131c-00d2-7e33-f8fe5d5a67f0
+	fromColumn: 'Merchant Names'.Merchant_Name
+	toColumn: 'Merchant Names Filtered'.Merchant_Name
+
+relationship 20490eb7-92c2-2c6b-9ccc-28ccc0d3d884
+	isActive: false
+	fromColumn: 'Card Transactions'.'Card Account Id'
+	toColumn: Cards.'Card Account Id'
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["INACTIVE_RELATIONSHIPS_THAT_ARE_NEVER_ACTIVATED"]}
+
+relationship c2dbcee2-8aa5-18de-d1bf-090a4074b272
+	fromColumn: Cards.'Employee ID'
+	toColumn: Employees.'Employee Id'
+
+relationship b7249148-7a5c-736e-abde-758faaf3b151
+	fromColumn: 'Card Transactions'.Aging
+	toColumn: AgeingBuckets.Label
+

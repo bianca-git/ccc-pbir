@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "62f378c214cd79086239"
+    },
+    {
+      "name": "ee563d81e0e0acc9fa39"
+    },
+    {
+      "name": "585efa717d648c089914",
+      "displayName": "Focus - Help",
+      "children": [
+        "d63e7df1fea00a7d46bf",
+        "725d06bac8dc9bee3906"
+      ]
+    },
+    {
+      "name": "b5f827fa562796d85c3a",
+      "displayName": "Outlook - Help",
+      "children": [
+        "a127c9e180a5bd23a040",
+        "d2546734ed05a6c6287a"
+      ]
+    },
+    {
+      "name": "6622a205cc0418c07ccd",
+      "displayName": "Compass - Help",
+      "children": [
+        "048f2a4500ae0eb076ac",
+        "a849da76b002d703596a"
+      ]
+    },
+    {
+      "name": "d9d61b37164b01883dad",
+      "displayName": "Direct Reports - Outlook",
+      "children": [
+        "6c771065a6b64511b582",
+        "8c9d8d88bedd9107e064"
+      ]
+    }
+  ]
+}

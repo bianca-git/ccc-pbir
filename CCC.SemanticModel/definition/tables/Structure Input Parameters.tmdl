@@ -1,0 +1,33 @@
+/// The "Structure Input Parameters" table appears to be designed for configuring or managing input parameters related to a specific business process or analytical model. The single column, "Top N Input Parameter," suggests that this table is used to store a numeric value or a set of values that determine the "Top N" items to be considered
+table 'Structure Input Parameters'
+	lineageTag: ea2c0e1f-a568-42aa-94bf-305edb2d184c
+
+	/// The provided code is a DAX (Data Analysis Expressions) function used in Power BI or other Microsoft data analysis tools. The function `SELECTEDVALUE` is designed to return the value of a column when there is a single value in the current context, or a specified default value if there are multiple values or no value
+	/// =====
+	/// SELECTEDVALUE('Structure Input Parameters'[Top N Input Parameter], 2)
+	measure 'Top N Input Value' = SELECTEDVALUE('Structure Input Parameters'[Top N Input Parameter], 2)
+		formatString: 0
+		lineageTag: 4ae5c946-6049-46ff-b25a-6300c7b7505c
+
+	/// The "Top N Input Parameter" column in the "Structure Input Parameters" table is likely used to specify a numerical limit or threshold for filtering or ranking data within a Power BI report or dashboard. Given its data type of Int64, this
+	column 'Top N Input Parameter'
+		formatString: 0
+		lineageTag: f16b1225-9929-4753-8cf8-eac6e7808c73
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Structure Input Parameters' = calculated
+		mode: import
+		source = GENERATESERIES(1, 10, 1)
+
+	annotation PBI_Id = 4414d3380b0b4ba180e94590539a79cb
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REDUCE_USAGE_OF_CALCULATED_TABLES","ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

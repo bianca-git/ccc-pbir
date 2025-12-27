@@ -1,0 +1,20 @@
+table 'Hierarchy Levels'
+	lineageTag: d2836d07-1b33-4342-a3e5-b221c56e71b8
+
+	column Value
+		formatString: 0
+		lineageTag: 1c3eb560-ce9c-4a76-a5ab-abaac9d15e1c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Hierarchy Levels' = calculated
+		mode: import
+		source =
+				
+				GENERATESERIES ( 1, 20, 1 )
+
+	annotation PBI_Id = 9d720b775053454dbba905c7eb095886
+

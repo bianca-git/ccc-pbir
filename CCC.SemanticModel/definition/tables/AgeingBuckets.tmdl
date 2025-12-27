@@ -1,0 +1,160 @@
+/// The "AgeingBuckets" table is designed to categorize and analyze time-based data, typically related to accounts receivable, inventory, or any other time-sensitive business metrics. It consists of the following columns:
+/// 
+/// 1. **Label**: This column likely contains descriptive text or identifiers for each ageing category, such as "0
+table AgeingBuckets
+	lineageTag: b84b979d-f801-41d7-8f31-877241019c8b
+
+	/// This DAX code is designed to generate a dynamic SVG bar chart representing financial data over time, specifically focusing on total spend and spend without tax invoices. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Color Definitions**:
+	///    - `BlueColour` and `RedColour` are defined as hexadecimal color codes for blue
+	/// =====
+	/// 
+	/// VAR BlueColour = "%23003350"
+	/// VAR RedColour = "%23ff0000"
+	/// 
+	/// // Get min and max values for both measures
+	/// VAR YMinValue = 0
+	/// VAR YMaxTotalValue = MAXX(VALUES('Billing Dates'[Billing Year Month]), CALCULATE('All Measures'[$ (All Dates)]))
+	/// 
+	/// // Build table with monthly data and optimized spacing
+	/// VAR MonthlyTable = ADDCOLUMNS(
+	///     SUMMARIZE('Billing Dates','Billing Dates'[Billing Year Month]),
+	///     "TotalSpend", CALCULATE('All Measures'[$ (All Dates)]),
+	///     "NoInvoiceSpend", CALCULATE('All Measures'[$ No Tax Invoice]),
+	///     "X", (RANKX(VALUES('Billing Dates'[Billing Year Month]), 'Billing Dates'[Billing Year Month]) - 1) * 12,  // Start at 0, spread across full width
+	///     "TotalY", INT(45 * DIVIDE(CALCULATE('All Measures'[$ (All Dates)]) - YMinValue, YMaxTotalValue - YMinValue)),
+	///     "NoInvoiceY", INT(45 * DIVIDE(CALCULATE('All Measures'[$ No Tax Invoice]) - YMinValue, YMaxTotalValue - YMinValue))
+	/// )
+	/// 
+	/// // Create blue bars (total spend)
+	/// VAR BlueBarTable = ADDCOLUMNS(
+	///     MonthlyTable,
+	///     "@BlueBars", "<rect x='" & [X] & "' width='10' y='" & (45 - MAX([TotalY], 1)) & "' height='" & MAX([TotalY], 1) & "' fill='" & BlueColour & "'/>"
+	/// )
+	/// 
+	/// // Create red bars (no invoice spend) - overlaid on blue
+	/// VAR RedBarTable = ADDCOLUMNS(
+	///     MonthlyTable,
+	///     "@RedBars", IF([NoInvoiceY] > 0, "<rect x='" & [X] & "' width='10' y='" & (45 - MAX([TotalY], 1)) & "' height='" & [NoInvoiceY] & "' fill='" & RedColour & "'/>", "")
+	/// )
+	/// 
+	/// // Combine into SVG with tight viewBox for better flexing
+	/// VAR SVGImageURL = 
+	///     "data:image/svg+xml;utf8," & 
+	///     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 142 50'>" &
+	///     --- Blue Bars (Total Spend) ---
+	///     CONCATENATEX(BlueBarTable, [@BlueBars]) &
+	///     --- Red Bars (No Invoice Spend) ---
+	///     CONCATENATEX(RedBarTable, [@RedBars]) &
+	///     "</svg>"
+	///         
+	/// RETURN SVGImageURL
+	/// 
+	/// 
+	measure 'No Tax Invoice vs Spend (Last 12 Months)' = ```
+			
+			VAR BlueColour = "%23003350"
+			VAR RedColour = "%23ff0000"
+			
+			// Get min and max values for both measures
+			VAR YMinValue = 0
+			VAR YMaxTotalValue = MAXX(VALUES('Billing Dates'[Billing Year Month]), CALCULATE('All Measures'[$ (All Dates)]))
+			
+			// Build table with monthly data and optimized spacing
+			VAR MonthlyTable = ADDCOLUMNS(
+			    SUMMARIZE('Billing Dates','Billing Dates'[Billing Year Month]),
+			    "TotalSpend", CALCULATE('All Measures'[$ (All Dates)]),
+			    "NoInvoiceSpend", CALCULATE('All Measures'[$ No Tax Invoice]),
+			    "X", (RANKX(VALUES('Billing Dates'[Billing Year Month]), 'Billing Dates'[Billing Year Month]) - 1) * 12,  // Start at 0, spread across full width
+			    "TotalY", INT(45 * DIVIDE(CALCULATE('All Measures'[$ (All Dates)]) - YMinValue, YMaxTotalValue - YMinValue)),
+			    "NoInvoiceY", INT(45 * DIVIDE(CALCULATE('All Measures'[$ No Tax Invoice]) - YMinValue, YMaxTotalValue - YMinValue))
+			)
+			
+			// Create blue bars (total spend)
+			VAR BlueBarTable = ADDCOLUMNS(
+			    MonthlyTable,
+			    "@BlueBars", "<rect x='" & [X] & "' width='10' y='" & (45 - MAX([TotalY], 1)) & "' height='" & MAX([TotalY], 1) & "' fill='" & BlueColour & "'/>"
+			)
+			
+			// Create red bars (no invoice spend) - overlaid on blue
+			VAR RedBarTable = ADDCOLUMNS(
+			    MonthlyTable,
+			    "@RedBars", IF([NoInvoiceY] > 0, "<rect x='" & [X] & "' width='10' y='" & (45 - MAX([TotalY], 1)) & "' height='" & [NoInvoiceY] & "' fill='" & RedColour & "'/>", "")
+			)
+			
+			// Combine into SVG with tight viewBox for better flexing
+			VAR SVGImageURL = 
+			    "data:image/svg+xml;utf8," & 
+			    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 142 50'>" &
+			    --- Blue Bars (Total Spend) ---
+			    CONCATENATEX(BlueBarTable, [@BlueBars]) &
+			    --- Red Bars (No Invoice Spend) ---
+			    CONCATENATEX(RedBarTable, [@RedBars]) &
+			    "</svg>"
+			        
+			RETURN SVGImageURL
+			
+			
+			```
+		lineageTag: dbf78f2e-8a60-4075-b61c-90b4400f58bc
+		dataCategory: ImageUrl
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["DAX_MEASURES_UNQUALIFIED"]}
+
+	/// The "Label" column in the "AgeingBuckets" table is likely used to categorize or describe different time intervals or periods related to the aging of items, such as invoices, accounts receivable, or inventory. Given its data type as
+	column Label
+		isKey
+		lineageTag: 09821d2a-03ac-4be8-99f6-f7f83cbc7305
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "MinDays" column in the "AgeingBuckets" table is likely used to define the lower boundary of a range for categorizing or segmenting data based on age or duration. Given its data type of Int64, it stores
+	column MinDays
+		formatString: 0
+		lineageTag: 15426399-9f3e-45f9-9def-3a43124512a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MinDays]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "MaxDays" column in the "AgeingBuckets" table is likely used to define the upper limit of days for each aging bucket category. In the context of accounts receivable, inventory management, or any other time-sensitive data analysis
+	column MaxDays
+		formatString: 0
+		lineageTag: de81ff9d-9cf6-4e70-a02f-5be5d9c3b64d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MaxDays]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AgeingBuckets = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Label", STRING,
+				    "MinDays", INTEGER,
+				    "MaxDays", INTEGER,
+				    {
+				        {"New", 0, 7},
+				        {"7+ days", 8, 14},
+				        {"14+ days", 15, 21},
+				        {"21+ days", 22, 30},
+				        {"30+ days", 31, 45},
+				        {"45+ days", 46, 60},
+				        {"60+ days", 61, 99999}
+				    }
+				)
+
+	annotation PBI_Id = 28086718fc954f9e8256f157e5040b9b
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REDUCE_USAGE_OF_CALCULATED_TABLES"]}
+

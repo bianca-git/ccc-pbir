@@ -1,0 +1,9 @@
+role Admin
+	modelPermission: read
+
+	tablePermission Employees = TRUE()
+
+	annotation PBI_Id = cad6e467fbc74e088e0ab1bfcb3936f5
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_ROLES_WITH_NO_MEMBERS"]}
+

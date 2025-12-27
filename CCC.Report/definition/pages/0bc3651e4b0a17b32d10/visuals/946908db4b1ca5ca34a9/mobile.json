@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.2.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 109,
+    "z": 7000,
+    "height": 32,
+    "width": 321,
+    "tabOrder": 5000
+  },
+  "objects": {
+    "fillCustom": [],
+    "outline": [],
+    "value": [],
+    "label": [],
+    "shapeCustomRectangle": [],
+    "layout": [
+      {
+        "properties": {
+          "backgroundShow": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "backgroundFillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "selector": {
+          "id": "default"
+        }
+      }
+    ],
+    "shadowCustom": [],
+    "glowCustom": [],
+    "spacing": [],
+    "padding": [],
+    "accentBar": [],
+    "image": []
+  }
+}

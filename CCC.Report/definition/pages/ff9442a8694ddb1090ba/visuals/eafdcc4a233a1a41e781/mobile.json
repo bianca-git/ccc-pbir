@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.2.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 359,
+    "z": 0,
+    "height": 182,
+    "width": 324
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "This report gives you insights into you & your team's corporate credit card spending. "
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "It enables you to quickly identify non-acquitted transactions, or spot unusual spending patterns. "
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": ""
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "By analyzing the data, you can make informed decisions to optimize your team's spending and ensure financial accountability"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

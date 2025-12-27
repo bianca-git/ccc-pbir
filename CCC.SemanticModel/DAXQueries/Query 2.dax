@@ -1,0 +1,7 @@
+EVALUATE
+ROW (
+    "Transaction Count", FORMAT( COUNTROWS ( 'Card Transactions' ), "#,0"),
+    "Transaction Value", FORMAT ( SUM ( 'Card Transactions'[Amount] ), "$#,0.00"),
+    "Current Billing Month", FORMAT ( MAX ( 'Card Transactions'[Date Billing] ), "Mmmm YYYY"),
+    "Earliest Billing Month", FORMAT ( MIN ( 'Card Transactions'[Date Billing] ), "Mmmm YYYY")
+)

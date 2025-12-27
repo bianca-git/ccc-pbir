@@ -1,0 +1,182 @@
+createOrReplace
+
+	ref table 'All Measures'
+
+		measure '14+ Days' =
+				VAR _end_date = TODAY() - 14
+				VAR _start_date = TODAY() - 21
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE([$], _filtered_table)
+				RETURN
+					IF(_result<>"",_result,BLANK())
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			displayFolder: Aged Transactions
+			lineageTag: 43537156-2ab7-44a0-91f6-8162f9fa5d6e
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+		measure '21+ Days' =
+				VAR _end_date = TODAY() - 21
+				VAR _start_date = TODAY() - 30
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE([$], _filtered_table)
+				RETURN
+					IF(_result<>"",_result,BLANK())
+			formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+			displayFolder: Aged Transactions
+			lineageTag: 0c507fbc-882c-4b05-a7e7-e8d1db360ed1
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+		/// This DAX code snippet is designed to calculate a specific measure, denoted as `$`, over a filtered subset of a table named 'Card Transactions'. Here's a detailed breakdown of the code:
+		/// 
+		/// 1. **Variable Declaration**:
+		///    - `VAR _end_date = TODAY() - 30`: This line defines a variable
+		/// =====
+		/// VAR _end_date = TODAY() - 30
+		/// VAR _start_date = TODAY() - 60
+		/// VAR _filtered_table =
+		/// 	FILTER (
+		/// 		'Card Transactions',
+		/// 		'Card Transactions'[Date Transaction] >= _start_date &&
+		/// 		'Card Transactions'[Date Transaction] <= _end_date
+		/// 	)
+		/// VAR _result =
+		/// 	CALCULATE([$], _filtered_table)
+		/// RETURN
+		/// 	_result
+		measure '30+ Days' =
+				VAR _end_date = TODAY() - 30
+				VAR _start_date = TODAY() - 45
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE([$], _filtered_table)
+				RETURN
+					IF(_result<>"",_result,BLANK())
+			formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+			displayFolder: Aged Transactions
+			lineageTag: b65dbf21-af35-439d-aa6c-7786da302b50
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+		/// This DAX code snippet is designed to calculate a specific measure, denoted as [$], for a subset of data from the 'Card Transactions' table. Here's a detailed breakdown of the code:
+		/// 
+		/// 1. **Variable Declaration - _cutoff_date**: 
+		///    - The code begins by declaring a variable named `_cut
+		/// =====
+		/// VAR _cutoff_date = TODAY() - 90
+		/// VAR _filtered_table =
+		/// 	FILTER (
+		/// 		'Card Transactions',
+		/// 		'Card Transactions'[Date Transaction] < _cutoff_date
+		/// 	)
+		/// VAR _result =
+		/// 	CALCULATE([$], _filtered_table)
+		/// RETURN
+		/// 	_result
+		measure '45+ Days' =
+				VAR _cutoff_date = TODAY() - 45
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] < _cutoff_date
+					)
+				VAR _result =
+					CALCULATE([$], _filtered_table)
+				RETURN
+					IF(_result<>"",_result,BLANK())
+			formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+			displayFolder: Aged Transactions
+			lineageTag: 5e77f856-a38f-407e-abae-b28611ba149f
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+		/// This DAX code snippet is designed to filter and calculate data from a table named 'Card Transactions'. Here's a detailed breakdown of its components and functionality:
+		/// 
+		/// 1. **Variable Declarations**:
+		///    - `VAR _end_date = TODAY() - 7`: This line defines a variable `_end_date` which calculates a
+		/// =====
+		/// VAR _end_date = TODAY() - 7
+		/// VAR _start_date = TODAY() - 30
+		/// VAR _filtered_table =
+		/// 	FILTER (
+		/// 		'Card Transactions',
+		/// 		'Card Transactions'[Date Transaction] >= _start_date &&
+		/// 		'Card Transactions'[Date Transaction] <= _end_date
+		/// 	)
+		/// VAR _result =
+		/// 	CALCULATE([$], _filtered_table)
+		/// RETURN
+		/// 	_result
+		measure '7+ Days' =
+				VAR _end_date = TODAY() - 7
+				VAR _start_date = TODAY() - 14
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE([$], _filtered_table)
+				RETURN
+					IF(_result<>"",_result,BLANK())
+			formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+			displayFolder: Aged Transactions
+			lineageTag: 72e4886a-97e7-4182-b8bf-0cb0c88f8b38
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+		/// This DAX code snippet is designed to calculate a specific measure, denoted as `[$]`, over a filtered subset of a table named 'Card Transactions'. Here's a detailed breakdown of the code:
+		/// 
+		/// 1. **Variable Declaration**:
+		///    - `VAR _end_date = TODAY()`: This line declares a variable `_
+		/// =====
+		/// VAR _end_date = TODAY()
+		/// VAR _start_date = TODAY() - 7
+		/// VAR _filtered_table =
+		/// 	FILTER (
+		/// 		'Card Transactions',
+		/// 		'Card Transactions'[Date Transaction] >= _start_date &&
+		/// 		'Card Transactions'[Date Transaction] <= _end_date
+		/// 	)
+		/// VAR _result =
+		/// 	CALCULATE([$], _filtered_table)
+		/// RETURN
+		/// 	_result
+		measure New =
+				VAR _end_date = TODAY()
+				VAR _start_date = TODAY() - 7
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE([$], _filtered_table)
+				RETURN
+					IF(_result<>"",_result,BLANK())
+			formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+			displayFolder: Aged Transactions
+			lineageTag: df83f10e-7aae-4c59-8c9f-f10ca93193a4
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+

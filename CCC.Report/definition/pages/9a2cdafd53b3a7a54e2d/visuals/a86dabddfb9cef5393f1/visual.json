@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a86dabddfb9cef5393f1",
+  "position": {
+    "x": 1000,
+    "y": 320,
+    "z": 8000,
+    "height": 336,
+    "width": 200,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Last Used:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  },
+                  {
+                    "value": " Date of last purchase.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "$:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  },
+                  {
+                    "value": " Total amount spent in the last 12 months.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "$ No Tax Invoice:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  },
+                  {
+                    "value": " Amount spent without a tax invoice.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "% No Tax Invoice:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  },
+                  {
+                    "value": " The percentage of total spend lacking a tax invoice.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "#:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  },
+                  {
+                    "value": " Total number of transactions in the last 12 months.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "# No Tax Inv:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  },
+                  {
+                    "value": " Number of transactions lacking a tax invoice.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "No Tax Invoice vs Spend (Last 12 Months):",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  },
+                  {
+                    "value": " 12-month spending history. Each bar is a month. Red shows the portion of spend with no tax invoice.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#668596"
+                    }
+                  }
+                ],
+                "listType": "bullet"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

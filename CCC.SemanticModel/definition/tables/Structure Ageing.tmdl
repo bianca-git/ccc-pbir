@@ -1,0 +1,113 @@
+/// The "Structure Ageing" table is designed to categorize and organize data based on the age of certain structures or assets. It contains two columns:
+/// 
+/// 1. **Ageing Groups**: This column likely contains categorical data that represents different age ranges or categories for the structures. These groups could be defined by specific time intervals (
+table 'Structure Ageing'
+	lineageTag: 861ba87a-9fe4-4ee0-a17d-c221038bcbd8
+
+	calculationGroup
+		precedence: 4
+
+		calculationItem New =
+				VAR _end_date = TODAY()
+				VAR _start_date = TODAY() - 7
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE(SELECTEDMEASURE(), _filtered_table)
+				RETURN
+					_result
+
+		calculationItem '7+ Days' =
+				VAR _end_date = TODAY() - 7
+				VAR _start_date = TODAY() - 14
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE(SELECTEDMEASURE(), _filtered_table)
+				RETURN
+					_result
+
+		calculationItem '14+ Days' =
+				VAR _end_date = TODAY() - 14
+				VAR _start_date = TODAY() - 21
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE(SELECTEDMEASURE(), _filtered_table)
+				RETURN
+					_result
+
+		calculationItem '21+ Days' =
+				VAR _end_date = TODAY() - 21
+				VAR _start_date = TODAY() - 30
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE(SELECTEDMEASURE(), _filtered_table)
+				RETURN
+					_result
+
+		calculationItem '30+ Days' =
+				VAR _end_date = TODAY() - 30
+				VAR _start_date = TODAY() - 45
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] >= _start_date &&
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE(SELECTEDMEASURE(), _filtered_table)
+				RETURN
+					_result
+
+		calculationItem '45 Days' =
+				VAR _end_date = TODAY() - 45
+				VAR _filtered_table =
+					FILTER (
+						'Card Transactions',
+						'Card Transactions'[Date Transaction] <= _end_date
+					)
+				VAR _result =
+					CALCULATE(SELECTEDMEASURE(), _filtered_table)
+				RETURN
+					_result
+
+	/// The "Ageing Groups" column in the "Structure Ageing" table is likely used to categorize data into predefined age ranges or intervals. This column is of string data type, indicating that each entry is a text label representing a specific age
+	column 'Ageing Groups'
+		dataType: string
+		lineageTag: 5f5244d8-ebf6-483e-b284-02652a9ed87c
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Ordinal" column in the "Structure Ageing" table is likely used to represent a sequential or ranking order of records within the dataset. Given its data type of Int64, it can accommodate a wide range of integer values, which
+	column Ordinal
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: c074da84-f21b-4a9c-9aa1-540fd4839248
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

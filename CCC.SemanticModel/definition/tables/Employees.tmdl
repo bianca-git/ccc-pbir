@@ -1,0 +1,760 @@
+/// The "Employees" table is designed to capture detailed information about employees within an organization, likely for HR, management, or organizational analysis purposes. The table includes the following key columns:
+/// 
+/// 1. **Employee Id**: A unique identifier for each employee.
+/// 2. **Email**: The employee's email address, used for
+table Employees
+	lineageTag: e4a1af35-ba1d-440c-8668-85195ac33fe2
+
+	/// The "Employee Id" column in the "Employees" table is a critical component of the dataset, serving as a unique identifier for each employee within the organization. As an Int64 data type, it is capable of storing a wide range of
+	column 'Employee Id'
+		dataType: int64
+		isKey
+		isNullable: false
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: cfcb8f2d-4269-4dab-b593-ea58faa4621e
+		summarizeBy: none
+		sourceColumn: Employee Id
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Email" column in the "Employees" table is likely used to store the email addresses of employees within an organization. As a string data type, it accommodates various email formats, including alphanumeric characters, periods, and special symbols like
+	column Email
+		dataType: string
+		lineageTag: 1079ebca-cef3-44f1-b8da-89fafbe77cfe
+		summarizeBy: none
+		sourceColumn: Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#001" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a unique identifier "#001" in the
+	column NameJobProfile#001 =
+			VAR _levelNumber = 1
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 9305e79a-9fc8-46e7-a910-37017a651dc6
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#002" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a unique identifier "#002" in the
+	column NameJobProfile#002 =
+			
+			VAR _levelNumber = 2
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 84a64145-d476-4990-81f8-d8a70d4d30c3
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#003" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The inclusion of "#003" in the column name suggests
+	column NameJobProfile#003 =
+			
+			VAR _levelNumber = 3
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 0f6e57b8-5df0-4956-ae2a-a89e2f69c6ce
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#004" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The inclusion of "#004" in the column name suggests
+	column NameJobProfile#004 =
+			
+			VAR _levelNumber = 4
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 163e7431-48df-4529-90e6-9353861d01de
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#005" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The inclusion of "#005" in the column name suggests
+	column NameJobProfile#005 =
+			
+			VAR _levelNumber = 5
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: b54b5c05-42ed-4d64-9b9e-f3b7755ff0f5
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#006" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a string data type suggests that this column
+	column NameJobProfile#006 =
+			
+			VAR _levelNumber = 6
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 3b558c30-8c50-4a0f-b800-7b9f8346a1d0
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#007" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a unique identifier "#007" in the
+	column NameJobProfile#007 =
+			
+			VAR _levelNumber = 7
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: eb10783b-0b76-498e-a975-6d2773759748
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#008" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The inclusion of "#008" in the column name suggests
+	column NameJobProfile#008 =
+			
+			VAR _levelNumber = 8
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: f5bea767-02f0-4228-9223-08f1200f0ac6
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#009" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a unique identifier "#009" in the
+	column NameJobProfile#009 =
+			
+			VAR _levelNumber = 9
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 484aba05-0377-4dc4-82e0-994e91e01827
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#010" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a string data type indicates that this column
+	column NameJobProfile#010 =
+			
+			VAR _levelNumber = 10
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: d3ebd621-9ac2-4c5d-be62-bede92179886
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#011" column in the "Employees" table is likely designed to store the job profile or title associated with each employee. Given its data type as a string, this column is expected to contain textual data that describes
+	column NameJobProfile#011 =
+			
+			VAR _levelNumber = 11
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 87169a24-24eb-4e17-a564-9a06f7c0b850
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#012" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a string data type suggests that this column
+	column NameJobProfile#012 =
+			
+			VAR _levelNumber = 12
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 01123819-7e89-4b2a-89b9-7be1624f7805
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "NameJobProfile#013" column in the "Employees" table is likely designed to store a concatenated string that combines an employee's name with their job profile or title. The use of a hash symbol followed by a number (
+	column NameJobProfile#013 =
+			
+			VAR _levelNumber = 13
+			VAR _levelName = PATHITEM('Employees'[Name Path], _levelNumber)
+			VAR _depthCheck = [Show Data]
+			RETURN
+			IF( _depthCheck, _levelName, BLANK() )
+		lineageTag: 9cdfa85b-f890-4e82-89bd-3b2996c4432a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Date Terminated" column in the "Employees" table is a DateTime data type, which indicates that it stores both the date and time when an employee's employment was officially ended or terminated. This column is likely used to track
+	column 'Date Terminated'
+		dataType: dateTime
+		formatString: d MMM yy
+		lineageTag: 773b8a7f-ff69-4aad-8d3d-65cd4744ce54
+		summarizeBy: none
+		sourceColumn: Date Terminated
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// The "Position Title" column in the "Employees" table is a string data type, indicating that it stores textual information. This column likely serves the purpose of identifying the job title or role of each employee within the organization. It provides a
+	column 'Position Title'
+		dataType: string
+		lineageTag: f5c12a6e-00cc-4377-8a9b-025ac32b9b3e
+		summarizeBy: none
+		sourceColumn: Position Title
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Management Level" column in the "Employees" table is likely used to categorize employees based on their hierarchical position within the organization. This column, being of string data type, probably contains descriptive labels such as "Entry-Level," "Mid
+	column 'Management Level'
+		dataType: string
+		lineageTag: ceffb6d5-04b8-4c5e-ae41-1e363171fc17
+		summarizeBy: none
+		sourceColumn: Management Level
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Organization" column in the "Employees" table is likely used to categorize or identify the specific business unit, department, or division within a larger company or enterprise to which each employee belongs. As a string data type, it can store
+	column Organization
+		dataType: string
+		lineageTag: dfd18ed6-d38e-4e93-9b1f-6c6f68f7a106
+		summarizeBy: none
+		sourceColumn: Organization
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Portfolio" column in the "Employees" table is likely used to categorize or identify the specific set of responsibilities, projects, or areas of expertise assigned to each employee within an organization. As a string data type, this column may contain
+	column Portfolio
+		dataType: string
+		lineageTag: f1134386-33ad-4853-b958-709f36cde674
+		summarizeBy: none
+		sourceColumn: Portfolio
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Department" column in the "Employees" table is a categorical data field that likely serves to classify or group employees based on the specific department or functional area within an organization to which they belong. As a string data type, it contains
+	column Department
+		dataType: string
+		lineageTag: 4936e524-4b9e-4608-a4b0-f8cdc0cd35aa
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Business Unit" column in the "Employees" table is likely used to categorize or segment employees based on the specific division, department, or functional area within the organization to which they belong. This column, being of string data type,
+	column 'Business Unit'
+		dataType: string
+		lineageTag: f188485a-b871-4c1b-9bf3-f09200cbb0b8
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Name Path" column in the "Employees" table is likely designed to represent the hierarchical structure or reporting relationships within an organization. This column, being of string data type, probably contains concatenated employee names or identifiers that trace the path
+	column 'Name Path' = PATH( Employees[Full Name w/ Job Title], Employees[Manager Name w/ Job Title] )
+		lineageTag: 00c0c796-cdac-405f-afe0-2e23194f0ef9
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Name Path Level" column in the "Employees" table is likely used to represent the hierarchical level of an employee within an organizational structure. Given its data type of Int64, this column stores integer values that indicate the depth or level
+	column 'Name Path Level' = PATHLENGTH ( 'Employees'[Name Path] )
+		formatString: 0
+		lineageTag: 2383da55-95ae-4f3b-ae3d-e243eadafb66
+		summarizeBy: average
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	/// The "Admin" column in the "Employees" table is a Boolean data type, indicating that it stores binary values, typically represented as TRUE/FALSE or 1/0. This column is likely used to identify whether an employee has administrative
+	column Admin =
+			
+			-- This DAX calculated column determines if an employee is considered an Admin.
+			-- An employee is an Admin if:
+			-- 1. They are in the organizational hierarchy under a "Finance Leader" (as defined by 'Is Admin Team Leader').
+			-- OR
+			-- 2. They are explicitly flagged as an "Other Admin" via the 'Is Other Admin' column.
+			
+			-- Step 1: Identify all employees who are "Finance Leaders"
+			VAR FinanceLeaders =
+			    FILTER(
+			        Employees,
+			        Employees[Is Admin Team Leader] -- Boolean column indicating if the employee is an Admin Team Leader
+			    )
+			
+			-- Step 2: Create a single-column table of Finance Leader names.
+			-- This list is used to check against the employee's organizational path.
+			VAR FinanceLeaderNames =
+			    SELECTCOLUMNS(
+			        FinanceLeaders,
+			        "LeaderName", Employees[Full Name w/ Job Title] -- Ensures we have the names in the correct format for PATHCONTAINS
+			    )
+			
+			-- Step 3: Check if the current employee's 'Name Path' contains any of the Finance Leader names.
+			-- This determines if the employee reports up to a Finance Leader.
+			VAR IsUnderFinanceLeader =
+			    COUNTROWS(
+			        FILTER(
+			            FinanceLeaderNames, -- Iterate through each Finance Leader
+			            PATHCONTAINS(
+			                Employees[Name Path], -- The organizational path of the CURRENT employee
+			                [LeaderName]          -- The name of the Finance Leader being checked
+			            )
+			        )
+			    ) > 0 -- If COUNTROWS is greater than 0, at least one match was found, so this is TRUE.
+			
+			-- Step 4: Check if the current employee is directly designated as an "Other Admin".
+			-- This was the part that needed adjustment in the RETURN statement.
+			-- We directly use the boolean column for the current employee.
+			VAR IsDesignatedOtherAdmin = Employees[Is Other Admin] -- This should be a TRUE/FALSE column in your Employees table.
+			
+			-- Step 5: Combine the conditions.
+			-- The employee is an Admin if they are under a Finance Leader OR they are designated as an Other Admin.
+			RETURN
+			    IsUnderFinanceLeader || IsDesignatedOtherAdmin
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bdf06f42-9e73-4a43-af5a-67e26bcee65d
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Full Name w/ Job Title" column in the "Employees" table is a composite string data type that likely serves the purpose of providing a comprehensive identifier for each employee within the dataset. This column combines the employee's full name with
+	column 'Full Name w/ Job Title'
+		dataType: string
+		lineageTag: e996cb5b-77e5-455a-a56e-562d70b2d413
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: Full Name w/ Job Title
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Manager Name w/ Job Title" column in the "Employees" table is a string data type that likely serves the purpose of providing a combined reference to both the name and job title of an employee's manager. This column is useful
+	column 'Manager Name w/ Job Title'
+		dataType: string
+		lineageTag: 58db5450-cf4e-4930-973f-1bfcd8bf2687
+		summarizeBy: none
+		sourceColumn: Manager Name w/ Job Title
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Is Admin Team Leader" column in the "Employees" table is a Boolean data type, indicating whether an employee holds the position of an administrative team leader within the organization. This column likely serves the purpose of identifying employees who have additional
+	column 'Is Admin Team Leader'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ab4f973b-85af-4659-8058-881fb59d9f84
+		summarizeBy: none
+		sourceColumn: Is Admin Team Leader
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Is Other Admin" column in the "Employees" table is a Boolean data type, indicating that it stores binary values: TRUE or FALSE. This column is likely used to identify whether an employee holds an administrative role that is not classified
+	column 'Is Other Admin'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d5011f42-ba76-4a5e-a985-b574dc401a96
+		summarizeBy: none
+		sourceColumn: Is Other Admin
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Full Name" column in the "Employees" table is a string data type, which typically stores the complete name of an employee as a single text entry. This column is likely used to uniquely identify employees within the dataset, providing a
+	column 'Full Name'
+		dataType: string
+		lineageTag: ae35f1f1-2d61-42b2-bf38-5f000760dee6
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Cost Centre" column in the "Employees" table is likely used to categorize and allocate financial resources within an organization. As an Int64 data type, it suggests that each cost center is represented by a unique integer identifier. This column
+	column 'Cost Centre'
+		dataType: int64
+		formatString: 0
+		lineageTag: bca1393b-719e-4e99-aac5-ebe82226f2e2
+		summarizeBy: sum
+		sourceColumn: Cost Centre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Worker Type" column in the "Employees" table is likely used to categorize employees based on their employment status or role within the organization. As a string data type, this column can contain various textual descriptors that define the nature of the
+	column 'Worker Type'
+		dataType: string
+		lineageTag: 2bb1562f-7a46-432c-8bf0-a0e3f99576ce
+		summarizeBy: none
+		sourceColumn: Worker Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Manager Full Name" column in the "Employees" table is likely used to store the full names of the managers to whom each employee reports. This column is of the string data type, indicating that it contains text data. The purpose
+	column 'Manager Full Name'
+		dataType: string
+		lineageTag: 75690b5e-202e-42b9-a35a-0aa0c483c9b7
+		summarizeBy: none
+		sourceColumn: Manager Full Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Manager First Name" column in the "Employees" table is a string data type, indicating that it stores textual data. This column likely serves the purpose of identifying the first name of the manager to whom each employee reports. It is
+	column 'Manager First Name'
+		dataType: string
+		lineageTag: b576d51f-439a-4ff0-981f-d6ba9ce3890e
+		summarizeBy: none
+		sourceColumn: Manager First Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Manager Email" column in the "Employees" table is likely designed to store the email addresses of the managers to whom each employee reports. As a string data type, it accommodates the alphanumeric characters and symbols typically found in email addresses
+	column 'Manager Email'
+		dataType: string
+		lineageTag: 986b47c2-d3c9-4ecb-bb70-3d596bb383b5
+		summarizeBy: none
+		sourceColumn: Manager Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is My Direct Team' =
+			
+			VAR SelectLevelNum = [Lvl]
+			RETURN
+			SelectLevelNum < 2
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3a16210d-84ec-4af3-812d-7a429d9a958f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manager Id'
+		dataType: int64
+		lineageTag: 30620221-6f8c-4709-b0c9-c00a0dfeec30
+		summarizeBy: count
+		sourceColumn: Manager Id
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Manager Position Title'
+		dataType: string
+		lineageTag: 6dea102f-66c9-4d7b-aa85-17935911f10d
+		summarizeBy: none
+		sourceColumn: Manager Position Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Been Issued A Card' = COUNTROWS(FILTER(Cards,Cards[Employee ID]=INT(Employees[Employee Id])))>0
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1152d655-2d75-4126-9aa5-b5f5c7baaadc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Direct Reports' =
+			
+			SWITCH(TRUE(),
+			    Employees[Is My Direct Team] = TRUE(), "Direct Reports Only",
+			    Employees[Is My Direct Team] IN {TRUE(),FALSE(),BLANK()}, "All",
+			    "All"
+			)
+		lineageTag: 31eb22bc-34f6-46d4-a1b2-d3639f70bec9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rank = RANKX(Employees,Employees[Name Path])
+		formatString: 0
+		lineageTag: b244dbc1-4559-4878-a9c8-c796fc8904d5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Instance No'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f0acf55-a02b-47ff-b80d-f4ce9aeb275e
+		summarizeBy: sum
+		sourceColumn: Instance No
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCount
+		dataType: double
+		lineageTag: 4ca53427-0e5f-4c49-b603-660e63354a24
+		summarizeBy: sum
+		sourceColumn: TotalCount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Divisional Commander Email' =
+			
+			VAR NamePath = Employees[Name Path]
+			VAR DCId =
+			    CALCULATE(
+			        MIN(Employees[Full Name w/ Job Title]),
+			        FILTER(
+			            Employees,
+			            CONTAINSSTRINGEXACT([Position Title], "Divisional Commander") &&
+			            CONTAINSSTRINGEXACT([Manager Position Title], "Assistant Chief Secretary") &&
+			            PATHCONTAINS(NamePath, Employees[Full Name w/ Job Title])
+			        )
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(DCId),
+			    LOOKUPVALUE(Employees[Email], Employees[Full Name w/ Job Title], DCId),
+			    BLANK()
+			)
+		lineageTag: 0b842a82-33ce-411c-87ac-5429b4f1adb7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Name and Job Profile'
+		lineageTag: be4b2fa4-50f8-431e-9ded-cdd6b5f743be
+
+		level 'Reporting Structure'
+			lineageTag: e2156e46-5377-471f-b104-50f258237ca8
+			column: NameJobProfile#001
+
+		level 'Reporting Level 02'
+			lineageTag: d1ba8bd7-8c94-4458-8a70-5c2d06db6a9f
+			column: NameJobProfile#002
+
+		level 'Reporting Level 03'
+			lineageTag: 4f5dd61d-4766-47f3-8bb0-3da7a71779b5
+			column: NameJobProfile#003
+
+		level 'Reporting Level 04'
+			lineageTag: 5554bffa-2405-4a6f-aeff-0827ff6e9bf7
+			column: NameJobProfile#004
+
+		level 'Reporting Level 05'
+			lineageTag: 14ac92b1-1cc7-4311-b826-5ea26cab9515
+			column: NameJobProfile#005
+
+		level 'Reporting Level 06'
+			lineageTag: efcf3c20-9ce4-46d7-82fb-f182f707fc35
+			column: NameJobProfile#006
+
+		level 'Reporting Level 07'
+			lineageTag: c6347a31-9508-4f98-a897-64bf273b6d72
+			column: NameJobProfile#007
+
+		level 'Reporting Level 08'
+			lineageTag: ff53ffc3-11e7-4c71-aaa2-ebea214c7646
+			column: NameJobProfile#008
+
+		level 'Reporting Level 09'
+			lineageTag: 519c4b97-e56f-4e01-a33d-4f4c00c4721d
+			column: NameJobProfile#009
+
+		level 'Reporting Level 10'
+			lineageTag: 8929833e-74c0-4a29-b188-6a144c5bd95a
+			column: NameJobProfile#010
+
+		level 'Reporting Level 11'
+			lineageTag: 124070d5-555a-4511-a808-7bbd3a8b670c
+			column: NameJobProfile#011
+
+		level 'Reporting Level 12'
+			lineageTag: f8af218b-14f4-4cbe-8d9f-2d5514a39272
+			column: NameJobProfile#012
+
+		level 'Reporting Level 13'
+			lineageTag: 0fceb1d2-d47b-4210-96ac-a135e289f607
+			column: NameJobProfile#013
+
+		changedProperty = IsHidden
+
+	partition Employees = m
+		mode: import
+		source = ```
+				let
+				    // --- 1. PREPARE LOOKUP TABLES ---
+				    // Create small, in-memory lookup tables first.
+				    // Table.Buffer loads them into memory for faster access during joins.
+				
+				    FinanceLeaders_Lookup = Table.Buffer(
+				        Table.FromList(
+				            List.Combine({Text.Split(FinanceMgrs, ";,"), Text.Split(InternalAuditMgrs, ";,")}),
+				            null, {"Email"}
+				        )
+				    ),
+				
+				    OtherAdmins_Lookup = Table.Buffer(
+				        Table.FromList(
+				            Json.Document(AdditionalAdminArray),
+				            null, {"Email"}
+				        )
+				    ),
+				
+				    Cardholders_Lookup = Table.Buffer(
+				        Table.FromList(
+				            List.Distinct(Cards[Employee ID]),
+				            null, {"Employee Id"}
+				        )
+				    ),
+				
+				    // --- 2. GET & SHAPE THE MAIN TABLE ---
+				    // Connect to the source and IMMEDIATELY select only the columns you need.
+				    // This is the single most important performance gain.
+				    SourceDataflow = PowerPlatform.Dataflows(null){[Id="Workspaces"]}[Data],
+				    Workspace = SourceDataflow{[workspaceName=Workspace]}[Data],
+				    Dataflow = Workspace{[dataflowName="Workday data"]}[Data],
+				    BaseTable = Dataflow{[entity="Workday",version=""]}[Data],
+				    #"Replaced Value" = Table.ReplaceValue(BaseTable,2075436,null,Replacer.ReplaceValue,{"Manager Id"}),
+				
+				    SelectNeededColumns = Table.SelectColumns(BaseTable, {
+				        "Employee ID", "Full Name", "Position Title", "Email", "Manager Id", "Manager Full Name",
+				        "Manager First Name", "Manager Email", "Date Terminated", "Organization", "Management Level",
+				        "Portfolio", "Business Unit", "Department", "Cost Centre", "Worker Type"
+				    }),
+				
+				// --- 3. PERFORM JOINS ON THE LEAN TABLE ---
+				    // Join the now smaller main table with the buffered lookup tables.
+				
+				    MergeWithLookups = Table.NestedJoin(SelectNeededColumns, {"Manager Id"},
+				        // Self-join: Match Manager Id from the main table with the Employee ID in a copy of itself.
+				        Table.SelectColumns(SelectNeededColumns, {"Employee ID", "Position Title"}), {"Employee ID"},
+				        "ManagerInfo", JoinKind.LeftOuter
+				    ),
+				    ExpandManagerTitle = Table.ExpandTableColumn(MergeWithLookups, "ManagerInfo", {"Position Title"}, {"Manager Position Title"}),
+				
+				    // Now, add the boolean flags using the CORRECT lookup pattern
+				    AddAdminFlags = Table.AddColumn(ExpandManagerTitle, "Is Admin Team Leader",
+				        each not Table.IsEmpty(Table.SelectRows(FinanceLeaders_Lookup, (lookup) => lookup[Email] = [Email])), type logical
+				    ),
+				    AddOtherAdminFlags = Table.AddColumn(AddAdminFlags, "Is Other Admin",
+				        each not Table.IsEmpty(Table.SelectRows(OtherAdmins_Lookup, (lookup) => lookup[Email] = [Email])), type logical
+				    ),
+				    // Rename column now to avoid ambiguity.
+				    RenameEmployeeID = Table.RenameColumns(AddOtherAdminFlags, {{"Employee ID", "Employee Id"}}),
+				
+				
+				 // --- 4. HANDLE DUPLICATES & FINAL PRESENTATION ---
+				    
+				    // A. Sort by ID first so the numbering (1, 2, 3) is consistent.
+				    SortedRows = Table.Sort(RenameEmployeeID,{{"Full Name", Order.Ascending}, {"Employee Id", Order.Ascending}}),
+				
+				    // B. Group by the display fields. Add Index (1, 2...) to the nested tables.
+				    GroupedRows = Table.Group(SortedRows, {"Full Name", "Position Title"}, {
+				        {"AllRows", each Table.AddIndexColumn(_, "Instance No", 1, 1), type table},
+				        {"TotalCount", each Table.RowCount(_), type number}
+				    }),
+				
+				    // C. Expand columns. 
+				    // CRITICAL FIX: We must explicitly include "Instance No" in the expand list.
+				    OriginalCols = List.RemoveItems(Table.ColumnNames(SortedRows), {"Full Name", "Position Title"}),
+				    ColsToExpand = List.Combine({OriginalCols, {"Instance No"}}),
+				    
+				    ExpandedTable = Table.ExpandTableColumn(GroupedRows, "AllRows", ColsToExpand, ColsToExpand),
+				
+				    // D. Create the Final Unique Label
+				    // Logic: Append " (1)" only if TotalCount > 1.
+				    AddUniqueLabel = Table.AddColumn(ExpandedTable, "Full Name w/ Job Title", 
+				        each [Full Name] & "#(lf)" & [Position Title] & 
+				        (if [TotalCount] > 1 then " (" & Text.From([Instance No]) & ")" else ""), type text),
+				    // Selecting the Manager User Name and Position from the generated User details
+				    // 
+				    MergedQueries = Table.NestedJoin(AddUniqueLabel, {"Manager Id"}, AddUniqueLabel, {"Employee Id"}, "AddUniqueLabel", JoinKind.LeftOuter),
+				    ExpandedAddUniqueLabel = Table.ExpandTableColumn(MergedQueries, "AddUniqueLabel", {"Full Name w/ Job Title"}, {"Manager Name w/ Job Title"}),
+				    #"Changed Type" = Table.TransformColumnTypes(ExpandedAddUniqueLabel,{{"Full Name", type text}, {"Position Title", type text}, {"Employee Id", type number}, {"Email", type text}, {"Manager Id", type number}, {"Manager Full Name", type text}, {"Manager First Name", type text}, {"Manager Email", type text}, {"Organization", type text}, {"Management Level", type text}, {"Portfolio", type text}, {"Business Unit", type text}, {"Department", type text}, {"Worker Type", type text}, {"Manager Position Title", type text}, {"Instance No", Int64.Type}, {"Is Admin Team Leader", type logical}, {"Is Other Admin", type logical}, {"Cost Centre", Int64.Type}, {"Date Terminated", type date}})
+				in
+				    #"Changed Type"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["SNOWFLAKE_SCHEMA_ARCHITECTURE","AVOID_THE_USERELATIONSHIP_FUNCTION_AND_RLS_AGAINST_THE_SAME_TABLE"]}
+

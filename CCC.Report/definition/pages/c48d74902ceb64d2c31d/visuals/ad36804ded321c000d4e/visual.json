@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ad36804ded321c000d4e",
+  "position": {
+    "x": 80,
+    "y": -0.13278008298755187,
+    "z": 4000,
+    "height": 80,
+    "width": 800,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Headings",
+    "groupMode": "ScaleMode"
+  }
+}

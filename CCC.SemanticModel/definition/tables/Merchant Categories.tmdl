@@ -1,0 +1,73 @@
+/// The "Merchant Categories" table is designed to classify and organize merchants based on their business types and groupings. It contains the following columns:
+/// 
+/// 1. **Category**: This column likely contains the specific name or description of the merchant category, such as "Electronics," "Groceries," or "Apparel." It
+table 'Merchant Categories'
+	lineageTag: 67e019b7-e76c-4fd9-b871-5f0d42f2a663
+
+	/// The "Category" column in the "Merchant Categories" table is likely used to classify and organize merchants into distinct groups based on the type of goods or services they provide. This column, being of the string data type, contains textual descriptions or
+	column Category
+		dataType: string
+		lineageTag: d4d2b1ec-0f3e-4396-b167-03c891a0818b
+		summarizeBy: none
+		sourceColumn: Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Category Code" column in the "Merchant Categories" table is likely used as a unique identifier for different merchant categories within the dataset. As an Int64 data type, it can store a wide range of integer values, allowing for a
+	column 'Category Code'
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 76202141-bbe8-4ed2-8d40-b6960b0e4897
+		summarizeBy: none
+		sourceColumn: Category Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Category Group" column in the "Merchant Categories" table is likely used to classify and organize individual merchant categories into broader, more generalized groups. This column, being of the string data type, contains textual labels that represent these higher-level
+	column 'Category Group'
+		dataType: string
+		lineageTag: 2ab7e4fd-f45f-404b-b6ab-af6206e7699d
+		summarizeBy: none
+		sourceColumn: Category Group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Category & Group" column in the "Merchant Categories" table is likely designed to provide a combined classification of merchants based on both a broader category and a more specific group within that category. This column, being of string data type,
+	column 'Category & Group'
+		dataType: string
+		lineageTag: 8b55eed2-f01e-4041-917f-6c0245b54afd
+		summarizeBy: none
+		sourceColumn: Category & Group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Merchant Categories' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null){[Id="Workspaces"]}[Data],
+				    WorkspaceChoice = Source{[workspaceName=Workspace]}[Data],
+				    DataflowChoice = WorkspaceChoice{[dataflowName="[DM] Coupa Expense Reports"]}[Data],
+				    TableChoice = DataflowChoice{[entity="Merchant Categories",version=""]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(TableChoice,{"Category Group Code"}),
+				    #"Sorted Rows" = Table.Sort(#"Removed Columns",{{"Category Code", Order.Ascending}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Sorted Rows",{{"Category", type text}, {"Category Group", type text}, {"Category Code", Int64.Type}}),
+				    #"Inserted Merged Column" = Table.AddColumn(#"Changed Type", "Category & Group", each Text.Combine({[Category], "["& [Category Group] &"]"}, "#(lf)"), type text)
+				in
+				    #"Inserted Merged Column"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

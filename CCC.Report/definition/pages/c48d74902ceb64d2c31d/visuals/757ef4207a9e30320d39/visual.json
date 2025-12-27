@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "757ef4207a9e30320d39",
+  "position": {
+    "x": 16,
+    "y": 216,
+    "z": 11000,
+    "height": 48,
+    "width": 200,
+    "tabOrder": 10000
+  },
+  "visualGroup": {
+    "displayName": "FilterName",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "lockAspect": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

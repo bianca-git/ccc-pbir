@@ -1,0 +1,243 @@
+/// The "Date" table is a critical component of a data model, typically used in business intelligence and analytics to facilitate time-based analysis. This table is designed to support both calendar and fiscal year reporting, which is essential for organizations that operate on a fiscal calendar different from the standard calendar year.
+/// 
+/// - **Date**: This
+table Date
+	lineageTag: 09468130-53fc-4b1f-883b-60c0419db220
+	dataCategory: Time
+
+	/// The "Date" column in the "Date" table, with a data type of DateTime, is likely a key component of a date dimension in a data model. This column serves as a primary reference for time-based analysis, enabling users
+	column Date
+		isKey
+		formatString: d MMM yy
+		isAvailableInMdx: false
+		lineageTag: 64c023b2-36b4-432e-be26-cd922954136a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation TabularEditor_MarkAsDateKey = 1
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Year Month Key" column in the "Date" table is likely a composite key that uniquely identifies each month within the dataset. This column is of data type Int64, indicating that it stores large integer values. The purpose of this
+	column 'Year Month Key'
+		formatString: 0
+		lineageTag: c6f7e0c0-e687-49e8-a3d9-51c86dc1b9e5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Year Month" column in the "Date" table is likely designed to represent a specific year and month in a concatenated string format, such as "2023-10" or "202310". This column is typically used for
+	column 'Year Month'
+		lineageTag: 74af575e-e97c-44ce-b847-e8e29310cd52
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Year Month Number" column in the "Date" table is likely designed to represent a unique numerical identifier for each month within a given year. This column is of the Int64 data type, indicating it can store large integer values,
+	column 'Year Month Number'
+		formatString: 0
+		lineageTag: d39364d0-559e-4bb2-b437-e845cdddd4f4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fiscal Month" column in the "Date" table is likely used to represent the month within a fiscal year, which may differ from the standard calendar month. This column is crucial for organizations that operate on a fiscal calendar that does not
+	column 'Fiscal Month'
+		lineageTag: 23202e96-1f62-4bac-ab1e-03aa55a85c82
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Month]
+		sortByColumn: 'Fiscal Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fiscal Month Number" column in the "Date" table is an integer data type (Int64) that likely represents the sequential order of months within a fiscal year. Unlike the calendar year, which starts in January and ends in December
+	column 'Fiscal Month Number'
+		formatString: 0
+		lineageTag: fba54a53-ca5b-42a6-b0e0-cd771a70f6ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fiscal Month in Quarter Number" column in the "Date" table is likely used to represent the sequential order of months within a fiscal quarter. This column is an integer data type (Int64), indicating that it stores whole numbers.
+	column 'Fiscal Month in Quarter Number'
+		formatString: 0
+		lineageTag: b59af0a0-01d8-4d10-bac3-c1012d51cab8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Month in Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fiscal Quarter" column in the "Date" table is likely used to categorize and segment dates into fiscal quarters, which are three-month periods used by organizations for financial reporting and analysis. Unlike calendar quarters, fiscal quarters can start in any
+	column 'Fiscal Quarter'
+		lineageTag: fa79111f-b3ba-44d8-a693-4b402e589118
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fiscal Year Quarter" column in the "Date" table is likely used to categorize and segment dates into fiscal quarters, which are typically three-month periods used by organizations for financial reporting and budgeting. Unlike calendar quarters, fiscal quarters may not
+	column 'Fiscal Year Quarter'
+		lineageTag: 6b699203-756f-41c6-9bc4-cc7e1d6c261d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Year Quarter]
+		sortByColumn: 'Fiscal Year Quarter Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fiscal Year Quarter Number" column in the "Date" table is likely used to represent the specific quarter of the fiscal year that a given date falls into. This column is of decimal data type, which is somewhat unusual for a quarter
+	column 'Fiscal Year Quarter Number'
+		dataType: decimal
+		lineageTag: 241af4da-0503-4908-b0db-4f10e70335e0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Year Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// The "Fiscal Year" column in the "Date" table is likely used to categorize or group dates according to the fiscal year in which they fall. Unlike the calendar year, a fiscal year is a 12-month period that organizations use for
+	column 'Fiscal Year'
+		lineageTag: 079ae19f-8bc4-4f1c-a08c-844fe812bed6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Year]
+		sortByColumn: 'Fiscal Year Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fiscal Year Number" column in the "Date" table is likely used to represent the fiscal year associated with each date entry in the dataset. This column is of the Int64 data type, indicating that it stores integer values, which
+	column 'Fiscal Year Number'
+		formatString: 0
+		lineageTag: 01947195-48d7-4b50-adfa-8195f2d5032b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fiscal Year Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Fiscal Year-Quarter'
+		lineageTag: 87fc09a6-40bd-4afd-b1cd-cfb67a12de9a
+
+		level Year
+			lineageTag: aa1d1b28-63c8-44af-a782-dfc8ecca6689
+			column: 'Fiscal Year'
+
+		level Quarter
+			lineageTag: f35a90b5-8cd5-4646-ab0a-c415a6cf956d
+			column: 'Fiscal Year Quarter'
+
+		level Month
+			lineageTag: 0079f7b1-0ac6-4a10-9f0a-6d1ebe4a98c7
+			column: 'Year Month'
+
+	hierarchy 'Fiscal Year-Month'
+		lineageTag: 16d4725c-a80f-41a1-a039-2a740c72d3f2
+
+		level Year
+			lineageTag: 7ae8a19d-d3e6-45a4-b15e-6eb446461ecc
+			column: 'Fiscal Year'
+
+		level Month
+			lineageTag: 4a864950-818c-4b3f-88ab-63d98183f3bd
+			column: 'Year Month'
+
+	partition Date = calculated
+		mode: import
+		source = ```
+				
+				--  
+				--     Configuration
+				--  
+				VAR __FirstFiscalMonth = 7
+				VAR __MonthsInYear = 12
+				-- Fiscal year as Calendar Year of :
+				-- 0 - First day of fiscal year
+				-- 1 - Last day of fiscal year
+				VAR __TypeStartFiscalYear = 1
+				----------------------------------------
+				VAR __OffsetFiscalMonthNumber = __MonthsInYear + 1 - (__MonthsInYear - 12)
+				VAR __Calendar = 
+				    VAR __FirstYear = YEAR ( MINX ( { MIN ( 'Card Transactions'[Date Report Created] ), MIN ( 'Card Transactions'[Date Submitted] ), MIN ( 'Card Transactions'[Date Created] ), MIN ( 'Card Transactions'[Date Transaction] ), MIN ( 'Card Transactions'[Date Posting] ), MIN ( 'Card Transactions'[Date Billing] ) }, ''[Value] ) )
+				    VAR __LastYear =  YEAR ( MAXX ( { MAX ( 'Card Transactions'[Date Report Created] ), MAX ( 'Card Transactions'[Date Submitted] ), MAX ( 'Card Transactions'[Date Created] ), MAX ( 'Card Transactions'[Date Transaction] ), MAX ( 'Card Transactions'[Date Posting] ), MAX ( 'Card Transactions'[Date Billing] ) }, ''[Value] ) )
+				    RETURN CALENDAR (
+				        DATE ( __FirstYear, 1, 1 ),
+				        DATE ( __LastYear, 12, 31 )
+				    )
+				VAR __Step3 = 
+				    GENERATE (
+				        __Calendar,
+				        VAR __IsStandardLocale = IF ( FORMAT( DATE( 2000, 1, 1 ), "oooo", "en-AU" ) = "oooo", TRUE, FALSE )
+				        VAR __MonthFormatString = IF( __IsStandardLocale, "mmm", "ooo" )
+				        VAR __Date = [Date]
+				        VAR __YearMonthNumber = YEAR ( __Date ) * __MonthsInYear + MONTH ( __Date ) - 1
+				        VAR __FiscalMonthNumber = MOD ( __YearMonthNumber + 1 * (__FirstFiscalMonth > 1) * (__MonthsInYear + 1 - __FirstFiscalMonth), __MonthsInYear ) + 1
+				        VAR __MonthNumber = 
+				            IF (
+				                __FiscalMonthNumber <= 12 && __FirstFiscalMonth > 1,
+				                __FiscalMonthNumber + __FirstFiscalMonth
+				                    - IF (
+				                        __FiscalMonthNumber > (__OffsetFiscalMonthNumber - __FirstFiscalMonth),
+				                        __OffsetFiscalMonthNumber,
+				                        1
+				                    ),
+				                __FiscalMonthNumber
+				            )
+				        VAR __FiscalYearNumber = QUOTIENT ( __YearMonthNumber + __TypeStartFiscalYear * (__FirstFiscalMonth > 1) * (__MonthsInYear + 1 - __FirstFiscalMonth), __MonthsInYear )
+				        VAR __YearNumber = __FiscalYearNumber - 1 * (__MonthNumber > __FiscalMonthNumber)
+				        VAR __MonthDate = DATE ( __YearNumber, __MonthNumber, 1 )
+				        VAR __FiscalMonthInQuarterNumber = MOD ( __FiscalMonthNumber - 1, 3 ) + 1 + 3 * ( __MonthNumber > 12 )
+				        VAR __FiscalQuarterNumber = MIN ( ROUNDUP ( __FiscalMonthNumber / 3, 0 ), 4 )
+				        VAR __FiscalYearQuarterNumber = __FiscalYearNumber * 4 + __FiscalQuarterNumber - 1
+				        RETURN ROW ( 
+				            "Year Month Key", __YearNumber * 100 + __MonthNumber,
+				            "Year Month", 
+				                IF (
+				                    __MonthNumber > 12,
+				                    FORMAT ( __MonthNumber, "@_M_@00", "en-AU" ) & FORMAT ( __YearNumber, " 0000", "en-AU" ),
+				                    FORMAT ( __MonthDate, __MonthFormatString & " yy", "en-AU" )
+				                ),
+				            "Year Month Number", __YearMonthNumber,
+				            "Fiscal Month", 
+				                IF (
+				                    __MonthNumber > 12,
+				                    FORMAT ( __MonthNumber, "@_M_@00", "en-AU" ),
+				                    FORMAT ( __MonthDate, __MonthFormatString, "en-AU" )
+				                ),
+				            "Fiscal Month Number", __FiscalMonthNumber,
+				            "Fiscal Month in Quarter Number", __FiscalMonthInQuarterNumber,
+				            "Fiscal Quarter", FORMAT( __FiscalQuarterNumber, "\F\Q0", "en-AU" ),
+				            "Fiscal Year Quarter", FORMAT ( __FiscalQuarterNumber, "\F\Q0", "en-AU" ) & "-" & FORMAT ( __FiscalYearNumber, "0000", "en-AU" ),
+				            "Fiscal Year Quarter Number", __FiscalYearQuarterNumber,
+				            "Fiscal Year", FORMAT ( __FiscalYearNumber, "\F\Y 0000", "en-AU" ),
+				            "Fiscal Year Number", __FiscalYearNumber 
+				        )
+				    )
+				RETURN
+				    __Step3
+				```
+
+	annotation SQLBI_Template = Dates
+
+	annotation SQLBI_TemplateTable = Date
+
+	annotation SQLBI_CalendarType = Fiscal
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["SNOWFLAKE_SCHEMA_ARCHITECTURE","REDUCE_USAGE_OF_CALCULATED_TABLES"]}
+

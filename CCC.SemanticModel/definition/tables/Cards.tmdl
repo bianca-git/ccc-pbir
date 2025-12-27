@@ -1,0 +1,182 @@
+/// The "Cards" table is designed to manage and track corporate credit card information for employees within an organization. Each row in the table represents a unique card issued to an employee. The table includes the following columns:
+/// 
+/// - **Employee ID**: A unique identifier for the employee to whom the card is issued.
+/// - **Card
+table Cards
+	lineageTag: ad02ea65-6dde-429d-b3b3-aa8efa4de472
+
+	/// The "Employee ID" column in the "Cards" table is likely used as a unique identifier for each employee within the dataset. Given its data type of Int64, it can store a large range of integer values, which is suitable for
+	column 'Employee ID'
+		dataType: int64
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 26e55547-6544-43a9-b334-95db2f87561c
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Card Holder Name" column in the "Cards" table is a string data type, indicating that it stores textual data. This column likely contains the names of individuals or entities that hold a card, such as a credit card, debit
+	column 'Card Holder Name'
+		dataType: string
+		lineageTag: 82bb2ebf-79f8-464c-a5fe-041095f34d84
+		summarizeBy: none
+		sourceColumn: Card Holder Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Date Opened" column in the "Cards" table is likely used to record the specific date and time when a card account was initially opened or activated. This column is of the DateTime data type, which allows it to store
+	column 'Date Opened'
+		dataType: dateTime
+		formatString: d MMM yy
+		lineageTag: de36c98a-e331-47ec-8680-1307267ad83d
+		summarizeBy: none
+		sourceColumn: Date Opened
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// The "Status" column in the "Cards" table is likely used to represent the current state or condition of each card entry within the dataset. Given its data type as a string, this column may contain textual descriptors that indicate various stages or
+	column Status
+		dataType: string
+		lineageTag: dd15fe26-6f08-44e5-b71b-04e06d9bf680
+		summarizeBy: none
+		sourceColumn: Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Monthly Card Limit" column in the "Cards" table is likely used to define the maximum spending amount allowed on a card within a given month. This column, with an Int64 data type, suggests that it stores integer values,
+	column 'Monthly Card Limit'
+		dataType: int64
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: 08ef98df-ab6b-4abd-948e-d37e719c8ac1
+		summarizeBy: sum
+		sourceColumn: Monthly Card Limit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Email" column in the "Cards" table is likely used to store the email addresses associated with each card entry. Given its data type as a string, this column is designed to hold text data, specifically formatted as email addresses (
+	column Email
+		dataType: string
+		lineageTag: f6f94cda-cd57-4d32-bc59-98fcddf207a6
+		summarizeBy: none
+		sourceColumn: Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES"]}
+
+	/// The "Expiry Date" column in the "Cards" table is likely used to store the expiration date of various types of cards, such as credit cards, membership cards, or identification cards. The data type is DateTime, which allows for
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: d MMM yy
+		lineageTag: 2ba04e11-d2ec-4b2d-9304-d560c11e021d
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// The "Card Number" column in the "Cards" table is likely used to store unique identifiers for individual cards within a dataset. Given its data type as a string, this column is designed to accommodate alphanumeric characters, which is common for
+	column 'Card Number'
+		dataType: string
+		lineageTag: ab910e13-ab8a-44a2-af27-f3d648d0778d
+		summarizeBy: none
+		sourceColumn: Card Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Report Status" column in the "Cards" table is likely used to indicate the current state or condition of a report associated with each card entry. As a string data type, this column can contain various textual values that describe the status
+	column 'Report Status'
+		dataType: string
+		lineageTag: 6db45caa-3958-4e58-9c13-3e854271b619
+		summarizeBy: none
+		sourceColumn: Report Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Card Account Id" column in the "Cards" table is likely a unique identifier assigned to each card account within the dataset. As a string data type, it may contain alphanumeric characters, allowing for a wide range of unique identifiers
+	column 'Card Account Id'
+		dataType: string
+		isKey
+		isAvailableInMdx: false
+		lineageTag: 9d929b44-ceee-4d60-aa79-78e6521bd4f0
+		summarizeBy: none
+		sourceColumn: Card Account Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_REDUNDANT_COLUMNS_IN_RELATED_TABLES","RELATIONSHIP_COLUMNS_SHOULD_BE_OF_INTEGER_DATA_TYPE"]}
+
+	/// The "Is Suspended" column in the "Cards" table is a Boolean data type, indicating that it stores binary values: TRUE or FALSE. This column likely serves the purpose of identifying whether a particular card is currently suspended or not.
+	column 'Is Suspended'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4a027f9c-8db8-4f49-b8d8-ad577f83d7d2
+		summarizeBy: none
+		sourceColumn: Is Suspended
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Is Pending Activation" column in the "Cards" table is a Boolean data type, indicating that it stores binary values: TRUE or FALSE. This column likely serves the purpose of identifying whether a card is awaiting activation. A value of
+	column 'Is Pending Activation'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 153dbe56-6275-4305-84d2-cfadc909e6f4
+		summarizeBy: none
+		sourceColumn: Is Pending Activation
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cards = m
+		mode: import
+		source =
+				let
+				  Source = PowerPlatform.Dataflows([]),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"f0f6e46b-24e7-4e56-96c5-03a73f7f1665" = Workspaces{[workspaceId="f0f6e46b-24e7-4e56-96c5-03a73f7f1665"]}[Data],
+				    #"05caf0aa-1f2f-49d5-a1da-f3546c8c2dcb" = #"f0f6e46b-24e7-4e56-96c5-03a73f7f1665"{[dataflowId="05caf0aa-1f2f-49d5-a1da-f3546c8c2dcb"]}[Data],
+				    shpt_CBACardholders_ = #"05caf0aa-1f2f-49d5-a1da-f3546c8c2dcb"{[entity="shpt_CBACardholders",version=""]}[Data],
+				    #"Added Conditional Column" = Table.AddColumn(shpt_CBACardholders_, "Is Suspended", each if [Report Status] = "Suspended" then "true" else "false"),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Added Conditional Column", "Is Pending Activation", each if [Status Reason] = "Pending Activation" then "true" else "false"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Added Conditional Column1",{{"Is Suspended", type logical}, {"Is Pending Activation", type logical}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([Status] = "Opened")),
+				#"Columns removed by Measure Killer"= Table.SelectColumns(#"Filtered Rows",{"Is Pending Activation","Monthly Card Limit","Date Opened","Is Suspended","Card Number","Employee ID","Email","Report Status","Card Holder Name","Expiry Date","Card Account Id","Status"})
+				in
+				#"Columns removed by Measure Killer"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["SNOWFLAKE_SCHEMA_ARCHITECTURE"]}
+

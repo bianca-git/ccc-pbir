@@ -1,0 +1,21 @@
+createOrReplace
+
+	ref table 'All Measures'
+
+		measure 'New' = 
+			VAR _CurrentSelection = SELECTEDVALUE('Structure Status'[Report Status], "Show All")
+			VAR _EndDate = TODAY()
+			VAR _StartDate = TODAY() - 7
+			VAR _Result = 
+				CALCULATE(
+					[$],
+					'Card Transactions'[Date Transaction] >= _StartDate,
+					'Card Transactions'[Date Transaction] <= _EndDate,
+					SWITCH( _CurrentSelection,
+						"Acquitted", 'Card Transactions'[Is Acquitted],
+						"Not Acquitted", NOT('Card Transactions'[Is Acquitted]),
+						TRUE()
+					)
+				)
+			RETURN 
+				_Result

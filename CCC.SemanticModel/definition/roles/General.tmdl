@@ -1,0 +1,15 @@
+role General
+	modelPermission: read
+
+	tablePermission Employees =
+			PATHCONTAINS(
+			    Employees[Name Path],
+			    LOOKUPVALUE(Employees[Full Name w/ Job Title],Employees[Email],USERPRINCIPALNAME())
+			)
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["CHECK_IF_DYNAMIC_ROW_LEVEL_SECURITY_(RLS)_IS_NECESSARY"]}
+
+	annotation PBI_Id = 3c2cb2e5af524d85887b97dac2d20e17
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REMOVE_ROLES_WITH_NO_MEMBERS"]}
+

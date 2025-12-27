@@ -1,0 +1,61 @@
+/// The "Structure Organisation" table is likely designed to define and manage the hierarchical or structural organization of a business entity. 
+/// 
+/// - **Reporting**: This column probably indicates the reporting relationships within the organization. It could contain data such as department names, team names, or individual roles that are responsible for reporting to higher levels in
+table 'Structure Organisation'
+	lineageTag: 8942c4ea-9978-4a62-8130-eac85558227a
+
+	/// The "Reporting" column in the "Structure Organisation" table is likely designed to capture hierarchical or relational information about the organizational structure. Given its data type as a string, this column may contain textual identifiers or descriptions that denote reporting lines or relationships
+	column Reporting
+		lineageTag: 2f46d794-9054-433c-83fa-f94bf1ed39f2
+		summarizeBy: none
+		sourceColumn: [Value1]
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Fields" column in the "Structure Organisation" table is likely designed to store categorical or descriptive information about various aspects or attributes of the organizational structure. Given its data type as a string, this column may contain text entries that describe specific
+	column Fields
+		isAvailableInMdx: false
+		lineageTag: daee5630-4adc-4014-abf5-5d2fc6035778
+		summarizeBy: none
+		sourceColumn: [Value2]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	/// The "Order" column in the "Structure Organisation" table, with a data type of Int64, is likely used to define a hierarchical or sequential arrangement of organizational elements within the dataset. This column could serve several purposes, such as:
+	column Order
+		formatString: 0
+		isAvailableInMdx: false
+		lineageTag: c98f696a-7e12-4804-8064-7ebd6c032650
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition 'Structure Organisation' = calculated
+		mode: import
+		source =
+				
+				{
+					("Reporting", NAMEOF('Employees'[NameJobProfile#001]), 0),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#002]), 1),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#003]), 2),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#004]), 3),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#005]), 4),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#006]), 5),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#007]), 6),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#008]), 7),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#009]), 8),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#010]), 9),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#011]), 10),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#012]), 11),
+					("Reporting", NAMEOF('Employees'[NameJobProfile#013]), 12)
+				}
+
+	annotation PBI_Id = fb5891659d544716aae59a082f972f40
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REDUCE_USAGE_OF_CALCULATED_TABLES","ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+

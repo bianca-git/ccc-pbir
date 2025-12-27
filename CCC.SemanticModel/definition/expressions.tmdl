@@ -1,0 +1,52 @@
+/// This parameter specifies the workspace name used to dynamically connect to Power Platform dataflows.
+expression Workspace = "FinanceBI_Dev" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f9ab312a-4854-47f1-9ef1-d72e411fede7
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// These employee id's identify the Finance leaders whose teams need Admin level access to the Corporate Credit Card Compass. Use with caution.
+expression FinanceMgrs = "stephen.ogorman@salvationarmy.org.au" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 1b7a2f6d-9b73-4514-b682-55b9e62d3bce
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'Error Checks' =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"f0f6e46b-24e7-4e56-96c5-03a73f7f1665" = Workspaces{[workspaceId="f0f6e46b-24e7-4e56-96c5-03a73f7f1665"]}[Data],
+		    #"50dc0745-79be-4d7b-8bcb-46591ed93aaa" = #"f0f6e46b-24e7-4e56-96c5-03a73f7f1665"{[dataflowId="50dc0745-79be-4d7b-8bcb-46591ed93aaa"]}[Data],
+		    #"Error Checks_" = #"50dc0745-79be-4d7b-8bcb-46591ed93aaa"{[entity="Error Checks",version=""]}[Data],
+		    #"Sorted Rows" = Table.Sort(#"Error Checks_",{{"Date Created", Order.Descending}})
+		in
+		    #"Sorted Rows"
+	lineageTag: f61ebeed-7b22-4cb6-a3c7-da531df66166
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+/// These employee id's identify the Finance leaders whose teams need Admin level access to the Corporate Credit Card Compass. Use with caution.
+expression InternalAuditMgrs = "bianca.workman@salvationarmy.org.au" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 779e79ff-d6cd-4809-b936-de608c7210ca
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// This is the list of other admins required. Needs to be formatted like a JSON array - [] around all values, each email address surrounded by double quotes, and seperated by commas.
+expression AdditionalAdminArray = "[""matt.whitbread@salvationarmy.org.au"", ""bianca.wilkinson@salvationarmy.org.au"", ""minoo.gupta@salvationarmy.org.au"", ""yvette.price@salvationarmy.org.au"", ""ivana.amer@salvationarmy.org.au"" ]" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8c1fc36c-49ee-440e-a028-17419f5f8f86
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

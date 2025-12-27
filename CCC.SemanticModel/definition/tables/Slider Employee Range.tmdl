@@ -1,0 +1,26 @@
+table 'Slider Employee Range'
+	lineageTag: 07b68a68-63e0-4239-9bf9-2e0f8091577c
+
+	measure 'Slider Employee Range Value' = SELECTEDVALUE('Slider Employee Range'[Slider Employee Range])
+		formatString: 0
+		lineageTag: c5c5bf4b-aeec-43bd-92bb-0d09bec2192f
+
+	column 'Slider Employee Range'
+		formatString: 0
+		lineageTag: 3127691d-6f2a-4b69-83f9-3535a2c25b5c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Slider Employee Range' = calculated
+		mode: import
+		source = GENERATESERIES(MIN(Employees[Name Path Level]), max(Employees[Name Path Level]), 1)
+
+	annotation PBI_Id = 57f38d9bc1f3413db6edc657fe47f9b8
+

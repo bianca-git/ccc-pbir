@@ -1,0 +1,478 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.97",
+        "report": "2.0.97",
+        "page": "1.3.97"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Salvation_Army_Theme11285615205413069.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.98",
+        "report": "2.0.98",
+        "page": "1.3.98"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "da922634149cf68767eb",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Portfolio"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "requireSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "26218c7661c9a334a4f6",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Department"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "requireSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "f87891c2a02e0ed16121",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Business Unit"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "d4fa9a3f7c77505bf1fd",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Organization"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "requireSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "69ac5e7f0f24c88641ac",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Management Level"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "requireSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "8ae10352904290b42a14",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Employees"
+              }
+            },
+            "Property": "Has Been Issued A Card"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "e",
+              "Entity": "Employees",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "e"
+                          }
+                        },
+                        "Property": "Has Been Issued A Card"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true,
+        "isLockedInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "requireSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Middle'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "socialNetworkGraph99E9F31DDFD7429BACA50118466E4D11"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Background4578140166048087.svg",
+          "path": "Background4578140166048087.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Store_Location_Icon9652054803665151.svg",
+          "path": "Store_Location_Icon9652054803665151.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Business_Hierarchy_Icon4324889181035124.svg",
+          "path": "Business_Hierarchy_Icon4324889181035124.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Binocular_1_Icon08951213655560608.png",
+          "path": "Binocular_1_Icon08951213655560608.png",
+          "type": "Image"
+        },
+        {
+          "name": "Compass_2_Icon5881108364742659.png",
+          "path": "Compass_2_Icon5881108364742659.png",
+          "type": "Image"
+        },
+        {
+          "name": "View_2_Icon12678241897405473.png",
+          "path": "View_2_Icon12678241897405473.png",
+          "type": "Image"
+        },
+        {
+          "name": "Background0710612937698285.svg",
+          "path": "Background0710612937698285.svg",
+          "type": "Image"
+        },
+        {
+          "name": "vecteezy_abstract-boxes-backgr3471519742364825.jpg",
+          "path": "vecteezy_abstract-boxes-backgr3471519742364825.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "vecteezy_abstract-boxes-backgr04009582269857448.jpg",
+          "path": "vecteezy_abstract-boxes-backgr04009582269857448.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "vecteezy_abstract-boxes-backgr5391793442474596.jpg",
+          "path": "vecteezy_abstract-boxes-backgr5391793442474596.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Compass_2_Icon9691218792740803.png",
+          "path": "Compass_2_Icon9691218792740803.png",
+          "type": "Image"
+        },
+        {
+          "name": "Background9885806483845453.svg",
+          "path": "Background9885806483845453.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Cursor_Arrow_Icon529162355626549.png",
+          "path": "Cursor_Arrow_Icon529162355626549.png",
+          "type": "Image"
+        },
+        {
+          "name": "Business_Pick_User_Icon006375658529513273.png",
+          "path": "Business_Pick_User_Icon006375658529513273.png",
+          "type": "Image"
+        },
+        {
+          "name": "Business_Hierarchy_Icon8799544455790744.png",
+          "path": "Business_Hierarchy_Icon8799544455790744.png",
+          "type": "Image"
+        },
+        {
+          "name": "Wallet_Cash_Icon1982158720957775.png",
+          "path": "Wallet_Cash_Icon1982158720957775.png",
+          "type": "Image"
+        },
+        {
+          "name": "Cursor_Question_Hexagon_Icon5920023695944453.png",
+          "path": "Cursor_Question_Hexagon_Icon5920023695944453.png",
+          "type": "Image"
+        },
+        {
+          "name": "Email_Laptop_Icon6516575273703435.png",
+          "path": "Email_Laptop_Icon6516575273703435.png",
+          "type": "Image"
+        },
+        {
+          "name": "Layer_Hide_Icon21020253676620082.png",
+          "path": "Layer_Hide_Icon21020253676620082.png",
+          "type": "Image"
+        },
+        {
+          "name": "Business_Chat_4_Icon9236269184971481.png",
+          "path": "Business_Chat_4_Icon9236269184971481.png",
+          "type": "Image"
+        },
+        {
+          "name": "Salvation_Army_Theme11285615205413069.json",
+          "path": "Salvation_Army_Theme11285615205413069.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Pencil-Clipboard-Cyber8896133554382561.png",
+          "path": "Pencil-Clipboard-Cyber8896133554382561.png",
+          "type": "Image"
+        },
+        {
+          "name": "Credit_Card_Payment_Machine_Ic2864039722079287.png",
+          "path": "Credit_Card_Payment_Machine_Ic2864039722079287.png",
+          "type": "Image"
+        },
+        {
+          "name": "Cursor_Question_Hexagon_Icon6984715523186901.png",
+          "path": "Cursor_Question_Hexagon_Icon6984715523186901.png",
+          "type": "Image"
+        },
+        {
+          "name": "Background20236252470446903.svg",
+          "path": "Background20236252470446903.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Check_Double_Icon7252098948425745.png",
+          "path": "Check_Double_Icon7252098948425745.png",
+          "type": "Image"
+        },
+        {
+          "name": "HexagonBackground5728925532390682.jpg",
+          "path": "HexagonBackground5728925532390682.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "HexagonBackground4250190159038624.jpg",
+          "path": "HexagonBackground4250190159038624.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "HexagonBackground4663056074934474.jpg",
+          "path": "HexagonBackground4663056074934474.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "HexagonBackground6672419228617339.jpg",
+          "path": "HexagonBackground6672419228617339.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "HexagonBackground22418481858529438.jpg",
+          "path": "HexagonBackground22418481858529438.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Store_Location_Icon44738723716273776.png",
+          "path": "Store_Location_Icon44738723716273776.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "isPersistentUserStateDisabled": true,
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "None",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowInlineExploration": true,
+    "useEnhancedTooltips": true,
+    "useScaledTooltips": true,
+    "disableFilterPaneSearch": true,
+    "queryLimitOption": "Premium",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

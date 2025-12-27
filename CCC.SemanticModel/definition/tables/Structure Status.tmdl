@@ -1,0 +1,51 @@
+/// The "Structure Status" table is likely designed to categorize and prioritize different statuses of reports or projects within a business context. It contains two columns:
+/// 
+/// 1. **Report Status**: This column is expected to hold textual or categorical data representing the current state or phase of a report or project. Examples might include statuses such as
+table 'Structure Status'
+	lineageTag: 20dfb1f7-d0fd-424a-8466-7b21ea15a778
+
+	calculationGroup
+		precedence: 2
+
+		calculationItem 'Show All' = ```
+				
+					CALCULATE(SELECTEDMEASURE())
+				```
+
+		calculationItem 'Not Acquitted' =
+				
+				VAR _filtered_table =
+				    FILTER('Card Transactions',
+				    NOT(ISBLANK([Lvl]))&&NOT('Card Transactions'[Is Acquitted]))
+				RETURN
+				    CALCULATE(SELECTEDMEASURE(), _filtered_table)
+
+		calculationItem Acquitted =
+				
+				VAR _filtered_table =
+				    FILTER('Card Transactions',
+				    'Card Transactions'[Is Acquitted])
+				RETURN
+				    CALCULATE(SELECTEDMEASURE(), _filtered_table)
+
+	/// The "Report Status" column in the "Structure Status" table is likely used to indicate the current state or condition of a report related to a specific structure within the dataset. Given its data type as a string, this column probably contains descriptive
+	column 'Report Status'
+		dataType: string
+		lineageTag: db89c9f2-6599-4b23-961f-dd455ac0b881
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The "Ordinal" column in the "Structure Status" table, with a data type of Int64, likely serves as a sequential identifier or ranking mechanism within the dataset. This column is used to establish a specific order or priority among the entries
+	column Ordinal
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: d6265ddc-4dd8-4fbb-8895-cae2f33eaf1c
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

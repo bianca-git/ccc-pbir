@@ -1,0 +1,1558 @@
+/// The "All Measures" table is likely intended to serve as a centralized repository for calculated measures within a Power BI data model. Although currently blank, this table is typically used to store DAX (Data Analysis Expressions) measures that perform calculations on data from other tables in the model. By organizing measures in a dedicated table,
+table 'All Measures'
+	lineageTag: 96e88b2f-2983-4ac4-b320-05fc3f1d09a5
+
+	/// This DAX expression is designed to calculate the total sum of transaction amounts from a table named 'Card Transactions'. The calculation is performed under specific filtering conditions. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **CALCULATE Function**: This is a powerful DAX function used to modify the context in which data is
+	/// =====
+	/// 
+	/// CALCULATE(SUM('Card Transactions'[Amount]),KEEPFILTERS(NOT('Card Transactions'[Is Purchasing])))
+	measure $ =
+			
+			CALCULATE(SUM('Card Transactions'[Amount]),KEEPFILTERS(NOT('Card Transactions'[Is Purchasing])))
+		displayFolder: Aggregations
+		lineageTag: 7f005715-01b8-40e6-9ee4-ff21ac13faf2
+
+		formatStringDefinition = "\$#,0.00;(\$#,0.00);\$#,0.00"
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The provided DAX code snippet `COUNTROWS( 'Card Transactions' )` is a DAX function used in Power BI, SQL Server Analysis Services (SSAS) Tabular models, or Excel Power Pivot. This function is designed to count the number of rows in a specified table, which in this case is the
+	/// =====
+	/// COUNTROWS( 'Card Transactions' )
+	measure '# Transactions' = COUNTROWS( 'Card Transactions' )
+		formatString: #,0
+		displayFolder: Aggregations
+		lineageTag: 828f5572-d64a-4555-9e67-2a523a9c840d
+
+	/// This DAX expression is designed to calculate the maximum value of a specific column within a filtered table context. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **MAXX Function**: This is an iterator function in DAX that evaluates an expression for each row of a table and returns the maximum value. In this case
+	/// =====
+	/// MAXX(
+	///     FILTER(
+	///         Employees,
+	///         PATHCONTAINS(
+	///             Employees[Name Path],
+	///             Employees[Full Name w/ Job Title]
+	///         )
+	///     ),
+	///     Employees[Name Path Level]
+	/// )
+	measure 'Max Path Level' =
+			MAXX(
+			    FILTER(
+			        Employees,
+			        PATHCONTAINS(
+			            Employees[Name Path],
+			            Employees[Full Name w/ Job Title]
+			        )
+			    ),
+			    Employees[Name Path Level]
+			)
+		formatString: 0
+		displayFolder: Paths
+		lineageTag: 65d89ce4-0cd2-446b-b370-16f1c07e9962
+
+	/// This DAX expression is designed to calculate the minimum value of a specific column within a filtered context of a table. Let's break down the components of the code:
+	/// 
+	/// 1. **MINX Function**: This is an iterator function in DAX that evaluates an expression for each row of a table and returns the smallest value.
+	/// =====
+	/// MINX(
+	///     FILTER(
+	///         Employees,
+	///         PATHCONTAINS(
+	///             Employees[Name Path],
+	///             Employees[Full Name w/ Job Title]
+	///         )
+	///     ),
+	///     Employees[Name Path Level]
+	/// )
+	measure 'Min Path Level' =
+			MINX(
+			    FILTER(
+			        Employees,
+			        PATHCONTAINS(
+			            Employees[Name Path],
+			            Employees[Full Name w/ Job Title]
+			        )
+			    ),
+			    Employees[Name Path Level]
+			)
+		displayFolder: Paths
+		lineageTag: 1aae32bb-da8c-4a25-8526-ac426ddf244e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This piece of code is written in DAX (Data Analysis Expressions), which is a formula language used in Microsoft Power BI, Excel, and other data analysis tools. The code defines a variable and returns its value. Here's a detailed breakdown:
+	/// 
+	/// 1. **Variable Declaration**: 
+	///    - `VAR _validLevels`:
+	/// =====
+	/// 
+	/// VAR _validLevels = [Min Path Level] <= [Max Path Level]
+	/// RETURN
+	/// _validLevels
+	///        
+	measure 'Show Data' = ```
+			
+			VAR _validLevels = [Min Path Level] <= [Max Path Level]
+			RETURN
+			_validLevels
+			       
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: Paths
+		lineageTag: 22531672-3f89-4eb9-9bc8-192deaf21e40
+
+	/// This DAX expression is used to calculate the number of rows in the 'Cards' table, but with a specific context modification. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **CALCULATE Function**: This is a fundamental DAX function used to modify the filter context of an expression. It evaluates the expression
+	/// =====
+	/// 
+	/// CALCULATE(
+	///     COUNTROWS('Cards'),
+	///     USERELATIONSHIP('Cards'[Employee ID], Employees[Employee Id])
+	/// )
+	measure '# Open Cards' =
+			
+			CALCULATE(
+			    COUNTROWS('Cards'),
+			    USERELATIONSHIP('Cards'[Employee ID], Employees[Employee Id])
+			)
+		displayFolder: Cards
+		lineageTag: fea44192-ce2a-4932-8d83-1226f9920a8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code snippet is designed to calculate a specific measure or value from a data model, specifically focusing on the most recent billing date available in the 'Card Transactions' table. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration**: 
+	///    - `VAR _calculate`: This line declares a variable
+	/// =====
+	/// 
+	/// VAR _calculate = CALCULATE( [$],LASTDATE(ALL('Card Transactions'[Date Billing])))
+	/// RETURN
+	/// _calculate
+	measure '$ Current Month Spend' =
+			
+			VAR _calculate = CALCULATE( [$],LASTDATE(ALL('Card Transactions'[Date Billing])))
+			RETURN
+			_calculate
+		displayFolder: Cardholders
+		lineageTag: b3ea65a6-7aa1-4766-8c31-70c3cb56abb5
+
+		formatStringDefinition = "\$#,0.00;(\$#,0.00);\$#,0.00"
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX expression is used to calculate the sum of the 'Monthly Card Limit' from the 'Cards' table, but with a specific relationship context applied between the 'Cards' table and the 'Employees' table. Here's a detailed breakdown of the components:
+	/// 
+	/// 1. **CALCULATE Function**: This is a
+	/// =====
+	/// 
+	/// CALCULATE(
+	///     SUM('Cards'[Monthly Card Limit]),
+	///     USERELATIONSHIP('Cards'[Employee ID], Employees[Employee Id])
+	/// )
+	measure '$ Cardholder Limit' =
+			
+			CALCULATE(
+			    SUM('Cards'[Monthly Card Limit]),
+			    USERELATIONSHIP('Cards'[Employee ID], Employees[Employee Id])
+			)
+		displayFolder: Cardholders
+		lineageTag: 03f9a2a3-922a-4a8f-80cf-541b9915d25c
+
+		formatStringDefinition = "\$#,0.00;(\$#,0.00);\$#,0.00"
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This piece of code is written in DAX (Data Analysis Expressions), which is a formula language used in Microsoft Power BI, Excel, and other data analysis tools to create custom calculations on data models.
+	/// 
+	/// The code is using the `MIN` function, which returns the smallest value from a set of numbers. In this context
+	/// =====
+	/// 
+	/// MIN([$ Cardholder Limit], [$ Cardholder Limit] - [$ Current Month Spend])
+	measure '$ Card Balance' =
+			
+			MIN([$ Cardholder Limit], [$ Cardholder Limit] - [$ Current Month Spend])
+		displayFolder: Cardholders
+		lineageTag: 4fb2a8a7-d838-41ae-879b-f0ca1e70116a
+
+		formatStringDefinition = "\$#,0.00;(\$#,0.00);\$#,0.00"
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code snippet is designed to calculate the number of suspended cards from a 'Cards' table, but only under certain conditions. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration - _validLevels**: 
+	///    - The code begins by declaring a variable `_validLevels` which is assigned the
+	/// =====
+	/// 
+	/// VAR _validLevels = [Show Data]
+	/// VAR _suspendedCards =
+	///     CALCULATE(
+	///         COUNTROWS( 'Cards' ),
+	///         'Cards'[Report Status] = "Suspended",
+	///         RELATEDTABLE( Employees )
+	///     )
+	/// RETURN
+	///     IF(
+	///         _validLevels,
+	///         _suspendedCards
+	///     )
+	measure '# Suspended' =
+			
+			VAR _validLevels = [Show Data]
+			VAR _suspendedCards =
+			    CALCULATE(
+			        COUNTROWS( 'Cards' ),
+			        'Cards'[Report Status] = "Suspended",
+			        RELATEDTABLE( Employees )
+			    )
+			RETURN
+			    IF(
+			        _validLevels,
+			        _suspendedCards
+			    )
+		formatString: #,0
+		displayFolder: Cards
+		lineageTag: 9362c631-a4d7-4019-a5f5-bbf567e5d23f
+
+	/// This DAX code snippet is designed to calculate the number of "Opened" cards associated with employees who have a termination date. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration - _validLevels**: 
+	///    - The variable `_validLevels` is assigned the value of the column `[Show Data]
+	/// =====
+	/// 
+	/// VAR _validLevels = [Show Data]
+	/// VAR _terminatedCards =
+	///     CALCULATE(
+	///         COUNTROWS( 'Cards' ),
+	///         Cards[Status] == "Opened",
+	///         Employees[Date Terminated] <> BLANK(),
+	///         RELATEDTABLE( Employees )
+	///     )
+	/// RETURN
+	///     IF(
+	///         _validLevels,
+	///         _terminatedCards
+	///     )
+	measure '# Terminated' =
+			
+			VAR _validLevels = [Show Data]
+			VAR _terminatedCards =
+			    CALCULATE(
+			        COUNTROWS( 'Cards' ),
+			        Cards[Status] == "Opened",
+			        Employees[Date Terminated] <> BLANK(),
+			        RELATEDTABLE( Employees )
+			    )
+			RETURN
+			    IF(
+			        _validLevels,
+			        _terminatedCards
+			    )
+		formatString: #,0
+		displayFolder: Cards
+		lineageTag: 7f7ca479-b695-4ba7-abd9-0b02df4baf00
+
+	/// This DAX code snippet is designed to determine the role and identity of the current user based on their email address, which is retrieved using the `USERPRINCIPALNAME()` function. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration (`VAR _IsAdmin`)**:
+	///    - The code begins by
+	/// =====
+	/// 
+	/// VAR _IsAdmin = LOOKUPVALUE(Employees[Admin],Employees[Email],USERPRINCIPALNAME())
+	/// RETURN
+	/// IF(_IsAdmin,"[ADMIN ROLE]: ") & "Viewing As: "&LOOKUPVALUE(Employees[Full Name w/ Job Title],Employees[Email],USERPRINCIPALNAME())
+	measure Greeting =
+			
+			VAR _IsAdmin = LOOKUPVALUE(Employees[Admin],Employees[Email],USERPRINCIPALNAME())
+			RETURN
+			IF(_IsAdmin,"[ADMIN ROLE]: ") & "Viewing As: "&LOOKUPVALUE(Employees[Full Name w/ Job Title],Employees[Email],USERPRINCIPALNAME())
+		displayFolder: 1. Report Visuals\Credit Card
+		lineageTag: 11812621-9a73-4f31-a182-f148dc431865
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This piece of code is written in DAX (Data Analysis Expressions), which is a formula language used in Microsoft Power BI, Excel, and other data analysis tools. The code is constructing a URL by concatenating a base URL with a specific value retrieved from a column in a data model.
+	/// 
+	/// Here's a breakdown of the code
+	/// =====
+	/// "https://salvationarmy-au.coupahost.com/expense_reports/" & SELECTEDVALUE('Card Transactions'[Report Id])
+	measure 'Report URL' = "https://salvationarmy-au.coupahost.com/expense_reports/" & SELECTEDVALUE('Card Transactions'[Report Id])
+		displayFolder: 1. Report Visuals\Transactions
+		lineageTag: 657316b2-d5a1-455b-baee-5c4fc5c8b392
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This DAX code is designed to calculate and return a concatenated string of the top N merchant categories for a specific employee based on card transaction data. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable N**: 
+	///    - This variable determines the number of top categories to be selected. It checks if there
+	/// =====
+	/// 
+	/// VAR N =
+	///     IF(
+	///         HASONEVALUE('Structure Input Parameters'[Top N Input Parameter]),
+	///         [Top N Input Value],
+	///         1
+	///     )
+	/// 
+	/// VAR Categories =
+	///     ADDCOLUMNS(
+	///         SUMMARIZE(
+	///             ALL('Card Transactions'),
+	///             'Merchant Categories'[Category],
+	///             'Card Transactions'[Employee Id]
+	///         ),
+	///         "$", CALCULATE(
+	///                 [$],
+	///                 REMOVEFILTERS('Date')
+	///         )
+	///     )
+	/// 
+	/// VAR TopNCategories =
+	///     CONCATENATEX(
+	///         SELECTCOLUMNS(
+	///             TOPN(
+	///                 N,
+	///                 FILTER(
+	///                     Categories,
+	///                     'Card Transactions'[Employee ID] = SELECTEDVALUE('Employees'[Employee Id])
+	///                 ),
+	///                 [$],
+	///                 DESC
+	///             ),
+	///             [Category]
+	///         ),
+	///         [Category],
+	///         "
+	///     "
+	///     )
+	/// 
+	/// RETURN
+	///     TopNCategories
+	/// 
+	/// 
+	measure 'Top N Merchant Categories' = ```
+			
+			VAR N =
+			    IF(
+			        HASONEVALUE('Structure Input Parameters'[Top N Input Parameter]),
+			        [Top N Input Value],
+			        1
+			    )
+			
+			VAR Categories =
+			    ADDCOLUMNS(
+			        SUMMARIZE(
+			            ALL('Card Transactions'),
+			            'Merchant Categories'[Category],
+			            'Card Transactions'[Employee Id]
+			        ),
+			        "$", CALCULATE(
+			                [$],
+			                REMOVEFILTERS('Date')
+			        )
+			    )
+			
+			VAR TopNCategories =
+			    CONCATENATEX(
+			        SELECTCOLUMNS(
+			            TOPN(
+			                N,
+			                FILTER(
+			                    Categories,
+			                    'Card Transactions'[Employee ID] = SELECTEDVALUE('Employees'[Employee Id])
+			                ),
+			                [$],
+			                DESC
+			            ),
+			            [Category]
+			        ),
+			        [Category],
+			        "
+			    "
+			    )
+			
+			RETURN
+			    TopNCategories
+			
+			
+			```
+		displayFolder: 1. Report Visuals\Top N Category Spend
+		lineageTag: cf4566d7-b2ff-4ad2-a4da-e3581c8a3a7a
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX expression is designed to calculate the number of rows in the 'Cards' table where the 'Date Opened' column falls within the last 30 days, including today. Here's a breakdown of the components:
+	/// 
+	/// 1. **CALCULATE Function**: This is a powerful DAX function used to modify the
+	/// =====
+	/// 
+	/// CALCULATE(
+	///     COUNTROWS('Cards'),
+	///     KEEPFILTERS(
+	///         'Cards'[Date Opened] >= TODAY() - 30
+	///     )
+	/// )
+	/// 
+	measure '# New Cards (Last 1 Month)' = ```
+			
+			CALCULATE(
+			    COUNTROWS('Cards'),
+			    KEEPFILTERS(
+			        'Cards'[Date Opened] >= TODAY() - 30
+			    )
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Cards
+		lineageTag: e3658301-ff7b-4dbc-bccd-da61e5224e05
+
+	/// This piece of code is written in DAX (Data Analysis Expressions), which is a formula language used in Microsoft Power BI, Excel, and other data analysis tools. The code is constructing a dynamic URL by concatenating a base URL with a specific identifier related to a selected transaction.
+	/// 
+	/// Here's a breakdown of the code:
+	/// 
+	/// 1
+	/// =====
+	/// [Report URL] &  "#lineDetails_" & SELECTEDVALUE('Card Transactions'[Transaction Id])
+	measure 'Line Item URL' = [Report URL] &  "#lineDetails_" & SELECTEDVALUE('Card Transactions'[Transaction Id])
+		displayFolder: 1. Report Visuals\Transactions
+		lineageTag: cbac3b92-c621-4b00-894f-efb81cb0c26d
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This DAX code snippet is designed to create a formatted label for a specific item within a data model, typically used in Power BI for dynamic reporting. Here's a breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration:**
+	///    - `VAR _itemName`: This variable captures the currently selected value from the 'Category Group
+	/// =====
+	/// 
+	/// VAR _itemName = SELECTEDVALUE('Merchant Categories'[Category Group])
+	/// VAR _value = FORMAT([$],"$ #,##0;($#,##0.00);-")
+	/// VAR _label = IF(_value = BLANK(), _itemName , _itemName & " | " & _value )
+	/// RETURN
+	/// _label
+	measure 'Bar Chart Labels - Category Groups' =
+			
+			VAR _itemName = SELECTEDVALUE('Merchant Categories'[Category Group])
+			VAR _value = FORMAT([$],"$ #,##0;($#,##0.00);-")
+			VAR _label = IF(_value = BLANK(), _itemName , _itemName & " | " & _value )
+			RETURN
+			_label
+		displayFolder: 1. Report Visuals\Top N Category Spend
+		lineageTag: eb6f2d41-7c2c-453a-b015-20fa63945785
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This piece of code is written in DAX (Data Analysis Expressions), which is a formula language used in Microsoft Power BI, Excel, and other data analysis tools. The code defines a measure or calculated column that evaluates a condition and returns a value based on that condition.
+	/// 
+	/// Here's a breakdown of the code:
+	/// 
+	/// 1. **
+	/// =====
+	/// 
+	/// VAR _validLevels = [$] > 0
+	/// VAR _calculate = [$]
+	/// RETURN
+	/// IF( _validLevels, _calculate)
+	measure '$ Charts (No Negatives)' =
+			
+			VAR _validLevels = [$] > 0
+			VAR _calculate = [$]
+			RETURN
+			IF( _validLevels, _calculate)
+		displayFolder: Aggregations
+		lineageTag: 05c79721-360f-466d-b164-3cb457b9de9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX expression is designed to calculate the maximum value of a specific measure, `[$ Charts (No Negatives)]`, across distinct category groups within the 'Merchant Categories' table. Here's a breakdown of the components and their functions:
+	/// 
+	/// 1. **CALCULATE Function**: This is a powerful DAX function used
+	/// =====
+	/// CALCULATE (MAXX (DISTINCT ( 'Merchant Categories'[Category Group] ),CALCULATE ( [$ Charts (No Negatives)] ) ),ALLSELECTED ( 'Merchant Categories' ))
+	measure 'Max All Category Groups' = CALCULATE (MAXX (DISTINCT ( 'Merchant Categories'[Category Group] ),CALCULATE ( [$ Charts (No Negatives)] ) ),ALLSELECTED ( 'Merchant Categories' ))
+		displayFolder: Aggregations
+		lineageTag: 86650c1d-5c78-43ec-80ff-352eecde668c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The provided DAX code calculates the average number of days between the "Date Created" and "Date Approved" for each transaction in the 'Card Transactions' table. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **AVERAGEX Function**: This is an iterator function in DAX that evaluates an expression for each
+	/// =====
+	/// 
+	/// AVERAGEX(
+	///     'Card Transactions',
+	///     DATEDIFF('Card Transactions'[Date Created], 'Card Transactions'[Date Approved], DAY)
+	/// )
+	/// 
+	measure 'Avg days to Acquit' = ```
+			
+			AVERAGEX(
+			    'Card Transactions',
+			    DATEDIFF('Card Transactions'[Date Created], 'Card Transactions'[Date Approved], DAY)
+			)
+			
+			```
+		displayFolder: Timeline
+		lineageTag: 65454124-370a-40b5-b1f8-71670b7adcaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code snippet is a conditional statement that checks the value of a boolean field or variable named `[Show Banner]`. If `[Show Banner]` evaluates to `TRUE`, the code returns a string containing an SVG (Scalable Vector Graphics) markup. This SVG markup is a vector image format for two-dimensional graphics
+	/// =====
+	/// IF([Show Banner],"<svg viewBox='0 0 2360.005 1060' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'><use xlink:href='#prefix___Image1' y='277' width='2360' height='490'/><path d='M2319.997 860.002l40-160h-40v160zM40 860.002l-40-160h40v160z' fill='#40694a'/><path d='M2299.92 480c5.32 0 10.43 2.19 14.2 6.088 3.76 3.898 5.88 9.185 5.88 14.698v357.669c0 5.714-2.19 11.194-6.1 15.235-3.9 4.04-9.19 6.31-14.71 6.31H60.814c-5.52 0-10.814-2.27-14.718-6.31-3.903-4.041-6.096-9.521-6.096-15.235V499.702C40 488.821 48.522 480 59.034 480H2299.92z' fill='url(#prefix___Linear2)' transform='matrix(1.03509 0 0 1 -41.404 -160)'/><defs><linearGradient id='prefix___Linear2' x1='0' y1='0' x2='1' y2='0' gradientUnits='userSpaceOnUse' gradientTransform='matrix(0 400 -2202.89 0 1268.23 480)'><stop offset='0' stop-color='#00ff7d'/><stop offset='1' stop-color='#00bab6'/></linearGradient><image id='prefix___Image1' width='2360' height='490' fill='#000'/></defs></svg>")
+	measure Banner = IF([Show Banner],"<svg viewBox='0 0 2360.005 1060' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' fill-rule='evenodd' clip-rule='evenodd' stroke-linejoin='round' stroke-miterlimit='2'><use xlink:href='#prefix___Image1' y='277' width='2360' height='490'/><path d='M2319.997 860.002l40-160h-40v160zM40 860.002l-40-160h40v160z' fill='#40694a'/><path d='M2299.92 480c5.32 0 10.43 2.19 14.2 6.088 3.76 3.898 5.88 9.185 5.88 14.698v357.669c0 5.714-2.19 11.194-6.1 15.235-3.9 4.04-9.19 6.31-14.71 6.31H60.814c-5.52 0-10.814-2.27-14.718-6.31-3.903-4.041-6.096-9.521-6.096-15.235V499.702C40 488.821 48.522 480 59.034 480H2299.92z' fill='url(#prefix___Linear2)' transform='matrix(1.03509 0 0 1 -41.404 -160)'/><defs><linearGradient id='prefix___Linear2' x1='0' y1='0' x2='1' y2='0' gradientUnits='userSpaceOnUse' gradientTransform='matrix(0 400 -2202.89 0 1268.23 480)'><stop offset='0' stop-color='#00ff7d'/><stop offset='1' stop-color='#00bab6'/></linearGradient><image id='prefix___Image1' width='2360' height='490' fill='#000'/></defs></svg>")
+		displayFolder: 1. Report Visuals\Credit Card
+		lineageTag: a1ec0854-d366-4291-b76c-28216d47e506
+		dataCategory: ImageUrl
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The provided code is an SVG (Scalable Vector Graphics) markup that defines a complex graphical representation, likely for a credit card design. This SVG includes several elements and attributes to create a visually appealing card layout. Here's a breakdown of the key components:
+	/// 
+	/// 1. **SVG Element**: The root `<svg>` element defines
+	/// =====
+	/// 
+	/// "<svg xmlns=' http://www.w3.org/2000/svg' viewBox='0 0 2630 1600' style='padding:20px;' fill='none'>
+	///  <defs><linearGradient id='prefix__b' x1='-269.19' y1='1332.34' x2='2963.92' y2='-921.47' gradientTransform='matrix(1 0 0 -1 0 1028)' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#c9c9cb' /><stop offset='.07' stop-color='#c9c9cb' /><stop offset='.45' stop-color='#8d97a0' /><stop offset='.77' stop-color='#687a84' /><stop offset='1' stop-color='#73818a' /></linearGradient><linearGradient id='prefix__c' x1='270.01' y1='108.84' x2='624.51' y2='345.17' gradientTransform='matrix(1 0 0 -1 0 1028)' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#8d97a0' /><stop offset='.21' stop-color='#c3932f' /><stop offset='.29' stop-color='#c79836' /><stop offset='.35' stop-color='#cca142' /><stop offset='.39' stop-color='#d4ae53' /><stop offset='.43' stop-color='#dfbe69' /><stop offset='.46' stop-color='#ebd283' /><stop offset='.47' stop-color='#eed688' /><stop offset='.47' stop-color='#ebd283' /><stop offset='.51' stop-color='#dfbe69' /><stop offset='.55' stop-color='#d4ae53' /><stop offset='.6' stop-color='#cca142' /><stop offset='.67' stop-color='#c79836' /><stop offset='.75' stop-color='#c3932f' /><stop offset='1' stop-color='#c3922e' /></linearGradient><clipPath id='prefix__a'><rect width='2630' height='1600' rx='100' ry='100' fill='none' /></clipPath><filter id='prefix__d' color-interpolation-filters='sRGB' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse'><feGaussianBlur in='SourceAlpha' stdDeviation='4' result='blur' /><feOffset in='blur' dx='4' dy='4' result='offsetBlur' /><feSpecularLighting in='blur' surfaceScale='5' specularConstant='.75' specularExponent='20' result='highlight' lighting-color='#bbb'><fePointLight x='-5000' y='-10000' z='20000' /></feSpecularLighting><feComposite in='highlight' in2='SourceAlpha' operator='in' result='highlightApplied' /><feComposite in='SourceGraphic' in2='highlightApplied' operator='arithmetic' k2='1' k3='1' result='highlightText' /><feMerge result='f479d333-0d8b-42de-95ff-0e413fcd19bf'><feMergeNode in='offsetBlur' /><feMergeNode in='highlightText' /></feMerge></filter></defs><g clip-path='url(#prefix__a)'><rect width='2630' height='1600' rx='14.44' ry='14.44' fill='url(#prefix__b)' /><path d='M2552.77-96L2716 72.28V-96h-163.23zm-600.14 0L2221 180.64V-96h-268.37z' fill='#3f3b3d' opacity='.2' /><path d='M2221-96v276.64L2489.37-96H2221z' fill='#5b5a5b' opacity='.2' /><path d='M1352.63-96L1621 180.64V-96h-268.37z' fill='#3f3b3d' opacity='.2' /><path d='M1621-96v276.64L1889.37-96H1621z' fill='#5b5a5b' opacity='.2' /><path d='M746.63-96L1015 180.64V-96H746.63z' fill='#3f3b3d' opacity='.2' /><path d='M1015-96v276.64L1283.37-96H1015z' fill='#5b5a5b' opacity='.2' /><path d='M146.63-96L415 180.64V-96H146.63z' fill='#3f3b3d' opacity='.2' /><path d='M415-96v276.64L683.37-96H415zm-490 0V63.65L79.9-96H-75z' fill='#5b5a5b' opacity='.2' /><path d='M2491.04-97l-269.66 278H2524V-97h-32.96z' opacity='.2' /><path d='M2222.83 181L2524 491.46V181h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2519-97v278h197V72.13L2551.93-97H2519z' fill='#231f21' opacity='.2' /><path d='M2716 181h-197v310.46l197-202.09V181z' fill='#5b5a5b' opacity='.2' /><path d='M1886.04-97l-269.66 278H1919V-97h-32.96z' opacity='.2' /><path d='M1617.83 181L1919 491.46V181h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1919-97v278h302.67L1951.96-97H1919z' fill='#231f21' opacity='.2' /><path d='M1919 491.46L2220.17 181H1919v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1285.04-97l-269.66 278H1318V-97h-32.96z' opacity='.2' /><path d='M1016.83 181L1318 491.46V181h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1318-97v278h302.67L1350.96-97H1318z' fill='#231f21' opacity='.2' /><path d='M1318 491.46L1619.17 181H1318v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M684.04-97L414.38 181H717V-97h-32.96z' opacity='.2' /><path d='M415.83 181L717 491.46V181H415.83z' fill='#3f3b3d' opacity='.2' /><path d='M717-97v278h302.67L749.96-97H717z' fill='#231f21' opacity='.2' /><path d='M717 491.46L1018.17 181H717v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M79.3-97L-75 63.43V181h187V-97H79.3z' opacity='.2' /><path d='M-75 181v117l187 193.46V181H-75z' fill='#3f3b3d' opacity='.2' /><path d='M112-97v278h302.67L144.96-97H112z' fill='#231f21' opacity='.2' /><path d='M112 491.46L413.17 181H112v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M2716 286.91L2519.96 489H2716V286.91z' opacity='.2' /><path d='M2716 489h-196.04L2716 691.09V489z' fill='#3f3b3d' opacity='.2' /><path d='M2221 178.54L1919.83 489H2221V178.54z' opacity='.2' /><path d='M1919.83 489L2221 799.46V489h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2221 489h301.17L2221 178.54V489z' fill='#231f21' opacity='.2' /><path d='M2221 799.46L2522.17 489H2221v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1621 178.54L1319.83 489H1621V178.54z' opacity='.2' /><path d='M1319.83 489L1621 799.46V489h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1621 489h301.17L1621 178.54V489z' fill='#231f21' opacity='.2' /><path d='M1621 799.46L1922.17 489H1621v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1015 178.54L713.83 489H1015V178.54z' opacity='.2' /><path d='M713.83 489L1015 799.46V489H713.83z' fill='#3f3b3d' opacity='.2' /><path d='M1015 489h301.17L1015 178.54V489z' fill='#231f21' opacity='.2' /><path d='M1015 799.46L1316.17 489H1015v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M415 178.54L113.83 489H415V178.54z' opacity='.2' /><path d='M113.83 489L415 799.46V489H113.83z' fill='#3f3b3d' opacity='.2' /><path d='M415 489h301.17L415 178.54V489z' fill='#231f21' opacity='.2' /><path d='M415 799.46L716.17 489H415v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M-75 295.54V489h187.71L-75 295.54z' fill='#231f21' opacity='.2' /><path d='M-75 489v193.46L112.71 489H-75z' fill='#5b5a5b' opacity='.2' /><path d='M2524 491.54L2222.83 802H2524V491.54z' opacity='.2' /><path d='M2222.83 802L2524 1112.46V802h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2716 693.63l-197-202.09V802h197V693.63z' fill='#231f21' opacity='.2' /><path d='M2716 802h-197v310.46l197-202.09V802z' fill='#5b5a5b' opacity='.2' /><path d='M1919 491.54L1617.83 802H1919V491.54z' opacity='.2' /><path d='M1617.83 802L1919 1112.46V802h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1919 802h301.17L1919 491.54V802z' fill='#231f21' opacity='.2' /><path d='M1919 1112.46L2220.17 802H1919v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1318 491.54L1016.83 802H1318V491.54z' opacity='.2' /><path d='M1016.83 802L1318 1112.46V802h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1318 802h301.17L1318 491.54V802z' fill='#231f21' opacity='.2' /><path d='M1318 1112.46L1619.17 802H1318v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M717 491.54L415.83 802H717V491.54z' opacity='.2' /><path d='M415.83 802L717 1112.46V802H415.83z' fill='#3f3b3d' opacity='.2' /><path d='M717 802h301.17L717 491.54V802z' fill='#231f21' opacity='.2' /><path d='M717 1112.46L1018.17 802H717v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M-75 685v117h187V491.54L-75 685z' opacity='.2' /><path d='M-75 802v117l187 193.46V802H-75z' fill='#3f3b3d' opacity='.2' /><path d='M112 802h301.17L112 491.54V802z' fill='#231f21' opacity='.2' /><path d='M112 1112.46L413.17 802H112v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M2716 907.91L2519.96 1110H2716V907.91z' opacity='.2' /><path d='M2716 1110h-196.04L2716 1312.09V1110z' fill='#3f3b3d' opacity='.2' /><path d='M2221 799.54L1919.83 1110H2221V799.54z' opacity='.2' /><path d='M1919.83 1110L2221 1420.46V1110h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2221 1110h301.17L2221 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M2221 1420.46L2522.17 1110H2221v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1621 799.54L1319.83 1110H1621V799.54z' opacity='.2' /><path d='M1319.83 1110L1621 1420.46V1110h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1621 1110h301.17L1621 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M1621 1420.46L1922.17 1110H1621v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1015 799.54L713.83 1110H1015V799.54z' opacity='.2' /><path d='M713.83 1110L1015 1420.46V1110H713.83z' fill='#3f3b3d' opacity='.2' /><path d='M1015 1110h301.17L1015 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M1015 1420.46L1316.17 1110H1015v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M415 799.54L113.83 1110H415V799.54z' opacity='.2' /><path d='M113.83 1110L415 1420.46V1110H113.83z' fill='#3f3b3d' opacity='.2' /><path d='M415 1110h301.17L415 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M415 1420.46L716.17 1110H415v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M-75 916.54V1110h187.71L-75 916.54z' fill='#231f21' opacity='.2' /><path d='M-75 1110v193.46L112.71 1110H-75z' fill='#5b5a5b' opacity='.2' /><path d='M2524 1112.54L2222.83 1423H2524v-310.46z' opacity='.2' /><path d='M2524 1696v-273h-304.14l264.86 273H2524z' fill='#3f3b3d' opacity='.2' /><path d='M2716 1314.63l-197-202.09V1423h197v-108.37z' fill='#231f21' opacity='.2' /><path d='M2716 1423h-197v273h39.1l157.9-163.6V1423z' fill='#5b5a5b' opacity='.2' /><path d='M1919 1112.54L1617.83 1423H1919v-310.46z' opacity='.2' /><path d='M1919 1696v-273h-304.14l264.86 273H1919z' fill='#3f3b3d' opacity='.2' /><path d='M1919 1423h301.17L1919 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M1958.28 1696l264.86-273H1919v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M1318 1112.54L1016.83 1423H1318v-310.46z' opacity='.2' /><path d='M1318 1696v-273h-304.14l264.86 273H1318z' fill='#3f3b3d' opacity='.2' /><path d='M1318 1423h301.17L1318 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M1357.28 1696l264.86-273H1318v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M717 1112.54L415.83 1423H717v-310.46z' opacity='.2' /><path d='M717 1696v-273H412.86l264.86 273H717z' fill='#3f3b3d' opacity='.2' /><path d='M717 1423h301.17L717 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M756.28 1696l264.86-273H717v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M-75 1306v117h187v-310.46L-75 1306z' opacity='.2' /><path d='M112 1696v-273H-75v118.15L73.24 1696H112z' fill='#3f3b3d' opacity='.2' /><path d='M112 1423h301.17L112 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M151.28 1696l264.86-273H112v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M2716 1528.03L2558.88 1690H2716v-161.97zM2221 1690v-270.33L1958.74 1690H2221z' opacity='.2' /><path d='M2483.26 1690L2221 1419.67V1690h262.26z' fill='#231f21' opacity='.2' /><path d='M1621 1690v-270.33L1358.74 1690H1621z' opacity='.2' /><path d='M1883.26 1690L1621 1419.67V1690h262.26z' fill='#231f21' opacity='.2' /><path d='M1015 1690v-270.33L752.74 1690H1015z' opacity='.2' /><path d='M1277.26 1690L1015 1419.67V1690h262.26z' fill='#231f21' opacity='.2' /><path d='M415 1690v-270.33L152.74 1690H415z' opacity='.2' /><path d='M677.26 1690L415 1419.67V1690h262.26zm-603.52 0L-75 1536.66V1690H73.74z' fill='#231f21' opacity='.2' /></g><path d='M620.95 708.3c0-17.84-14.47-32.3-32.32-32.3H295.32c-17.85 0-32.32 14.46-32.32 32.3v192.38c0 17.85 14.47 32.32 32.32 32.32h293.36c17.85 0 32.32-14.46 32.32-32.3V708.35l-.05-.05z' fill='url(#prefix__c)' /><path d='M620.95 708.3c0-17.84-14.47-32.3-32.32-32.3H295.32c-17.85 0-32.32 14.46-32.32 32.3v192.38c0 17.85 14.47 32.32 32.32 32.32h293.36c17.85 0 32.32-14.46 32.32-32.3V708.35l-.05-.05zM297.27 676h42.87c2.12 1.97 3.84 4.2 5.71 6.32 1.31 1.52 2.83 2.88 3.99 4.5 1.87 2.58 3.24 5.41 4.75 8.14.81 1.52 1.87 2.88 2.53 4.45 1.42 3.13 2.28 6.42 3.24 9.71.4 1.37 1.01 2.63 1.31 3.99 1.01 4.7 1.57 9.56 1.57 14.41 0 3.03-.2 6.02-.61 8.95-.15.96-.4 1.87-.56 2.83-.35 2.02-.71 3.99-1.26 6.02-.3 1.06-.76 2.12-1.11 3.24-.61 1.82-1.16 3.64-1.92 5.41-.51 1.16-1.11 2.28-1.67 3.44-.76 1.52-1.47 3.08-2.33 4.6h-85.8v-56.63c0-16.18 13.15-29.32 29.32-29.32l-.05-.05zm-29.17 91h88.61c.91 1.57 1.62 3.15 2.39 4.77.56 1.17 1.22 2.33 1.73 3.5.81 1.88 1.37 3.76 1.98 5.68.36 1.07.81 2.13 1.12 3.25.56 2.08.96 4.21 1.32 6.34.15.91.46 1.83.56 2.74.82 6.13.82 12.34 0 18.47-.15.96-.41 1.88-.56 2.79-.36 2.13-.71 4.21-1.32 6.29-.3 1.07-.76 2.13-1.12 3.2-.61 1.93-1.22 3.81-2.03 5.68-.46 1.07-1.07 2.13-1.57 3.2-.81 1.73-1.62 3.4-2.59 5.08h-88.61v-71.05l.1.05zm-.1 132v-57h85.85c.91 1.62 1.72 3.29 2.48 4.91.51 1.01 1.06 2.02 1.52 3.09.76 1.82 1.32 3.69 1.92 5.51.35 1.06.81 2.07 1.06 3.14.56 2.02.91 4.05 1.26 6.12.15.91.4 1.82.56 2.73 1.06 7.79.74 15.7-.96 23.37-.3 1.37-.91 2.63-1.32 4-.91 3.29-1.82 6.58-3.24 9.71-.66 1.52-1.72 2.83-2.48 4.3-1.52 2.83-2.93 5.67-4.81 8.3-1.06 1.47-2.48 2.73-3.69 4.15-1.92 2.28-3.79 4.65-6.02 6.68h-43.19c-16 0-29-13-29-29h.05zm324 29h-50.25c-2.2-2.02-4.05-4.4-5.95-6.68-1.2-1.42-2.55-2.68-3.65-4.15-1.85-2.63-3.25-5.47-4.75-8.3-.8-1.47-1.8-2.78-2.45-4.3-1.4-3.14-2.25-6.43-3.2-9.72-.4-1.37-1-2.63-1.3-4-1-4.71-1.55-9.57-1.55-14.43 0-2.99.2-6.02.6-8.96.15-.96.4-1.87.55-2.83.35-2.02.7-4 1.25-5.97.3-1.06.75-2.13 1.1-3.14.6-1.82 1.15-3.7 1.9-5.47.45-1.06 1.05-2.08 1.5-3.14.8-1.62 1.55-3.29 2.45-4.91H621v56.69c0 16.2-13 29.36-29 29.36V928zm29.95-90h-96.76c-.96-1.67-1.72-3.35-2.54-5.02-.51-1.07-1.12-2.13-1.57-3.25-.76-1.88-1.37-3.75-1.98-5.63-.35-1.07-.81-2.18-1.12-3.25-.56-2.03-.91-4.11-1.27-6.19-.15-.96-.46-1.93-.61-2.94-.41-3.04-.61-6.14-.61-9.23 0-12.27 3.25-24.24 9.69-35.5h96.81v71h-.05zm-95.84-72l-1.32.69-.48.72a60.108 60.108 0 00-6.61 13.56s-4.97 16.12-1.78 32.6c.06.32.29 1.21.65 3.28.35 2.02.71 3.98 1.26 5.95.35 1.31.91 2.52 1.31 3.83.6 1.71 1.11 3.48 1.81 5.19.55 1.31 1.26 2.57 1.91 3.88.76 1.51 1.36 3.02 2.22 4.54-.86 1.51-1.51 3.02-2.22 4.54-.6 1.31-1.36 2.57-1.91 3.88-.71 1.71-1.26 3.48-1.81 5.24-.4 1.26-.96 2.52-1.31 3.78-.55 1.97-.86 3.98-1.26 6-.2 1.06-.5 2.17-.65 3.22-.4 3.12-.66 6.25-.66 9.37 0 4.99.55 9.88 1.61 14.71.35 1.56 1.01 3.07 1.41 4.59.91 3.17 1.76 6.4 3.12 9.42.76 1.76 1.81 3.33 2.72 5.04 1.41 2.67 2.82 5.39 4.59 7.91 1.16 1.66 2.57 3.17 3.88 4.74 1.46 1.76 2.72 3.68 4.38 5.34H348.06c1.66-1.66 2.97-3.63 4.48-5.44 1.31-1.61 2.77-3.12 3.98-4.84 1.81-2.57 3.22-5.29 4.69-8.06.91-1.71 1.97-3.33 2.77-5.09 1.36-3.12 2.27-6.35 3.17-9.62.45-1.56 1.11-3.07 1.46-4.64 1.06-4.89 1.61-9.93 1.61-14.97 0-3.22-.2-6.4-.66-9.57-.15-1.11-.45-2.17-.66-3.28-.35-2.02-.71-4.08-1.26-6.1-.35-1.31-.91-2.57-1.31-3.88-.6-1.76-1.11-3.58-1.86-5.29-.55-1.31-1.31-2.62-1.91-3.93-.76-1.56-1.41-3.12-2.27-4.64.86-1.51 1.51-3.07 2.27-4.64.65-1.31 1.36-2.62 1.97-3.93.76-1.76 1.26-3.53 1.86-5.29.45-1.31.96-2.57 1.36-3.88.55-2.02.91-4.03 1.26-6.05.2-1.11.5-2.22.66-3.33.45-3.17.66-6.35.66-9.57s-.2-6.4-.66-9.57c-.15-1.06-.45-2.12-.66-3.17-.4-2.07-.71-4.13-1.26-6.2-.35-1.26-.86-2.42-1.26-3.68-.6-1.86-1.16-3.68-1.97-5.54-.5-1.26-1.21-2.42-1.81-3.68-.81-1.61-1.51-3.28-2.42-4.89.91-1.61 1.61-3.28 2.42-4.89.6-1.21 1.26-2.42 1.81-3.63.76-1.86 1.36-3.73 1.97-5.59.4-1.21.91-2.37 1.21-3.58.55-2.07.91-4.18 1.31-6.3.2-1.01.5-2.02.6-3.07.45-3.17.65-6.35.65-9.57 0-5.04-.6-10.08-1.61-14.97-.35-1.66-1.01-3.17-1.46-4.79-.91-3.22-1.81-6.4-3.12-9.47-.81-1.81-1.91-3.48-2.82-5.24-1.41-2.67-2.82-5.34-4.59-7.86-1.26-1.76-2.72-3.33-4.13-4.99-1.46-1.76-2.72-3.63-4.33-5.29h244.49c16.17 0 29.27 13.11 29.27 29.27v61.43c-31.96-.23-63.93-.47-95.89-.7zm-7.1-90.14c-.41-.16-1.03-.34-1.54-.06-.73.4-.82 1.52-.85 1.78-.38 3.63-7.72 16.98-8.13 35.47-.6 26.86 13.78 49.23 16.26 53-7.93-15.13-12.43-27.89-13.94-35.37-1.14-5.66-1.49-10.9-1.49-10.9-.09-1.32-.31-5.14 0-10.38 0 0 .63-10.78 4.11-22.3.93-3.07 2.22-6.71 5.01-10.51.23-.31.43-.57.56-.74z' fill='#020000' /><path d='M404 701h76v5h-76v-5zm0 202h76v5h-76v-5z' fill='#020000' /><path d='M353.22 477.1l62.54-62.38c33.06-33.01 66.17-65.97 99.23-98.98 7.62-7.62 15.29-15.24 22.91-22.86.35-.35.3-6.01 0-6.31-7.87-7.77-15.75-15.55-23.62-23.37l-15.8-15.65c-1.06-1.06-5.4-6.81-6.91-6.81-1.26 0-5.5 5.5-6.31 6.31l-14.94 14.94-31.04 31.04c-3.33 3.33-5.25 5.25-7.17 9.39l-12.01 25.64c-13.27 28.37-26.55 56.68-39.87 85.05-8.98 19.23-18.02 38.46-27 57.69-.81 1.72.81 4.59 0 6.31l62.54-133.4L430 313.38c1.56-3.38 2.83-7.07 5.2-9.89 8.13-9.49 17.97-17.97 26.8-26.8 9.29-9.29 18.37-18.93 27.96-27.96 2.42-2.32 2.17-1.26 4.64 1.21l15.8 15.6 27.61 27.31v-6.31l-62.54 62.38c-33.06 33.01-66.17 65.97-99.23 98.98-7.62 7.62-15.29 15.24-22.91 22.86-1.06 1.06 1.01 5.3 0 6.31l-.1.05z' fill='#2d2702' /><path d='M353.42 102.14l-62.37 62.37-99.36 99.36-22.74 22.74c-.35.35-.3 6.01 0 6.32 21.63 21.63 43.26 43.31 64.94 64.94l100.07 100.07 14.15 14.15c.56.56 4.5 5.46 5.31 5.31.96-.15 3.59-7.63 3.99-8.49l10.41-22.19 59.28-126.45c2.22-4.7 4.09-9.91 6.72-14.35 1.72-2.93 4.5-5.1 6.87-7.53 15.77-15.77 31.59-31.54 47.36-47.31l3.94-3.94c.35-.35.3-6.01 0-6.32-40.53-40.53-81.07-81.07-121.55-121.6l-17.03-17.03c1.01 1.01-1.06 5.26 0 6.32 40.53 40.53 81.07 81.07 121.55 121.6l17.03 17.03v-6.32l-40.53 40.53c-5.41 5.36-12.28 10.66-16.83 16.78-1.52 2.02-2.38 4.75-3.44 7.03-18.8 40.13-37.6 80.21-56.4 120.34-6.77 14.45-12.84 29.57-20.42 43.62-1.26 2.32-.56 2.12-2.48.51-3.54-2.98-6.67-6.67-9.91-9.91-31.69-31.69-63.33-63.38-95.01-95.01l-49.53-49.53c-8.9-8.9-17.39-19.21-27.14-27.14-.51-.4-.91-.91-1.31-1.31v6.32l62.37-62.37 99.36-99.36 22.74-22.74c1.06-1.06-1.01-5.31 0-6.32l-.05-.1z' fill='#2d2702' /><path d='M353.43 474l184.73-184.23-46.33-45.83-57.59 57.59L353.38 474h.05z' fill='#000002' /><path d='M353.43 106L169.2 290.23l184.23 184.23 80.86-172.47 57.59-57.54L353.48 106h-.05z' fill='#fc0' /><path d='M2131 146h156v278h-156V146z' fill='url(#prefix__prefix__h)' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55z' fill='url(#prefix__prefix__i)' /><path d='M2494.86 282.57c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25z' fill='url(#prefix__prefix__j)' /><path d='M2131 146h156v278h-156V146z' fill='url(#prefix__prefix__k)' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55z' fill='url(#prefix__prefix__l)' /><path d='M2494.86 282.57c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25z' fill='url(#prefix__prefix__m)' /><path d='M2137 417V159.12c-.3-1.41-1.06-5.5-.3-6.76.5-.81-.61.76.35.86 1.31.15 4.04-.21 4.04-.21h123.59c4.58 0 9.72.66 14.3 0-.15 0 3.07-.2 2.01-.61-.15-.05 0-.91 0 .66v261.69c0 .5.25 1.72 0 2.12-.4.71.5-.71-.5-.86-3.48-.56-7.56 0-11.08 0h-132.42l-1 3h145V151h-145v266.44-.44h1z' fill='#fff' /><path d='M2101.05 451.51c-80.05-.4-151-59.1-165.75-138.9-14.75-79.8 36.85-167.12 116.65-191.6 49.95-15.34 104.6-5.96 147.05 24.53v-2.52s-54.73 68.9-60.94 112.61c-5.15 36.34.35 74.04 16.2 107.21 10.85 22.71 45.74 59.41 45.74 59.41v-2.54a171.862 171.862 0 01-99 31.89v2.5c35.3-.2 69.15-11.21 97.95-31.85.1-.1.1-2.42 0-2.52-29.39-25.76-49.84-60.34-58.35-98.68-9.35-42.09-2.8-86.71 17.65-124.57 10.45-19.33 24.35-36.44 40.75-50.93.1-.1.1-2.47 0-2.52-40.1-28.77-91.1-38.86-138.95-26.8-39.45 9.99-74.45 34.62-97.65 68.29-44.85 65.16-38.5 156.62 14.9 214.81 31.85 34.73 76.9 54.41 123.7 54.66v-2.52l.05.05zm218 .19A173.59 173.59 0 012219 419.47v2.71s81.89-146.27 45.85-220.47c-10.9-22.46-44.85-58.7-44.85-58.7v2.52c38.25-27.41 86.35-38.01 132.35-28.32 37.95 7.97 72.5 29.43 96.85 59.91 26.75 33.41 40.6 77.17 36.65 120.08-3.65 39.27-21.1 76.52-48.7 104.43-31.55 31.85-74.6 49.67-119.15 49.92v2.52s83.63-15.85 114.88-44.21c31.24-28.37 50.42-66.42 54.91-107.56 3.89-35.99-3.03-72.83-20.9-104.43-20.24-35.84-53.45-63.75-92.32-77.32-51.99-18.17-110.13-9.39-154.9 22.41-.1.1-.1 2.42 0 2.52 29.38 25.69 50.37 59.96 58.9 98.12 9.44 41.99 3.13 86.61-17.31 124.47-10.55 19.63-24.78 36.95-41.59 51.53-.1.1-.1 2.47 0 2.52 28.88 20.58 99.32 31.85 99.32 31.85v-2.34l.05.05z' fill='#fff' /><path d='M2131 146h156v278h-156V146z' fill='none' stroke='#98b035' stroke-miterlimit='1' stroke-width='.25' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55h0zm352.51 0c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25h0z' fill='none' stroke='#98b035' stroke-miterlimit='1' stroke-width='.25' /><path d='M2131 149h156v-3.13 277.25-3.13h-157v-274.1h1V427h156V143h-156v6.05-.05z' fill='#2d2702' /><path d='M2142 284.19c.3-53.23 25.68-103.68 67-136.93.3-.25.25-6.1 0-6.31-46.01-35.77-107.51-47.12-163.06-29.11-46.57 15.09-85.57 49.9-105.9 94.4-19.02 41.67-21.29 92.12-6.76 135.56 15.54 46.42 50.7 85.06 95.4 104.99 59.28 26.39 129.26 17.2 180.31-22.5.3-.25.25-6.1 0-6.31-41.57-32.95-66.7-83.8-67-136.93 0-3.83-.05 2.22-.05 3.18.3 54.49 24.17 106.05 67.05 140.05v-6.31c-44.15 34.36-102.62 46.26-156.6 31.08-45.56-12.81-84.71-44.35-107.16-85.92-24.37-45.2-27.19-98.63-7.21-145.96 18.26-43.24 53.93-78.1 97.62-95.3 57.87-22.85 124.36-12.66 173.35 25.43v-6.31c-42.68 34.31-66.75 85.41-67.05 140.05 0 1.01 0 7.01.05 3.18v-.05zm352.92-3.18c-.25 49.31-22.06 97.06-58.75 129.92-36.69 32.86-87.27 49.16-136.68 43.76-32.66-3.58-63.6-16.5-89.49-36.64v6.31c34.83-27.66 58.4-67.58 65.06-111.65 5.96-39.27.2-80.56-18.47-115.74-11.51-21.7-27.51-40.68-46.59-56.08v6.31c44.16-34.37 102.66-46.33 156.67-31.09 45.58 12.87 84.74 44.52 107.2 86.16 13.53 25.03 20.9 53.4 21.05 81.92 0 3.84.05-2.22.05-3.18-.25-48.3-19.08-94.64-53.96-128.35-36.64-35.38-87.62-53.35-138.35-48.71-33.82 3.08-65.92 16.15-92.62 36.95-.3.25-.25 6.11 0 6.31 30.69 24.68 52.95 58.85 62.18 97.21 10.15 42.2 2.73 86.76-19.08 124.11-11.1 19.03-25.84 35.74-43.1 49.41-.3.25-.25 6.11 0 6.31 45.58 35.43 106.35 46.94 161.51 29.68 46.49-14.59 85.6-48.71 106.5-92.72 11.46-24.18 16.81-50.37 16.96-77.07 0-1.01 0-7.02-.05-3.18l-.05.05z' fill='#2d2702' /><path d='M2131 146h156v278h-156V146z' fill='#ff5f00' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55z' fill='#eb001b' /><path d='M2494.86 282.57c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25z' fill='#f79e1b' />
+	///   <text x='10%' y='75%' font-family='Consolas' font-size='180' fill='#fff' filter='url(#prefix__d)'>
+	///     " & [Card Number] & "
+	///   </text>
+	///   <text x='65%' y='55%' font-family='Consolas' font-size='120' fill='#fff' filter='url(#prefix__d)'>
+	///     EXP: " & [Card Expiry] & "
+	///   </text>
+	///   <text x='10%' y='90%' font-family='Consolas' font-size='160' fill='#fff' filter='url(#prefix__d)'>
+	///     " & [Cardholder Name] & "
+	///   </text>
+	/// </svg>
+	/// "
+	measure 'Card Visual Combined HTML' =
+			
+			"<svg xmlns=' http://www.w3.org/2000/svg' viewBox='0 0 2630 1600' style='padding:20px;' fill='none'>
+			 <defs><linearGradient id='prefix__b' x1='-269.19' y1='1332.34' x2='2963.92' y2='-921.47' gradientTransform='matrix(1 0 0 -1 0 1028)' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#c9c9cb' /><stop offset='.07' stop-color='#c9c9cb' /><stop offset='.45' stop-color='#8d97a0' /><stop offset='.77' stop-color='#687a84' /><stop offset='1' stop-color='#73818a' /></linearGradient><linearGradient id='prefix__c' x1='270.01' y1='108.84' x2='624.51' y2='345.17' gradientTransform='matrix(1 0 0 -1 0 1028)' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#8d97a0' /><stop offset='.21' stop-color='#c3932f' /><stop offset='.29' stop-color='#c79836' /><stop offset='.35' stop-color='#cca142' /><stop offset='.39' stop-color='#d4ae53' /><stop offset='.43' stop-color='#dfbe69' /><stop offset='.46' stop-color='#ebd283' /><stop offset='.47' stop-color='#eed688' /><stop offset='.47' stop-color='#ebd283' /><stop offset='.51' stop-color='#dfbe69' /><stop offset='.55' stop-color='#d4ae53' /><stop offset='.6' stop-color='#cca142' /><stop offset='.67' stop-color='#c79836' /><stop offset='.75' stop-color='#c3932f' /><stop offset='1' stop-color='#c3922e' /></linearGradient><clipPath id='prefix__a'><rect width='2630' height='1600' rx='100' ry='100' fill='none' /></clipPath><filter id='prefix__d' color-interpolation-filters='sRGB' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse'><feGaussianBlur in='SourceAlpha' stdDeviation='4' result='blur' /><feOffset in='blur' dx='4' dy='4' result='offsetBlur' /><feSpecularLighting in='blur' surfaceScale='5' specularConstant='.75' specularExponent='20' result='highlight' lighting-color='#bbb'><fePointLight x='-5000' y='-10000' z='20000' /></feSpecularLighting><feComposite in='highlight' in2='SourceAlpha' operator='in' result='highlightApplied' /><feComposite in='SourceGraphic' in2='highlightApplied' operator='arithmetic' k2='1' k3='1' result='highlightText' /><feMerge result='f479d333-0d8b-42de-95ff-0e413fcd19bf'><feMergeNode in='offsetBlur' /><feMergeNode in='highlightText' /></feMerge></filter></defs><g clip-path='url(#prefix__a)'><rect width='2630' height='1600' rx='14.44' ry='14.44' fill='url(#prefix__b)' /><path d='M2552.77-96L2716 72.28V-96h-163.23zm-600.14 0L2221 180.64V-96h-268.37z' fill='#3f3b3d' opacity='.2' /><path d='M2221-96v276.64L2489.37-96H2221z' fill='#5b5a5b' opacity='.2' /><path d='M1352.63-96L1621 180.64V-96h-268.37z' fill='#3f3b3d' opacity='.2' /><path d='M1621-96v276.64L1889.37-96H1621z' fill='#5b5a5b' opacity='.2' /><path d='M746.63-96L1015 180.64V-96H746.63z' fill='#3f3b3d' opacity='.2' /><path d='M1015-96v276.64L1283.37-96H1015z' fill='#5b5a5b' opacity='.2' /><path d='M146.63-96L415 180.64V-96H146.63z' fill='#3f3b3d' opacity='.2' /><path d='M415-96v276.64L683.37-96H415zm-490 0V63.65L79.9-96H-75z' fill='#5b5a5b' opacity='.2' /><path d='M2491.04-97l-269.66 278H2524V-97h-32.96z' opacity='.2' /><path d='M2222.83 181L2524 491.46V181h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2519-97v278h197V72.13L2551.93-97H2519z' fill='#231f21' opacity='.2' /><path d='M2716 181h-197v310.46l197-202.09V181z' fill='#5b5a5b' opacity='.2' /><path d='M1886.04-97l-269.66 278H1919V-97h-32.96z' opacity='.2' /><path d='M1617.83 181L1919 491.46V181h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1919-97v278h302.67L1951.96-97H1919z' fill='#231f21' opacity='.2' /><path d='M1919 491.46L2220.17 181H1919v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1285.04-97l-269.66 278H1318V-97h-32.96z' opacity='.2' /><path d='M1016.83 181L1318 491.46V181h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1318-97v278h302.67L1350.96-97H1318z' fill='#231f21' opacity='.2' /><path d='M1318 491.46L1619.17 181H1318v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M684.04-97L414.38 181H717V-97h-32.96z' opacity='.2' /><path d='M415.83 181L717 491.46V181H415.83z' fill='#3f3b3d' opacity='.2' /><path d='M717-97v278h302.67L749.96-97H717z' fill='#231f21' opacity='.2' /><path d='M717 491.46L1018.17 181H717v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M79.3-97L-75 63.43V181h187V-97H79.3z' opacity='.2' /><path d='M-75 181v117l187 193.46V181H-75z' fill='#3f3b3d' opacity='.2' /><path d='M112-97v278h302.67L144.96-97H112z' fill='#231f21' opacity='.2' /><path d='M112 491.46L413.17 181H112v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M2716 286.91L2519.96 489H2716V286.91z' opacity='.2' /><path d='M2716 489h-196.04L2716 691.09V489z' fill='#3f3b3d' opacity='.2' /><path d='M2221 178.54L1919.83 489H2221V178.54z' opacity='.2' /><path d='M1919.83 489L2221 799.46V489h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2221 489h301.17L2221 178.54V489z' fill='#231f21' opacity='.2' /><path d='M2221 799.46L2522.17 489H2221v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1621 178.54L1319.83 489H1621V178.54z' opacity='.2' /><path d='M1319.83 489L1621 799.46V489h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1621 489h301.17L1621 178.54V489z' fill='#231f21' opacity='.2' /><path d='M1621 799.46L1922.17 489H1621v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1015 178.54L713.83 489H1015V178.54z' opacity='.2' /><path d='M713.83 489L1015 799.46V489H713.83z' fill='#3f3b3d' opacity='.2' /><path d='M1015 489h301.17L1015 178.54V489z' fill='#231f21' opacity='.2' /><path d='M1015 799.46L1316.17 489H1015v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M415 178.54L113.83 489H415V178.54z' opacity='.2' /><path d='M113.83 489L415 799.46V489H113.83z' fill='#3f3b3d' opacity='.2' /><path d='M415 489h301.17L415 178.54V489z' fill='#231f21' opacity='.2' /><path d='M415 799.46L716.17 489H415v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M-75 295.54V489h187.71L-75 295.54z' fill='#231f21' opacity='.2' /><path d='M-75 489v193.46L112.71 489H-75z' fill='#5b5a5b' opacity='.2' /><path d='M2524 491.54L2222.83 802H2524V491.54z' opacity='.2' /><path d='M2222.83 802L2524 1112.46V802h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2716 693.63l-197-202.09V802h197V693.63z' fill='#231f21' opacity='.2' /><path d='M2716 802h-197v310.46l197-202.09V802z' fill='#5b5a5b' opacity='.2' /><path d='M1919 491.54L1617.83 802H1919V491.54z' opacity='.2' /><path d='M1617.83 802L1919 1112.46V802h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1919 802h301.17L1919 491.54V802z' fill='#231f21' opacity='.2' /><path d='M1919 1112.46L2220.17 802H1919v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1318 491.54L1016.83 802H1318V491.54z' opacity='.2' /><path d='M1016.83 802L1318 1112.46V802h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1318 802h301.17L1318 491.54V802z' fill='#231f21' opacity='.2' /><path d='M1318 1112.46L1619.17 802H1318v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M717 491.54L415.83 802H717V491.54z' opacity='.2' /><path d='M415.83 802L717 1112.46V802H415.83z' fill='#3f3b3d' opacity='.2' /><path d='M717 802h301.17L717 491.54V802z' fill='#231f21' opacity='.2' /><path d='M717 1112.46L1018.17 802H717v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M-75 685v117h187V491.54L-75 685z' opacity='.2' /><path d='M-75 802v117l187 193.46V802H-75z' fill='#3f3b3d' opacity='.2' /><path d='M112 802h301.17L112 491.54V802z' fill='#231f21' opacity='.2' /><path d='M112 1112.46L413.17 802H112v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M2716 907.91L2519.96 1110H2716V907.91z' opacity='.2' /><path d='M2716 1110h-196.04L2716 1312.09V1110z' fill='#3f3b3d' opacity='.2' /><path d='M2221 799.54L1919.83 1110H2221V799.54z' opacity='.2' /><path d='M1919.83 1110L2221 1420.46V1110h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M2221 1110h301.17L2221 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M2221 1420.46L2522.17 1110H2221v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1621 799.54L1319.83 1110H1621V799.54z' opacity='.2' /><path d='M1319.83 1110L1621 1420.46V1110h-301.17z' fill='#3f3b3d' opacity='.2' /><path d='M1621 1110h301.17L1621 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M1621 1420.46L1922.17 1110H1621v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M1015 799.54L713.83 1110H1015V799.54z' opacity='.2' /><path d='M713.83 1110L1015 1420.46V1110H713.83z' fill='#3f3b3d' opacity='.2' /><path d='M1015 1110h301.17L1015 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M1015 1420.46L1316.17 1110H1015v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M415 799.54L113.83 1110H415V799.54z' opacity='.2' /><path d='M113.83 1110L415 1420.46V1110H113.83z' fill='#3f3b3d' opacity='.2' /><path d='M415 1110h301.17L415 799.54V1110z' fill='#231f21' opacity='.2' /><path d='M415 1420.46L716.17 1110H415v310.46z' fill='#5b5a5b' opacity='.2' /><path d='M-75 916.54V1110h187.71L-75 916.54z' fill='#231f21' opacity='.2' /><path d='M-75 1110v193.46L112.71 1110H-75z' fill='#5b5a5b' opacity='.2' /><path d='M2524 1112.54L2222.83 1423H2524v-310.46z' opacity='.2' /><path d='M2524 1696v-273h-304.14l264.86 273H2524z' fill='#3f3b3d' opacity='.2' /><path d='M2716 1314.63l-197-202.09V1423h197v-108.37z' fill='#231f21' opacity='.2' /><path d='M2716 1423h-197v273h39.1l157.9-163.6V1423z' fill='#5b5a5b' opacity='.2' /><path d='M1919 1112.54L1617.83 1423H1919v-310.46z' opacity='.2' /><path d='M1919 1696v-273h-304.14l264.86 273H1919z' fill='#3f3b3d' opacity='.2' /><path d='M1919 1423h301.17L1919 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M1958.28 1696l264.86-273H1919v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M1318 1112.54L1016.83 1423H1318v-310.46z' opacity='.2' /><path d='M1318 1696v-273h-304.14l264.86 273H1318z' fill='#3f3b3d' opacity='.2' /><path d='M1318 1423h301.17L1318 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M1357.28 1696l264.86-273H1318v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M717 1112.54L415.83 1423H717v-310.46z' opacity='.2' /><path d='M717 1696v-273H412.86l264.86 273H717z' fill='#3f3b3d' opacity='.2' /><path d='M717 1423h301.17L717 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M756.28 1696l264.86-273H717v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M-75 1306v117h187v-310.46L-75 1306z' opacity='.2' /><path d='M112 1696v-273H-75v118.15L73.24 1696H112z' fill='#3f3b3d' opacity='.2' /><path d='M112 1423h301.17L112 1112.54V1423z' fill='#231f21' opacity='.2' /><path d='M151.28 1696l264.86-273H112v273h39.28z' fill='#5b5a5b' opacity='.2' /><path d='M2716 1528.03L2558.88 1690H2716v-161.97zM2221 1690v-270.33L1958.74 1690H2221z' opacity='.2' /><path d='M2483.26 1690L2221 1419.67V1690h262.26z' fill='#231f21' opacity='.2' /><path d='M1621 1690v-270.33L1358.74 1690H1621z' opacity='.2' /><path d='M1883.26 1690L1621 1419.67V1690h262.26z' fill='#231f21' opacity='.2' /><path d='M1015 1690v-270.33L752.74 1690H1015z' opacity='.2' /><path d='M1277.26 1690L1015 1419.67V1690h262.26z' fill='#231f21' opacity='.2' /><path d='M415 1690v-270.33L152.74 1690H415z' opacity='.2' /><path d='M677.26 1690L415 1419.67V1690h262.26zm-603.52 0L-75 1536.66V1690H73.74z' fill='#231f21' opacity='.2' /></g><path d='M620.95 708.3c0-17.84-14.47-32.3-32.32-32.3H295.32c-17.85 0-32.32 14.46-32.32 32.3v192.38c0 17.85 14.47 32.32 32.32 32.32h293.36c17.85 0 32.32-14.46 32.32-32.3V708.35l-.05-.05z' fill='url(#prefix__c)' /><path d='M620.95 708.3c0-17.84-14.47-32.3-32.32-32.3H295.32c-17.85 0-32.32 14.46-32.32 32.3v192.38c0 17.85 14.47 32.32 32.32 32.32h293.36c17.85 0 32.32-14.46 32.32-32.3V708.35l-.05-.05zM297.27 676h42.87c2.12 1.97 3.84 4.2 5.71 6.32 1.31 1.52 2.83 2.88 3.99 4.5 1.87 2.58 3.24 5.41 4.75 8.14.81 1.52 1.87 2.88 2.53 4.45 1.42 3.13 2.28 6.42 3.24 9.71.4 1.37 1.01 2.63 1.31 3.99 1.01 4.7 1.57 9.56 1.57 14.41 0 3.03-.2 6.02-.61 8.95-.15.96-.4 1.87-.56 2.83-.35 2.02-.71 3.99-1.26 6.02-.3 1.06-.76 2.12-1.11 3.24-.61 1.82-1.16 3.64-1.92 5.41-.51 1.16-1.11 2.28-1.67 3.44-.76 1.52-1.47 3.08-2.33 4.6h-85.8v-56.63c0-16.18 13.15-29.32 29.32-29.32l-.05-.05zm-29.17 91h88.61c.91 1.57 1.62 3.15 2.39 4.77.56 1.17 1.22 2.33 1.73 3.5.81 1.88 1.37 3.76 1.98 5.68.36 1.07.81 2.13 1.12 3.25.56 2.08.96 4.21 1.32 6.34.15.91.46 1.83.56 2.74.82 6.13.82 12.34 0 18.47-.15.96-.41 1.88-.56 2.79-.36 2.13-.71 4.21-1.32 6.29-.3 1.07-.76 2.13-1.12 3.2-.61 1.93-1.22 3.81-2.03 5.68-.46 1.07-1.07 2.13-1.57 3.2-.81 1.73-1.62 3.4-2.59 5.08h-88.61v-71.05l.1.05zm-.1 132v-57h85.85c.91 1.62 1.72 3.29 2.48 4.91.51 1.01 1.06 2.02 1.52 3.09.76 1.82 1.32 3.69 1.92 5.51.35 1.06.81 2.07 1.06 3.14.56 2.02.91 4.05 1.26 6.12.15.91.4 1.82.56 2.73 1.06 7.79.74 15.7-.96 23.37-.3 1.37-.91 2.63-1.32 4-.91 3.29-1.82 6.58-3.24 9.71-.66 1.52-1.72 2.83-2.48 4.3-1.52 2.83-2.93 5.67-4.81 8.3-1.06 1.47-2.48 2.73-3.69 4.15-1.92 2.28-3.79 4.65-6.02 6.68h-43.19c-16 0-29-13-29-29h.05zm324 29h-50.25c-2.2-2.02-4.05-4.4-5.95-6.68-1.2-1.42-2.55-2.68-3.65-4.15-1.85-2.63-3.25-5.47-4.75-8.3-.8-1.47-1.8-2.78-2.45-4.3-1.4-3.14-2.25-6.43-3.2-9.72-.4-1.37-1-2.63-1.3-4-1-4.71-1.55-9.57-1.55-14.43 0-2.99.2-6.02.6-8.96.15-.96.4-1.87.55-2.83.35-2.02.7-4 1.25-5.97.3-1.06.75-2.13 1.1-3.14.6-1.82 1.15-3.7 1.9-5.47.45-1.06 1.05-2.08 1.5-3.14.8-1.62 1.55-3.29 2.45-4.91H621v56.69c0 16.2-13 29.36-29 29.36V928zm29.95-90h-96.76c-.96-1.67-1.72-3.35-2.54-5.02-.51-1.07-1.12-2.13-1.57-3.25-.76-1.88-1.37-3.75-1.98-5.63-.35-1.07-.81-2.18-1.12-3.25-.56-2.03-.91-4.11-1.27-6.19-.15-.96-.46-1.93-.61-2.94-.41-3.04-.61-6.14-.61-9.23 0-12.27 3.25-24.24 9.69-35.5h96.81v71h-.05zm-95.84-72l-1.32.69-.48.72a60.108 60.108 0 00-6.61 13.56s-4.97 16.12-1.78 32.6c.06.32.29 1.21.65 3.28.35 2.02.71 3.98 1.26 5.95.35 1.31.91 2.52 1.31 3.83.6 1.71 1.11 3.48 1.81 5.19.55 1.31 1.26 2.57 1.91 3.88.76 1.51 1.36 3.02 2.22 4.54-.86 1.51-1.51 3.02-2.22 4.54-.6 1.31-1.36 2.57-1.91 3.88-.71 1.71-1.26 3.48-1.81 5.24-.4 1.26-.96 2.52-1.31 3.78-.55 1.97-.86 3.98-1.26 6-.2 1.06-.5 2.17-.65 3.22-.4 3.12-.66 6.25-.66 9.37 0 4.99.55 9.88 1.61 14.71.35 1.56 1.01 3.07 1.41 4.59.91 3.17 1.76 6.4 3.12 9.42.76 1.76 1.81 3.33 2.72 5.04 1.41 2.67 2.82 5.39 4.59 7.91 1.16 1.66 2.57 3.17 3.88 4.74 1.46 1.76 2.72 3.68 4.38 5.34H348.06c1.66-1.66 2.97-3.63 4.48-5.44 1.31-1.61 2.77-3.12 3.98-4.84 1.81-2.57 3.22-5.29 4.69-8.06.91-1.71 1.97-3.33 2.77-5.09 1.36-3.12 2.27-6.35 3.17-9.62.45-1.56 1.11-3.07 1.46-4.64 1.06-4.89 1.61-9.93 1.61-14.97 0-3.22-.2-6.4-.66-9.57-.15-1.11-.45-2.17-.66-3.28-.35-2.02-.71-4.08-1.26-6.1-.35-1.31-.91-2.57-1.31-3.88-.6-1.76-1.11-3.58-1.86-5.29-.55-1.31-1.31-2.62-1.91-3.93-.76-1.56-1.41-3.12-2.27-4.64.86-1.51 1.51-3.07 2.27-4.64.65-1.31 1.36-2.62 1.97-3.93.76-1.76 1.26-3.53 1.86-5.29.45-1.31.96-2.57 1.36-3.88.55-2.02.91-4.03 1.26-6.05.2-1.11.5-2.22.66-3.33.45-3.17.66-6.35.66-9.57s-.2-6.4-.66-9.57c-.15-1.06-.45-2.12-.66-3.17-.4-2.07-.71-4.13-1.26-6.2-.35-1.26-.86-2.42-1.26-3.68-.6-1.86-1.16-3.68-1.97-5.54-.5-1.26-1.21-2.42-1.81-3.68-.81-1.61-1.51-3.28-2.42-4.89.91-1.61 1.61-3.28 2.42-4.89.6-1.21 1.26-2.42 1.81-3.63.76-1.86 1.36-3.73 1.97-5.59.4-1.21.91-2.37 1.21-3.58.55-2.07.91-4.18 1.31-6.3.2-1.01.5-2.02.6-3.07.45-3.17.65-6.35.65-9.57 0-5.04-.6-10.08-1.61-14.97-.35-1.66-1.01-3.17-1.46-4.79-.91-3.22-1.81-6.4-3.12-9.47-.81-1.81-1.91-3.48-2.82-5.24-1.41-2.67-2.82-5.34-4.59-7.86-1.26-1.76-2.72-3.33-4.13-4.99-1.46-1.76-2.72-3.63-4.33-5.29h244.49c16.17 0 29.27 13.11 29.27 29.27v61.43c-31.96-.23-63.93-.47-95.89-.7zm-7.1-90.14c-.41-.16-1.03-.34-1.54-.06-.73.4-.82 1.52-.85 1.78-.38 3.63-7.72 16.98-8.13 35.47-.6 26.86 13.78 49.23 16.26 53-7.93-15.13-12.43-27.89-13.94-35.37-1.14-5.66-1.49-10.9-1.49-10.9-.09-1.32-.31-5.14 0-10.38 0 0 .63-10.78 4.11-22.3.93-3.07 2.22-6.71 5.01-10.51.23-.31.43-.57.56-.74z' fill='#020000' /><path d='M404 701h76v5h-76v-5zm0 202h76v5h-76v-5z' fill='#020000' /><path d='M353.22 477.1l62.54-62.38c33.06-33.01 66.17-65.97 99.23-98.98 7.62-7.62 15.29-15.24 22.91-22.86.35-.35.3-6.01 0-6.31-7.87-7.77-15.75-15.55-23.62-23.37l-15.8-15.65c-1.06-1.06-5.4-6.81-6.91-6.81-1.26 0-5.5 5.5-6.31 6.31l-14.94 14.94-31.04 31.04c-3.33 3.33-5.25 5.25-7.17 9.39l-12.01 25.64c-13.27 28.37-26.55 56.68-39.87 85.05-8.98 19.23-18.02 38.46-27 57.69-.81 1.72.81 4.59 0 6.31l62.54-133.4L430 313.38c1.56-3.38 2.83-7.07 5.2-9.89 8.13-9.49 17.97-17.97 26.8-26.8 9.29-9.29 18.37-18.93 27.96-27.96 2.42-2.32 2.17-1.26 4.64 1.21l15.8 15.6 27.61 27.31v-6.31l-62.54 62.38c-33.06 33.01-66.17 65.97-99.23 98.98-7.62 7.62-15.29 15.24-22.91 22.86-1.06 1.06 1.01 5.3 0 6.31l-.1.05z' fill='#2d2702' /><path d='M353.42 102.14l-62.37 62.37-99.36 99.36-22.74 22.74c-.35.35-.3 6.01 0 6.32 21.63 21.63 43.26 43.31 64.94 64.94l100.07 100.07 14.15 14.15c.56.56 4.5 5.46 5.31 5.31.96-.15 3.59-7.63 3.99-8.49l10.41-22.19 59.28-126.45c2.22-4.7 4.09-9.91 6.72-14.35 1.72-2.93 4.5-5.1 6.87-7.53 15.77-15.77 31.59-31.54 47.36-47.31l3.94-3.94c.35-.35.3-6.01 0-6.32-40.53-40.53-81.07-81.07-121.55-121.6l-17.03-17.03c1.01 1.01-1.06 5.26 0 6.32 40.53 40.53 81.07 81.07 121.55 121.6l17.03 17.03v-6.32l-40.53 40.53c-5.41 5.36-12.28 10.66-16.83 16.78-1.52 2.02-2.38 4.75-3.44 7.03-18.8 40.13-37.6 80.21-56.4 120.34-6.77 14.45-12.84 29.57-20.42 43.62-1.26 2.32-.56 2.12-2.48.51-3.54-2.98-6.67-6.67-9.91-9.91-31.69-31.69-63.33-63.38-95.01-95.01l-49.53-49.53c-8.9-8.9-17.39-19.21-27.14-27.14-.51-.4-.91-.91-1.31-1.31v6.32l62.37-62.37 99.36-99.36 22.74-22.74c1.06-1.06-1.01-5.31 0-6.32l-.05-.1z' fill='#2d2702' /><path d='M353.43 474l184.73-184.23-46.33-45.83-57.59 57.59L353.38 474h.05z' fill='#000002' /><path d='M353.43 106L169.2 290.23l184.23 184.23 80.86-172.47 57.59-57.54L353.48 106h-.05z' fill='#fc0' /><path d='M2131 146h156v278h-156V146z' fill='url(#prefix__prefix__h)' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55z' fill='url(#prefix__prefix__i)' /><path d='M2494.86 282.57c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25z' fill='url(#prefix__prefix__j)' /><path d='M2131 146h156v278h-156V146z' fill='url(#prefix__prefix__k)' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55z' fill='url(#prefix__prefix__l)' /><path d='M2494.86 282.57c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25z' fill='url(#prefix__prefix__m)' /><path d='M2137 417V159.12c-.3-1.41-1.06-5.5-.3-6.76.5-.81-.61.76.35.86 1.31.15 4.04-.21 4.04-.21h123.59c4.58 0 9.72.66 14.3 0-.15 0 3.07-.2 2.01-.61-.15-.05 0-.91 0 .66v261.69c0 .5.25 1.72 0 2.12-.4.71.5-.71-.5-.86-3.48-.56-7.56 0-11.08 0h-132.42l-1 3h145V151h-145v266.44-.44h1z' fill='#fff' /><path d='M2101.05 451.51c-80.05-.4-151-59.1-165.75-138.9-14.75-79.8 36.85-167.12 116.65-191.6 49.95-15.34 104.6-5.96 147.05 24.53v-2.52s-54.73 68.9-60.94 112.61c-5.15 36.34.35 74.04 16.2 107.21 10.85 22.71 45.74 59.41 45.74 59.41v-2.54a171.862 171.862 0 01-99 31.89v2.5c35.3-.2 69.15-11.21 97.95-31.85.1-.1.1-2.42 0-2.52-29.39-25.76-49.84-60.34-58.35-98.68-9.35-42.09-2.8-86.71 17.65-124.57 10.45-19.33 24.35-36.44 40.75-50.93.1-.1.1-2.47 0-2.52-40.1-28.77-91.1-38.86-138.95-26.8-39.45 9.99-74.45 34.62-97.65 68.29-44.85 65.16-38.5 156.62 14.9 214.81 31.85 34.73 76.9 54.41 123.7 54.66v-2.52l.05.05zm218 .19A173.59 173.59 0 012219 419.47v2.71s81.89-146.27 45.85-220.47c-10.9-22.46-44.85-58.7-44.85-58.7v2.52c38.25-27.41 86.35-38.01 132.35-28.32 37.95 7.97 72.5 29.43 96.85 59.91 26.75 33.41 40.6 77.17 36.65 120.08-3.65 39.27-21.1 76.52-48.7 104.43-31.55 31.85-74.6 49.67-119.15 49.92v2.52s83.63-15.85 114.88-44.21c31.24-28.37 50.42-66.42 54.91-107.56 3.89-35.99-3.03-72.83-20.9-104.43-20.24-35.84-53.45-63.75-92.32-77.32-51.99-18.17-110.13-9.39-154.9 22.41-.1.1-.1 2.42 0 2.52 29.38 25.69 50.37 59.96 58.9 98.12 9.44 41.99 3.13 86.61-17.31 124.47-10.55 19.63-24.78 36.95-41.59 51.53-.1.1-.1 2.47 0 2.52 28.88 20.58 99.32 31.85 99.32 31.85v-2.34l.05.05z' fill='#fff' /><path d='M2131 146h156v278h-156V146z' fill='none' stroke='#98b035' stroke-miterlimit='1' stroke-width='.25' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55h0zm352.51 0c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25h0z' fill='none' stroke='#98b035' stroke-miterlimit='1' stroke-width='.25' /><path d='M2131 149h156v-3.13 277.25-3.13h-157v-274.1h1V427h156V143h-156v6.05-.05z' fill='#2d2702' /><path d='M2142 284.19c.3-53.23 25.68-103.68 67-136.93.3-.25.25-6.1 0-6.31-46.01-35.77-107.51-47.12-163.06-29.11-46.57 15.09-85.57 49.9-105.9 94.4-19.02 41.67-21.29 92.12-6.76 135.56 15.54 46.42 50.7 85.06 95.4 104.99 59.28 26.39 129.26 17.2 180.31-22.5.3-.25.25-6.1 0-6.31-41.57-32.95-66.7-83.8-67-136.93 0-3.83-.05 2.22-.05 3.18.3 54.49 24.17 106.05 67.05 140.05v-6.31c-44.15 34.36-102.62 46.26-156.6 31.08-45.56-12.81-84.71-44.35-107.16-85.92-24.37-45.2-27.19-98.63-7.21-145.96 18.26-43.24 53.93-78.1 97.62-95.3 57.87-22.85 124.36-12.66 173.35 25.43v-6.31c-42.68 34.31-66.75 85.41-67.05 140.05 0 1.01 0 7.01.05 3.18v-.05zm352.92-3.18c-.25 49.31-22.06 97.06-58.75 129.92-36.69 32.86-87.27 49.16-136.68 43.76-32.66-3.58-63.6-16.5-89.49-36.64v6.31c34.83-27.66 58.4-67.58 65.06-111.65 5.96-39.27.2-80.56-18.47-115.74-11.51-21.7-27.51-40.68-46.59-56.08v6.31c44.16-34.37 102.66-46.33 156.67-31.09 45.58 12.87 84.74 44.52 107.2 86.16 13.53 25.03 20.9 53.4 21.05 81.92 0 3.84.05-2.22.05-3.18-.25-48.3-19.08-94.64-53.96-128.35-36.64-35.38-87.62-53.35-138.35-48.71-33.82 3.08-65.92 16.15-92.62 36.95-.3.25-.25 6.11 0 6.31 30.69 24.68 52.95 58.85 62.18 97.21 10.15 42.2 2.73 86.76-19.08 124.11-11.1 19.03-25.84 35.74-43.1 49.41-.3.25-.25 6.11 0 6.31 45.58 35.43 106.35 46.94 161.51 29.68 46.49-14.59 85.6-48.71 106.5-92.72 11.46-24.18 16.81-50.37 16.96-77.07 0-1.01 0-7.02-.05-3.18l-.05.05z' fill='#2d2702' /><path d='M2131 146h156v278h-156V146z' fill='#ff5f00' /><path d='M2142.35 282.57c0-56.28 26.45-106.25 67.08-138.55-29.88-23.52-67.58-37.7-108.67-37.7-97.41 0-176.25 78.84-176.25 176.25s78.84 176.25 176.25 176.25c41.14 0 78.84-14.18 108.67-37.7-40.63-31.8-67.08-82.27-67.08-138.55z' fill='#eb001b' /><path d='M2494.86 282.57c0 97.41-78.84 176.25-176.25 176.25-41.14 0-78.84-14.18-108.67-37.7 41.14-32.3 67.08-82.27 67.08-138.55s-26.45-106.25-67.08-138.55c29.88-23.52 67.58-37.7 108.67-37.7 97.41 0 176.25 79.29 176.25 176.25z' fill='#f79e1b' />
+			  <text x='10%' y='75%' font-family='Consolas' font-size='180' fill='#fff' filter='url(#prefix__d)'>
+			    " & [Card Number] & "
+			  </text>
+			  <text x='65%' y='55%' font-family='Consolas' font-size='120' fill='#fff' filter='url(#prefix__d)'>
+			    EXP: " & [Card Expiry] & "
+			  </text>
+			  <text x='10%' y='90%' font-family='Consolas' font-size='160' fill='#fff' filter='url(#prefix__d)'>
+			    " & [Cardholder Name] & "
+			  </text>
+			</svg>
+			"
+		displayFolder: 1. Report Visuals\Credit Card
+		lineageTag: d9798f6b-b6fc-4dba-be6f-e6703935f645
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This DAX expression is designed to calculate the number of rows in the 'Card Transactions' table where the 'Status' column contains specific values. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **COUNTROWS Function**: This is a DAX function that returns the number of rows in a table. In this context
+	/// =====
+	/// COUNTROWS(FILTER('Card Transactions','Card Transactions'[Status] IN {"Draft", "Pending Approval", "Working"}))
+	measure '# Not Acquitted' = COUNTROWS(FILTER('Card Transactions','Card Transactions'[Status] IN {"Draft", "Pending Approval", "Working"}))
+		formatString: 0
+		displayFolder: Aggregations
+		lineageTag: 7f0df425-8c95-43ce-98e0-91af234a1cb1
+
+	/// The provided DAX code calculates the difference in days between two dates from the 'Card Transactions' table: 'Date Transaction' and 'Date Created'. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **DATEDIFF Function**: This is a DAX function used to compute the difference between two dates. It requires three
+	/// =====
+	/// DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Transaction]), SELECTEDVALUE('Card Transactions'[Date Created]), DAY)
+	///     
+	measure 'Days to Record' = ```
+			DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Transaction]), SELECTEDVALUE('Card Transactions'[Date Created]), DAY)
+			    
+			```
+		formatString: 0
+		lineageTag: f47394bf-78f3-47d3-b7a7-caa9ee4563cd
+
+	/// The provided DAX code calculates the difference in days between two dates from the 'Card Transactions' table: 'Date Created' and 'Date Submitted'. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **DATEDIFF Function**: This is a DAX function used to compute the difference between two dates. It requires three
+	/// =====
+	/// DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Created]), SELECTEDVALUE('Card Transactions'[Date Submitted]), DAY)
+	///     
+	measure 'Days to Submitted' = ```
+			DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Created]), SELECTEDVALUE('Card Transactions'[Date Submitted]), DAY)
+			    
+			```
+		formatString: 0
+		lineageTag: a8e37b7f-c17d-4e5e-8dd4-7cd74cf6a5ac
+
+	/// This DAX expression calculates the difference between two dates from the 'Card Transactions' table: 'Date Approved' and 'Date Submitted'. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **SELECTEDVALUE Function**: This function is used to retrieve the value of a column when there is a single value in the current
+	/// =====
+	/// SELECTEDVALUE('Card Transactions'[Date Approved])-SELECTEDVALUE('Card Transactions'[Date Submitted])
+	///     
+	measure 'Days to Approve' = ```
+			SELECTEDVALUE('Card Transactions'[Date Approved])-SELECTEDVALUE('Card Transactions'[Date Submitted])
+			    
+			```
+		formatString: Whole number
+		lineageTag: 30d1e1a9-9cd8-4612-b54b-0b5ca6bf8c98
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// The provided DAX code calculates the difference in days between two dates from the 'Card Transactions' table: 'Date Approved' and 'Date Posting'. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **DATEDIFF Function**: This is a DAX function used to compute the difference between two dates. It requires three
+	/// =====
+	/// DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Approved]), SELECTEDVALUE('Card Transactions'[Date Posting]), DAY)
+	///     
+	measure 'Days to Final' = ```
+			DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Approved]), SELECTEDVALUE('Card Transactions'[Date Posting]), DAY)
+			    
+			```
+		formatString: 0
+		lineageTag: 2091013d-077a-4822-9d93-4a61aee918c9
+
+	/// This DAX code is designed to generate an SVG (Scalable Vector Graphics) representation of a timeline or progress bar, which visually depicts the duration of different stages in a process. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Definitions**:
+	///    - `Days1`, `Days2`, `Days3
+	/// =====
+	/// 
+	/// VAR Days1 = [Days to Record]
+	/// VAR Days2 = [Days to Submitted]
+	/// VAR Days3 = [Days to Approve]
+	/// VAR Days4 = [Days to Final]
+	/// VAR Total = Days1 + Days2 + Days3 + Days4
+	/// VAR Scale = 200 / MAX(Total, 1) // avoid div by zero
+	/// 
+	/// VAR Width1 = ROUND(Days1 * Scale, 0)
+	/// VAR Width2 = ROUND(Days2 * Scale, 0)
+	/// VAR Width3 = ROUND(Days3 * Scale, 0)
+	/// VAR Width4 = ROUND(Days4 * Scale, 0)
+	/// 
+	/// VAR X1 = 0
+	/// VAR X2 = X1 + Width1
+	/// VAR X3 = X2 + Width2
+	/// VAR X4 = X3 + Width3
+	/// 
+	/// RETURN
+	/// "<svg width='220' height='12' xmlns='http://www.w3.org/2000/svg'>
+	///   <rect x='" & X1 & "' y='2' width='" & Width1 & "' height='8' fill='#888888'>
+	///     <title>Transaction to Record: " & Days1 & " days</title>
+	///   </rect>
+	///   <rect x='" & X2 & "' y='2' width='" & Width2 & "' height='8' fill='#f4a261'>
+	///     <title>Record to Submit: " & Days2 & " days</title>
+	///   </rect>
+	///   <rect x='" & X3 & "' y='2' width='" & Width3 & "' height='8' fill='#2a9d8f'>
+	///     <title>Submit to Approve: " & Days3 & " days</title>
+	///   </rect>
+	///   <rect x='" & X4 & "' y='2' width='" & Width4 & "' height='8' fill='#e76f51'>
+	///     <title>Approve to Final: " & Days4 & " days</title>
+	///   </rect>
+	/// </svg>"
+	/// 
+	measure SVG_Timeline = ```
+			
+			VAR Days1 = [Days to Record]
+			VAR Days2 = [Days to Submitted]
+			VAR Days3 = [Days to Approve]
+			VAR Days4 = [Days to Final]
+			VAR Total = Days1 + Days2 + Days3 + Days4
+			VAR Scale = 200 / MAX(Total, 1) // avoid div by zero
+			
+			VAR Width1 = ROUND(Days1 * Scale, 0)
+			VAR Width2 = ROUND(Days2 * Scale, 0)
+			VAR Width3 = ROUND(Days3 * Scale, 0)
+			VAR Width4 = ROUND(Days4 * Scale, 0)
+			
+			VAR X1 = 0
+			VAR X2 = X1 + Width1
+			VAR X3 = X2 + Width2
+			VAR X4 = X3 + Width3
+			
+			RETURN
+			"<svg width='220' height='12' xmlns='http://www.w3.org/2000/svg'>
+			  <rect x='" & X1 & "' y='2' width='" & Width1 & "' height='8' fill='#888888'>
+			    <title>Transaction to Record: " & Days1 & " days</title>
+			  </rect>
+			  <rect x='" & X2 & "' y='2' width='" & Width2 & "' height='8' fill='#f4a261'>
+			    <title>Record to Submit: " & Days2 & " days</title>
+			  </rect>
+			  <rect x='" & X3 & "' y='2' width='" & Width3 & "' height='8' fill='#2a9d8f'>
+			    <title>Submit to Approve: " & Days3 & " days</title>
+			  </rect>
+			  <rect x='" & X4 & "' y='2' width='" & Width4 & "' height='8' fill='#e76f51'>
+			    <title>Approve to Final: " & Days4 & " days</title>
+			  </rect>
+			</svg>"
+			
+			```
+		lineageTag: 2756a1ad-af1d-416e-a2f1-3dc33c992016
+		dataCategory: ImageUrl
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code is a calculated column or measure that evaluates the status of an employee's card based on certain conditions and returns a descriptive string accordingly. Here's a breakdown of how it works:
+	/// 
+	/// 1. **SWITCH Function**: This function is used to evaluate multiple conditions and return a result based on the first condition that
+	/// =====
+	/// SWITCH(
+	/// 			TRUE(),
+	/// 			SELECTEDVALUE(Employees[Date Terminated]) <> BLANK(), "Terminated on " & FORMAT(
+	/// 				SELECTEDVALUE(Employees[Date Terminated]),
+	/// 				"d MMM yy"
+	/// 			),
+	/// 			SELECTEDVALUE('Cards'[Is Suspended]), "Suspended since " & FORMAT(
+	/// 				[Last Used],
+	/// 				"d MMM yy"
+	/// 			),
+	/// 			SELECTEDVALUE('Cards'[Is Pending Activation]), "Pending Activation",
+	/// 			[Show Banner], "Cancelled Card"
+	/// 		)
+	/// 
+	/// 
+	measure 'Banner Text' = ```
+			SWITCH(
+						TRUE(),
+						SELECTEDVALUE(Employees[Date Terminated]) <> BLANK(), "Terminated on " & FORMAT(
+							SELECTEDVALUE(Employees[Date Terminated]),
+							"d MMM yy"
+						),
+						SELECTEDVALUE('Cards'[Is Suspended]), "Suspended since " & FORMAT(
+							[Last Used],
+							"d MMM yy"
+						),
+						SELECTEDVALUE('Cards'[Is Pending Activation]), "Pending Activation",
+						[Show Banner], "Cancelled Card"
+					)
+			
+			
+			```
+		displayFolder: 1. Report Visuals\Credit Card
+		lineageTag: ee7cf5b5-15d2-4e0c-af8d-8a22f835791e
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This DAX expression is a logical condition that evaluates to a Boolean value (TRUE or FALSE) based on the state of certain fields in a data model. Here's a breakdown of the expression:
+	/// 
+	/// 1. **SELECTEDVALUE('Cards'[Is Suspended])**: This function retrieves the value of the 'Is Suspended
+	/// =====
+	/// SELECTEDVALUE('Cards'[Is Suspended]) || SELECTEDVALUE('Cards'[Is Pending Activation]) || SELECTEDVALUE(Employees[Date Terminated]) <> BLANK() || SELECTEDVALUE('Cards'[Card Number]) = BLANK()
+	/// 
+	/// 	
+	measure 'Show Banner' = ```
+			SELECTEDVALUE('Cards'[Is Suspended]) || SELECTEDVALUE('Cards'[Is Pending Activation]) || SELECTEDVALUE(Employees[Date Terminated]) <> BLANK() || SELECTEDVALUE('Cards'[Card Number]) = BLANK()
+			
+				
+			```
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		displayFolder: 1. Report Visuals\Credit Card
+		lineageTag: c10f915c-1f42-4d6a-9ad6-c986d7ba6495
+
+	/// The DAX function `SELECTEDVALUE` is used to retrieve a single value from a column when there is a single value in the current context. If there are multiple values in the context, it returns a specified alternate result or BLANK if no alternate result is provided.
+	/// 
+	/// In the given code snippet, `SELECTED
+	/// =====
+	/// SELECTEDVALUE(Employees[Full Name w/ Job Title])
+	measure 'Employee Name' = SELECTEDVALUE(Employees[Full Name w/ Job Title])
+		displayFolder: Cardholders
+		lineageTag: 0b57c79e-ee91-45d3-b8ca-7c9e8da51325
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// The provided DAX code is a measure calculation that utilizes the `CALCULATE` function to modify the context in which a specific expression is evaluated. Here's a detailed breakdown of the components and functionality:
+	/// 
+	/// 1. **CALCULATE Function**: This is a powerful DAX function used to change the context in which data
+	/// =====
+	/// 
+	/// CALCULATE(
+	///     [$],
+	///     REMOVEFILTERS('Date')
+	/// )
+	measure '$ (All Dates)' =
+			
+			CALCULATE(
+			    [$],
+			    REMOVEFILTERS('Date')
+			)
+		displayFolder: Aggregations
+		lineageTag: 63c48208-53f0-43b6-85ba-2bcfa4c9d68a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code is designed to create a dynamic text string that provides information about the last data refresh time in a Power BI report. Here's a detailed breakdown of each component:
+	/// 
+	/// 1. **Variable Declaration:**
+	///    - `VAR _TimeDiff`: This variable captures the first non-blank value from the 'Time Difference
+	/// =====
+	/// 
+	/// VAR _TimeDiff = FIRSTNONBLANK('Date Time Refresh AU'[Time Difference],1)
+	/// VAR _DateTimeDiff = DATEDIFF(FIRSTDATE('Date Time Refresh AU'[DateTime]),NOW(),HOUR) + _TimeDiff
+	/// VAR _DateTime_Words = " (" & _DateTimeDiff & " hour" & IF(_DateTimeDiff>1,"s") & " ago)"
+	/// VAR _LastDateUpdated = FORMAT(FIRSTDATE('Date Time Refresh AU'[DateTime]),"Dddd d Mmmm") & " @ " & FORMAT(FIRSTDATE('Date Time Refresh AU'[DateTime]),"h:mm am/pm")
+	/// RETURN
+	/// "Last Data Refresh: " & _LastDateUpdated & _DateTime_Words
+	measure 'Date Time Refresh' =
+			
+			VAR _TimeDiff = FIRSTNONBLANK('Date Time Refresh AU'[Time Difference],1)
+			VAR _DateTimeDiff = DATEDIFF(FIRSTDATE('Date Time Refresh AU'[DateTime]),NOW(),HOUR) + _TimeDiff
+			VAR _DateTime_Words = " (" & _DateTimeDiff & " hour" & IF(_DateTimeDiff>1,"s") & " ago)"
+			VAR _LastDateUpdated = FORMAT(FIRSTDATE('Date Time Refresh AU'[DateTime]),"Dddd d Mmmm") & " @ " & FORMAT(FIRSTDATE('Date Time Refresh AU'[DateTime]),"h:mm am/pm")
+			RETURN
+			"Last Data Refresh: " & _LastDateUpdated & _DateTime_Words
+		displayFolder: Timeline
+		lineageTag: 8547bd3e-4b09-4796-82b6-36c0faad2d92
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The provided string is a URL that is formatted to be used as a hyperlink for composing a new email in Microsoft Outlook. This URL is not a piece of DAX or Power Query M code, but rather a mailto link that directs the user to the Outlook web application with a pre-filled recipient email address. 
+	/// 
+	/// Here's
+	/// =====
+	/// "https://outlook.office.com/mail/deeplink/compose/?to=cards@salvationarmy.org.au"
+	measure Cards@TSA = "https://outlook.office.com/mail/deeplink/compose/?to=cards@salvationarmy.org.au"
+		lineageTag: 0345c6c4-30ca-40fa-a2f7-d8b359df80c7
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The provided DAX code snippet is a function that retrieves a specific value from a table based on a condition. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Function Used**: `LOOKUPVALUE`
+	///    - This is a DAX function used to return a single value from a column in a table, based
+	/// =====
+	/// LOOKUPVALUE('Merchant Names'[Merchant Company],'Merchant Names'[Merchant_Name],SELECTEDVALUE('Card Transactions'[Merchant Name]))
+	measure 'Merchant Name' = LOOKUPVALUE('Merchant Names'[Merchant Company],'Merchant Names'[Merchant_Name],SELECTEDVALUE('Card Transactions'[Merchant Name]))
+		displayFolder: Transaction Details
+		lineageTag: f756842a-6d1b-423c-a52c-3e662ea7299f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The DAX function `SELECTEDVALUE` is used to retrieve a single value from a column when there is a single distinct value in the current context. If there are multiple distinct values, it returns a specified alternate result or BLANK if no alternate result is provided.
+	/// 
+	/// In the given code snippet:
+	/// 
+	/// - `'Card Transactions
+	/// =====
+	/// SELECTEDVALUE('Card Transactions'[Merchant Location])
+	measure Location = SELECTEDVALUE('Card Transactions'[Merchant Location])
+		displayFolder: Transaction Details
+		lineageTag: bc8baa2c-998e-457c-830c-1724e91830e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The DAX function `SELECTEDVALUE` is used to retrieve a single value from a column when there is a single value in the current context, or return an alternative result if there are multiple values or no values. In this specific code snippet, `SELECTEDVALUE('Card Transactions'[Description])`, the function is
+	/// =====
+	/// SELECTEDVALUE('Card Transactions'[Description])
+	measure Description = SELECTEDVALUE('Card Transactions'[Description])
+		displayFolder: Transaction Details
+		lineageTag: 4516ae5a-c5be-4e24-a2da-2223c8173d5f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The DAX function `SELECTEDVALUE` is used to retrieve the value of a column when there is a single value in the current context. In this specific code snippet, `SELECTEDVALUE('Merchant Categories'[Category])`, the function is applied to the 'Category' column of the 'Merchant Categories' table.
+	/// =====
+	/// SELECTEDVALUE('Merchant Categories'[Category])
+	measure Category = SELECTEDVALUE('Merchant Categories'[Category])
+		displayFolder: Transaction Details
+		lineageTag: 4d6dce4d-91fd-4040-849c-7f6f3ba80d20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code snippet is designed to be used within a Power BI report or a similar environment where DAX is applicable. It performs a check on a column from a table named `Employees` to determine if the data context is filtered to a single employee or not. Here's a detailed breakdown of the code:
+	/// 
+	/// 1.
+	/// =====
+	/// 
+	/// VAR OneEmployee = HASONEVALUE(Employees[Full Name w/ Job Title])
+	/// RETURN
+	/// IF(OneEmployee,"Filtered to: "&[Employee Name],"Viewing multiple peoples data")
+	measure 'Report Header' =
+			
+			VAR OneEmployee = HASONEVALUE(Employees[Full Name w/ Job Title])
+			RETURN
+			IF(OneEmployee,"Filtered to: "&[Employee Name],"Viewing multiple peoples data")
+		displayFolder: Cardholders
+		lineageTag: 0ae09ffc-b985-4b74-b150-75fcef327d3a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The provided code is a DAX (Data Analysis Expressions) function used in Power BI, Power Pivot, or Analysis Services. The function `SELECTEDVALUE` is designed to return the value of a column when there is a single value in the current context, or a specified alternate result when there are multiple values or no
+	/// =====
+	/// SELECTEDVALUE('Merchant Categories'[Category Group])
+	measure Group = SELECTEDVALUE('Merchant Categories'[Category Group])
+		displayFolder: Transaction Details
+		lineageTag: 1127e86d-e6ad-44fa-bfe8-4503e6eadf5c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX expression is designed to calculate the average value of a measure or column represented by `[$]` over a distinct count of billing dates from a table named 'Card Transactions'. Here's a breakdown of the components:
+	/// 
+	/// 1. **DIVIDE Function**: This is a DAX function used to perform division. It
+	/// =====
+	/// 
+	/// DIVIDE(
+	///     [$],DISTINCTCOUNT('Card Transactions'[Date Billing])
+	/// )
+	measure '$ Avg Monthly' =
+			
+			DIVIDE(
+			    [$],DISTINCTCOUNT('Card Transactions'[Date Billing])
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Cardholders
+		lineageTag: 2c3cf569-93e0-4605-92e3-b58df92e0ccb
+
+	/// This DAX code snippet is designed to calculate and format the current month's spending as a percentage of a cardholder's limit, and then return a formatted string that includes both the current month's spending and the percentage of the cardholder's limit used. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration and Calculation
+	/// =====
+	/// 
+	/// VAR _percentOfUse = FORMAT(DIVIDE([$ Current Month Spend],[$ Cardholder Limit]),"#,##0.0#%") 
+	/// VAR _currentMonth = FORMAT([$ Current Month Spend],"$#,##0.00")
+	/// VAR _return = _currentMonth & " (" & _percentOfUse &")"
+	/// RETURN
+	/// IF(_currentMonth = BLANK(),BLANK(),_return)
+	measure '$ MTD (%)' = ```
+			
+			VAR _percentOfUse = FORMAT(DIVIDE([$ Current Month Spend],[$ Cardholder Limit]),"#,##0.0#%") 
+			VAR _currentMonth = FORMAT([$ Current Month Spend],"$#,##0.00")
+			VAR _return = _currentMonth & " (" & _percentOfUse &")"
+			RETURN
+			IF(_currentMonth = BLANK(),BLANK(),_return)
+			```
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cardholders
+		lineageTag: 24fadb9e-3e88-495a-a9fe-f54b585b890d
+
+	/// This DAX expression is used to calculate a ratio or percentage by dividing two measures. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **DIVIDE Function**: The `DIVIDE` function in DAX is used to perform division operations. It is preferred over the simple division operator (/) because it handles division by
+	/// =====
+	/// 
+	/// DIVIDE(
+	///     [Count by Bucket],
+	///     CALCULATE([Unacquitted Count], ALL('AgeingBuckets'))
+	/// )
+	measure '% of Unacquitted' =
+			
+			DIVIDE(
+			    [Count by Bucket],
+			    CALCULATE([Unacquitted Count], ALL('AgeingBuckets'))
+			)
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		displayFolder: Cardholders
+		lineageTag: 40c352f5-bde5-4aa6-8e1b-d1215ed43ab5
+
+	/// The provided DAX code snippet is a measure or calculated column expression that is designed to compute the maximum date from a column named 'Date Transaction' within a table called 'Card Transactions'. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **CALCULATE Function**: This is a powerful DAX function used to modify
+	/// =====
+	/// 
+	/// CALCULATE(
+	///     MAX('Card Transactions'[Date Transaction])
+	/// )
+	/// 
+	measure 'Last Used' = ```
+			
+			CALCULATE(
+			    MAX('Card Transactions'[Date Transaction])
+			)
+			
+			```
+		formatString: dd-Mmm-yy
+		displayFolder: Cardholders
+		lineageTag: 356c61a2-75ff-40bc-a037-4d0f20c3df8f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	/// The provided DAX code snippet calculates the difference in days between a specific transaction date and the current date. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **DATEDIFF Function**: This is a DAX function used to compute the difference between two dates. It requires three arguments: the start date, the end date
+	/// =====
+	/// 
+	/// DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Transaction]), TODAY(), DAY)
+	/// 
+	measure 'Transaction Age (Days)' = ```
+			
+			DATEDIFF(SELECTEDVALUE('Card Transactions'[Date Transaction]), TODAY(), DAY)
+			
+			```
+		lineageTag: 91033ff2-07ff-4bb2-b29c-3a3c76625a6c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX expression is used to calculate the number of rows in the 'Card Transactions' table where the 'Is Acquitted' column is not true. Here's a detailed breakdown of the components and their functions:
+	/// 
+	/// 1. **CALCULATE Function**: This is a powerful DAX function that evaluates an expression in
+	/// =====
+	/// 
+	/// CALCULATE(
+	///     COUNTROWS('Card Transactions'),
+	///     NOT('Card Transactions'[Is Acquitted])
+	/// )
+	measure 'Unacquitted Count' =
+			
+			CALCULATE(
+			    COUNTROWS('Card Transactions'),
+			    NOT('Card Transactions'[Is Acquitted])
+			)
+		lineageTag: 06221946-dfdd-4799-91d1-1b881c85c169
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code snippet is designed to calculate the count of unacquitted card transactions that fall within a specified age range, defined in days. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration**:
+	///    - `VAR Age = [Transaction Age (Days)]`: This variable stores the age of
+	/// =====
+	/// 
+	/// VAR Age = [Transaction Age (Days)]
+	/// VAR MinDays = SELECTEDVALUE('AgeingBuckets'[MinDays])
+	/// VAR MaxDays = SELECTEDVALUE('AgeingBuckets'[MaxDays])
+	/// RETURN
+	/// CALCULATE(
+	///     [Unacquitted Count],
+	///     FILTER(
+	///         'Card Transactions',
+	///         [Transaction Age (Days)] >= MinDays && [Transaction Age (Days)] <= MaxDays
+	///     )
+	/// )
+	/// 
+	measure 'Count by Bucket' = ```
+			
+			VAR Age = [Transaction Age (Days)]
+			VAR MinDays = SELECTEDVALUE('AgeingBuckets'[MinDays])
+			VAR MaxDays = SELECTEDVALUE('AgeingBuckets'[MaxDays])
+			RETURN
+			CALCULATE(
+			    [Unacquitted Count],
+			    FILTER(
+			        'Card Transactions',
+			        [Transaction Age (Days)] >= MinDays && [Transaction Age (Days)] <= MaxDays
+			    )
+			)
+			
+			```
+		lineageTag: 4c5d08e7-08eb-4866-8442-b23563ed8bab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES","FILTER_MEASURE_VALUES_BY_COLUMNS"]}
+
+	/// This DAX code snippet is designed to extract specific data from a table named `Cards`. Here's a detailed breakdown of its components and functionality:
+	/// 
+	/// 1. **FILTER Function**: 
+	///    - The `FILTER` function is used to create a subset of the `Cards` table. It applies a condition to filter rows where
+	/// =====
+	/// SELECTCOLUMNS(FILTER(Cards,Cards[Employee ID]=SELECTEDVALUE(Employees[Employee Id]) && Cards[Status] = "Opened"),Cards[Card Number])
+	measure 'Card Number' = SELECTCOLUMNS(FILTER(Cards,Cards[Employee ID]=SELECTEDVALUE(Employees[Employee Id]) && Cards[Status] = "Opened"),Cards[Card Number])
+		displayFolder: Cardholders
+		lineageTag: 551519fd-5c70-4d04-bb06-74a0f2b647cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX expression is designed to extract and format specific data from a table named `Cards`. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **FILTER Function**: 
+	///    - The `FILTER` function is used to create a subset of the `Cards` table. It filters the rows based on two conditions:
+	/// =====
+	/// FORMAT(SELECTCOLUMNS(FILTER(Cards,Cards[Employee ID]=SELECTEDVALUE(Employees[Employee Id]) && Cards[Status] = "Opened"),Cards[Expiry Date]),"MM/YY")
+	measure 'Card Expiry' = FORMAT(SELECTCOLUMNS(FILTER(Cards,Cards[Employee ID]=SELECTEDVALUE(Employees[Employee Id]) && Cards[Status] = "Opened"),Cards[Expiry Date]),"MM/YY")
+		displayFolder: Cardholders
+		lineageTag: 4dc8d156-1aad-4968-8847-b7b5266a70a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX expression is designed to extract and transform data from a table named `Cards` based on specific conditions, and it involves several key functions: `FILTER`, `SELECTCOLUMNS`, `SELECTEDVALUE`, and `UPPER`.
+	/// 
+	/// 1. **FILTER Function**: 
+	///    - The `FILTER` function is
+	/// =====
+	/// UPPER(SELECTCOLUMNS(FILTER(Cards,Cards[Employee ID]=SELECTEDVALUE(Employees[Employee Id]) && Cards[Status] = "Opened"),Cards[Card Holder Name]))
+	measure 'Cardholder Name' = UPPER(SELECTCOLUMNS(FILTER(Cards,Cards[Employee ID]=SELECTEDVALUE(Employees[Employee Id]) && Cards[Status] = "Opened"),Cards[Card Holder Name]))
+		displayFolder: Cardholders
+		lineageTag: b7526428-7c00-43ef-8922-66831d8f492c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code snippet is designed to generate a Microsoft Teams chat link for a specific employee based on their email address. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration**:
+	///    - `VAR _personEmail = SELECTEDVALUE(Employees[Email])`: This line declares a variable named `_person
+	/// =====
+	/// 
+	/// VAR _personEmail = SELECTEDVALUE(Employees[Email])
+	/// RETURN 
+	/// CONCATENATE("https://teams.microsoft.com/l/chat/0/0?users=",_personEmail)
+	measure 'URL to Open Teams Message' = ```
+			
+			VAR _personEmail = SELECTEDVALUE(Employees[Email])
+			RETURN 
+			CONCATENATE("https://teams.microsoft.com/l/chat/0/0?users=",_personEmail)
+			```
+		displayFolder: Cardholders
+		lineageTag: b803bd43-a706-422b-965e-d0f0259334bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This DAX code is a calculated measure or column that evaluates the status of a card and returns a formatted string based on various conditions. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration**:
+	///    - `VAR _limit = FORMAT([$ Cardholder Limit],"$0,k")`: This line declares a
+	/// =====
+	/// 
+	/// VAR _limit = FORMAT([$ Cardholder Limit],"$0,k")
+	/// RETURN
+	/// SWITCH(TRUE(),SELECTEDVALUE('Cards'[Is Suspended]),"Suspended 
+	/// " & FORMAT([Last Used],"dd Mmm yy"),
+	///  SELECTEDVALUE('Cards'[Is Pending Activation]), "Activation 
+	///  " & _limit, 
+	///  SELECTEDVALUE(Employees[Date Terminated]) <> BLANK(), "Terminated 
+	///  " & FORMAT( SELECTEDVALUE(Employees[Date Terminated]), "dd Mmm yy"), 
+	///  SELECTEDVALUE('Cards'[Card Number]) = BLANK(), "Cancelled 
+	///  " & FORMAT([Last Used],"dd Mmm yy"),
+	///  TRUE(),_limit)
+	measure 'Report Limit' = ```
+			
+			VAR _limit = FORMAT([$ Cardholder Limit],"$0,k")
+			RETURN
+			SWITCH(TRUE(),SELECTEDVALUE('Cards'[Is Suspended]),"Suspended 
+			" & FORMAT([Last Used],"dd Mmm yy"),
+			 SELECTEDVALUE('Cards'[Is Pending Activation]), "Activation 
+			 " & _limit, 
+			 SELECTEDVALUE(Employees[Date Terminated]) <> BLANK(), "Terminated 
+			 " & FORMAT( SELECTEDVALUE(Employees[Date Terminated]), "dd Mmm yy"), 
+			 SELECTEDVALUE('Cards'[Card Number]) = BLANK(), "Cancelled 
+			 " & FORMAT([Last Used],"dd Mmm yy"),
+			 TRUE(),_limit)
+			```
+		displayFolder: Cardholders
+		lineageTag: 0bf43d56-5083-4971-8ff7-5247c5f34771
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// This piece of code is written in DAX (Data Analysis Expressions), which is a formula language used in Microsoft Power BI, Excel, and other data analysis tools. The code is constructing a text string that represents the current month and year based on the latest date found in the 'Billing Dates' table.
+	/// 
+	/// Here's a breakdown
+	/// =====
+	/// "This Month ("& FORMAT(LASTDATE('Billing Dates'[Date Billing]),"mmmm yyyy") &")"
+	measure 'Label This Month' = "This Month ("& FORMAT(LASTDATE('Billing Dates'[Date Billing]),"mmmm yyyy") &")"
+		lineageTag: 29173aca-6d79-4a23-99f4-58b43f5a7a3a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["PROVIDE_FORMAT_STRING_FOR_MEASURES"]}
+
+	/// The DAX function `SELECTEDVALUE` is used to retrieve a single value from a column when there is a single value in the current context, or return an alternative result if there are multiple values or no values. In this specific code snippet, `SELECTEDVALUE(Employees[Name Path Level])`, the function
+	/// =====
+	/// SELECTEDVALUE(Employees[Name Path Level])
+	measure Lvl =
+			
+			-- 1. Standard Lvl Logic
+			VAR SelectedLevel = MINX(ALLSELECTED(Employees),Employees[Name Path Level])
+			VAR RelatedLevel = SELECTEDVALUE(Employees[Name Path Level])
+			VAR _LvlValue = RelatedLevel - SelectedLevel
+			
+			RETURN
+			_LvlValue
+		lineageTag: 4527c409-6756-4745-8c93-1f53d124e5f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '30+ Days' =
+			VAR _CurrentSelection = SELECTEDVALUE('Structure Status'[Report Status], "Show All")
+			VAR _EndDate = TODAY() - 30
+			VAR _StartDate = TODAY() - 45 -- Assumed 30 to 45 day window
+			VAR _Result =
+				CALCULATE(
+					[$],
+					'Card Transactions'[Date Transaction] >= _StartDate,
+					'Card Transactions'[Date Transaction] <= _EndDate
+				)
+			RETURN
+				_Result
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Aged Transactions
+		lineageTag: 5f7285f7-ab68-426b-adf9-61d5348b8aea
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	/// This DAX code snippet is designed to filter and calculate data from a table named 'Card Transactions'. Here's a detailed breakdown of its components and functionality:
+	/// 
+	/// 1. **Variable Declarations**:
+	/// - `VAR _end_date = TODAY() - 7`: This line defines a variable `_end_date` which calculates a
+	/// =====
+	/// VAR _end_date = TODAY() - 7
+	/// VAR _start_date = TODAY() - 30
+	/// VAR _filtered_table =
+	/// FILTER (
+	/// 'Card Transactions',
+	/// 'Card Transactions'[Date Transaction] >= _start_date &&
+	/// 'Card Transactions'[Date Transaction] <= _end_date
+	/// )
+	/// VAR _result =
+	/// CALCULATE([$], _filtered_table)
+	/// RETURN
+	/// _result
+	measure '7+ Days' = ```
+			
+			VAR _CurrentSelection = SELECTEDVALUE('Structure Status'[Report Status], "Show All")
+			VAR _EndDate = TODAY() - 7
+			VAR _StartDate = TODAY() - 14
+			
+			VAR _Result = 
+			    CALCULATE(
+			        [$],
+			        'Card Transactions'[Date Transaction] >= _StartDate,
+			        'Card Transactions'[Date Transaction] <= _EndDate
+			    )
+			
+			RETURN 
+			    _Result
+			```
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Aged Transactions
+		lineageTag: 72e4886a-97e7-4182-b8bf-0cb0c88f8b38
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	measure '45+ Days' =
+			VAR _CurrentSelection = SELECTEDVALUE('Structure Status'[Report Status], "Show All")
+			VAR _EndDate = TODAY() - 45 -- Assumed everything older than 45 days
+			VAR _Result =
+				CALCULATE(
+					[$],
+					'Card Transactions'[Date Transaction] <= _EndDate
+				)
+			RETURN
+				_Result
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Aged Transactions
+		lineageTag: 5dbca7b8-66ad-4ab3-8592-0dc6ac4920cf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	measure New =
+			VAR _CurrentSelection = SELECTEDVALUE('Structure Status'[Report Status], "Show All")
+			VAR _EndDate = TODAY()
+			VAR _StartDate = TODAY() - 7
+			VAR _Result =
+				CALCULATE(
+					[$],
+					'Card Transactions'[Date Transaction] >= _StartDate,
+					'Card Transactions'[Date Transaction] <= _EndDate
+				)
+			RETURN
+				_Result
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Aged Transactions
+		lineageTag: 736715e9-878c-4506-baf6-e273b6b0d4fe
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	/// This DAX code snippet is designed to evaluate the status of a card transaction and return a specific string based on certain conditions. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration:**
+	///    - `VAR isInDraft`: This variable checks if the 'Status' column of the 'Card Transactions' table
+	/// =====
+	/// 
+	/// VAR isInDraft = SELECTEDVALUE('Card Transactions'[Status])="Draft"
+	/// VAR isDeclaredNoTaxInvoice = SELECTEDVALUE('Card Transactions'[Has Declared No Tax Invoice])
+	/// RETURN
+	/// IF(isInDraft,"Draft",IF(isDeclaredNoTaxInvoice,"NTI",""))
+	measure 🧾 =
+			
+			VAR isInDraft = SELECTEDVALUE('Card Transactions'[Status])="Draft"
+			VAR isDeclaredNoTaxInvoice = SELECTEDVALUE('Card Transactions'[Has Declared No Tax Invoice])
+			RETURN
+			IF(isInDraft,"Draft",IF(isDeclaredNoTaxInvoice,"NTI",""))
+		lineageTag: 28013b5f-0124-4e77-865d-73719180b675
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This DAX code snippet is designed to evaluate the status of a card transaction and return a corresponding emoji-based status message. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration:**
+	///    - `VAR isInDraft`: This variable checks if the 'Status' column of the 'Card Transactions' table has
+	/// =====
+	/// 
+	/// VAR isInDraft = SELECTEDVALUE('Card Transactions'[Status])="Draft"
+	/// VAR isDeclaredNoTaxInvoice = SELECTEDVALUE('Card Transactions'[Has Declared No Tax Invoice])
+	/// RETURN
+	/// IF(isInDraft,"📤 Draft",IF(isDeclaredNoTaxInvoice,"❌ Declared None","✅ Attached"))
+	measure 'Tax Invoice' =
+			
+			VAR isInDraft = SELECTEDVALUE('Card Transactions'[Status])="Draft"
+			VAR isDeclaredNoTaxInvoice = SELECTEDVALUE('Card Transactions'[Has Declared No Tax Invoice])
+			RETURN
+			IF(isInDraft,"📤 Draft",IF(isDeclaredNoTaxInvoice,"❌ Declared None","✅ Attached"))
+		lineageTag: f63599e3-5bc1-45bc-aafc-692662a03450
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// This DAX expression is used to calculate a specific measure or column, denoted by the placeholder `[$]`, within the context of a filtered subset of data from the 'Card Transactions' table. The `CALCULATE` function is a powerful DAX function that modifies the filter context of a calculation. 
+	/// 
+	/// Here's
+	/// =====
+	/// CALCULATE([$],FILTER('Card Transactions','Card Transactions'[Has Declared No Tax Invoice]))
+	measure '$ No Tax Invoice' = CALCULATE([$],FILTER('Card Transactions','Card Transactions'[Has Declared No Tax Invoice]))
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Aggregations
+		lineageTag: ce9d808e-0e18-466a-8135-2c40cdb2b32b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["FILTER_COLUMN_VALUES"]}
+
+	/// This DAX expression is used to calculate a specific measure, `[# Transactions]`, but only for a subset of data that meets a certain condition. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **CALCULATE Function**: This is a powerful DAX function used to modify the context in which data is evaluated
+	/// =====
+	/// CALCULATE([# Transactions],FILTER('Card Transactions','Card Transactions'[Has Declared No Tax Invoice]))
+	measure '# No Tax Invoice' = CALCULATE([# Transactions],FILTER('Card Transactions','Card Transactions'[Has Declared No Tax Invoice]))
+		formatString: 0
+		displayFolder: Aggregations
+		lineageTag: 0de4cd9e-462e-4c5a-adc6-a080527ca353
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["FILTER_COLUMN_VALUES"]}
+
+	/// The provided DAX code snippet is a function call to `DIVIDE`, which is used to perform division operations in a safe manner, particularly when dealing with potential division by zero errors. Here's a detailed breakdown of the code:
+	/// 
+	/// 1. **Function Name: `DIVIDE`**: This is a DAX function specifically
+	/// =====
+	/// DIVIDE([$ No Tax Invoice],[$],BLANK()) 
+	measure '$ NTI %' = ```
+			DIVIDE([$ No Tax Invoice],[$],BLANK()) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dcd13aa8-2077-41dc-bd88-b73a9d132be5
+
+	/// This DAX code is designed to determine if the currently logged-in user, identified by their email, is either the employee or the manager of the employee currently being evaluated in a Power BI report context. Here's a breakdown of the code:
+	/// 
+	/// 1. **Variable Declaration:**
+	///    - `VAR _CurrentUserEmail = USER
+	/// =====
+	/// 
+	/// VAR _CurrentUserEmail = USERPRINCIPALNAME()
+	/// VAR _CurrentUserEmpId =
+	///     LOOKUPVALUE(
+	///         Employees[Employee Id],
+	///         Employees[Email], _CurrentUserEmail
+	///     )
+	/// RETURN
+	///    OR(_CurrentUserEmpId = SELECTEDVALUE(Employees[Employee Id]), _CurrentUserEmpId = SELECTEDVALUE(Employees[Manager Id]))
+	measure 'Is My Direct Team' =
+			
+			VAR SelectLevelNum = [Lvl]
+			RETURN
+			SelectLevelNum < 2
+		lineageTag: d18051e5-8d65-4065-ac84-b54395da4e23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Employee at Level' =
+			
+			VAR _SelectedLevel =
+			    SELECTEDVALUE ( 'Hierarchy Levels'[Value] )
+			VAR _TopLevelEmployee =
+			    LOOKUPVALUE (
+			        Employees[Full Name w/ Job Title],
+			        Employees[Email],
+			        USERPRINCIPALNAME ()
+			    )
+			VAR _IsAdmin =
+			    COALESCE(LOOKUPVALUE ( Employees[Admin], Employees[Email], USERPRINCIPALNAME () ), FALSE)
+			
+			VAR _AdminHierarchy =
+			    FILTER (
+			        ALL ( Employees ),
+			        _IsAdmin = TRUE() && Employees[Name Path Level] = 1
+			    )
+			VAR _UserHierarchy =
+			    FILTER (
+			        ALL ( Employees ),
+			        _IsAdmin = FALSE() && Employees[Full Name w/ Job Title] = _TopLevelEmployee
+			    )
+			
+			VAR _HierarchyToDisplay =
+			    UNION ( _AdminHierarchy, _UserHierarchy )
+			
+			VAR _Result =
+			    CONCATENATEX (
+			        _HierarchyToDisplay,
+			        PATHITEM ( [Name Path], _SelectedLevel ),
+			        ", "
+			    )
+			
+			RETURN
+			    _Result
+		lineageTag: bdf5b41a-bd8f-4952-a9ad-2c6c2fb11bd2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Your Level' = LOOKUPVALUE(Employees[Name Path Level],Employees[Email],USERPRINCIPALNAME())
+		lineageTag: 8e3cc0ac-99ef-4d2e-a996-867f6818e300
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Direct Reports Only' =
+			
+			
+			// This variable gets the hierarchy level for the employee on the current row of the visual.
+			VAR CurrentEmployeeLevel =
+			    MAX ( 'Employees'[Name Path Level] )
+			
+			// This creates a list of all the unique levels for the employees VISIBLE in the current filter context
+			// (e.g., after you've selected 'Marco Lupis' or the 'Sales' department).
+			VAR AllVisibleLevels =
+			    CALCULATETABLE (
+			        VALUES ( 'Employees'[Name Path Level] ),
+			        ALLSELECTED ( 'Employees' )
+			    )
+			
+			// From that list of visible levels, this takes the 2 smallest values.
+			VAR Top2MinLevels =
+			    TOPN ( 2, AllVisibleLevels, 'Employees'[Name Path Level], ASC )
+			
+			// This checks if the current employee's level is in that list of the 2 smallest levels.
+			VAR IsInTop2 = CurrentEmployeeLevel IN Top2MinLevels
+			
+			// Return 1 if the employee is in the top 2 visible levels, otherwise return nothing.
+			RETURN
+			    IF ( IsInTop2, 1 )
+		lineageTag: 950dae81-6175-4e7d-bc97-3e87f6411dbe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '14+ Days' =
+			VAR _CurrentSelection = SELECTEDVALUE('Structure Status'[Report Status], "Show All")
+			VAR _EndDate = TODAY() - 14
+			VAR _StartDate = TODAY() - 21 -- Assumed 14 to 21 day window
+			VAR _Result =
+				CALCULATE(
+					[$],
+					'Card Transactions'[Date Transaction] >= _StartDate,
+					'Card Transactions'[Date Transaction] <= _EndDate
+				)
+			RETURN
+				_Result
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Aged Transactions
+		lineageTag: 367f16a1-3032-41d8-8644-695e71d2e8f7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	measure '21+ Days' =
+			VAR _CurrentSelection = SELECTEDVALUE('Structure Status'[Report Status], "Show All")
+			VAR _EndDate = TODAY() - 21
+			VAR _StartDate = TODAY() - 30 -- Assumed 21 to 30 day window
+			VAR _Result =
+				CALCULATE(
+					[$],
+					'Card Transactions'[Date Transaction] >= _StartDate,
+					'Card Transactions'[Date Transaction] <= _EndDate
+				)
+			RETURN
+				_Result
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: Aged Transactions
+		lineageTag: 0c7bc0f2-de0f-46aa-913c-727692055e64
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AU"}
+
+	measure '# Transactions total for Date Updated' =
+			
+			CALCULATE([# Transactions], ALLSELECTED('Card Transactions'[Date Updated]))
+		formatString: #,0
+		lineageTag: 7c7a67d5-c279-4cd0-8970-fee3fc739ef6
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "TotalForSelectedCategory"
+				}
+
+	measure 'Has Been Issued Card' = COUNTROWS(FILTER(Cards,Cards[Employee ID]=SELECTEDVALUE(Employees[Employee Id])))>0
+		lineageTag: 2159ae36-5a42-4f88-a2cd-61a4dea34590
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// The "Blank" column in the "All Measures" table, with a data type of String, likely serves as a placeholder or default value within the dataset. Its presence suggests that it may be used to handle missing or undefined data entries,
+	column Blank
+		isAvailableInMdx: false
+		lineageTag: 27795c41-80c7-4476-bb9f-3ed096898f77
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Blank]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["UNNECESSARY_COLUMNS"]}
+
+	partition 'All Measures' = calculated
+		mode: import
+		source = ROW("Blank","")
+
+	annotation PBI_Id = 0252ba8930ee4cd4ae80cf14b0cf45f4
+
+	annotation BestPracticeAnalyzer_IgnoreRules = {"RuleIDs":["REDUCE_USAGE_OF_CALCULATED_TABLES","ENSURE_TABLES_HAVE_RELATIONSHIPS"]}
+
